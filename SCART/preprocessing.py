@@ -511,6 +511,15 @@ def _build_fullgene_adata_for_scm(adata, feature_tsv, tumor_h5ad_path=None):
 
     # Route C — last resort (HVGs from .X — already log-normalised)
     ov_hvg = _pct(adata.var_names)
+    if ov_hvg < 10:
+        raise ValueError(
+            f"Only {ov_hvg:.1f}% of the scMalignantFinder model genes were found in your data, "
+            "so malignant cells cannot be called.\n"
+            f"First gene names in your data: {list(adata.var_names[:5])}\n"
+            "The tool needs HGNC gene symbols (e.g. CD19, MS4A1). If these are Ensembl IDs "
+            "(ENSG...), put the symbols into adata.var_names (Module 1 does this automatically "
+            "when the h5ad has a symbol column such as 'gene_name') and re-run from Module 1."
+        )
     logger.warning(
         f"All routes failed. Falling back to {adata.n_vars} HVGs ({ov_hvg:.1f}% overlap).\n"
         "Place GSE*_tumor.h5ad in cwd or re-run Module 2 with FIX 8."
