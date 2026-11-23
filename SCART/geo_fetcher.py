@@ -295,6 +295,35 @@ class SampleAnnotator:
         tokens = [t.strip().lower() for t in self._user_cancer_type.split(",") if t.strip()]
         return bool(tokens) and all(t in HEMATOLOGICAL_CANCER_TYPES for t in tokens)
 
+    # EDIT — h5ad files often use Ensembl IDs (ENSG...) as var_names with the
+    # gene symbols stored in a var column. SCART (scMalignantFinder, SCEVAN,
+    # Cancer Composition) needs HGNC gene symbols, so when var_names look like
+    # Ensembl IDs and a symbol column exists, that column becomes var_names
+    # (the IDs are kept in var['ensembl_id']).
+    def _ensure_gene_symbols(self, adata):
+        names = pd.Index(adata.var_names.astype(str))
+        if len(names) == 0 or names.str.upper().str.startswith("ENSG").mean() < 0.5:
+            return adata
+        for col in ("gene_name", "gene_names", "gene_symbols", "gene_symbol",
+                    "feature_name", "symbol", "Symbol", "gene"):
+            if col not in adata.var.columns:
+                continue
+            syms = adata.var[col].astype(str)
+            ok   = (~syms.str.upper().str.startswith("ENSG")) & (syms != "") & (syms != "nan")
+            if ok.mean() < 0.5:
+                continue
+            syms = syms.where(ok, pd.Series(names, index=syms.index))
+            adata.var["ensembl_id"] = names.values
+            adata.var_names = pd.Index(syms.values)
+            adata.var_names_make_unique()
+            print(f"  var_names were Ensembl IDs - replaced by gene symbols from "
+                  f"adata.var['{col}'] (IDs kept in adata.var['ensembl_id']).")
+            return adata
+        print("  WARNING: var_names look like Ensembl IDs (ENSG...) and no gene-symbol "
+              "column was found in adata.var. SCART needs HGNC gene symbols - set them "
+              "as var_names before running.")
+        return adata
+
     def _store_target_labels(self, adata):
         if self.target_cell_labels:
             adata.uns["target_cell_labels"] = list(self.target_cell_labels)
@@ -486,6 +515,7 @@ class SampleAnnotator:
             print("\n========== Reading h5ad file ==========")
             adata = sc.read_h5ad(file)
             adata.obs_names_make_unique()
+            adata = self._ensure_gene_symbols(adata)
             adata.layers["counts"] = adata.X.copy()
             adata.raw = adata
             adata.uns["cancer_type"] = self._user_cancer_type
