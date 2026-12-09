@@ -1,0 +1,57 @@
+{
+  "_comment": "Single source of truth for Claude. Tabula filenames are generated from SCART/geo_fetcher.py TABULA_FILES - regenerate if that dict changes.",
+  "tabula_sapiens_tissue_references": {
+    "figshare_doi": "https://doi.org/10.6084/m9.figshare.27921984",
+    "figshare_article_id": "27921984",
+    "files": {
+      "bladder_cancer": "Bladder_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "blood_cancer": "Blood_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "bone_marrow_cancer": "Bone_Marrow_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "ear_cancer": "Ear_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "eye_cancer": "Eye_TSP1_30_version2d_10X_smartseq_scvi_Nov122024_updated.h5ad",
+      "fat_cancer": "Fat_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "heart_cancer": "Heart_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "kidney_cancer": "Kidney_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "large_intestine_cancer": "Large_Intestine_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "liver_cancer": "Liver_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "lung_cancer": "Lung_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "lymph_node_cancer": "Lymph_Node_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "breast_cancer": "Mammary_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "muscle_cancer": "Muscle_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "ovary_cancer": "Ovary_TSP1_30_version2d_10X_smartseq_scvi_Nov262024.h5ad",
+      "pancreas_cancer": "Pancreas_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "prostate_cancer": "Prostate_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "salivary_gland_cancer": "Salivary_Gland_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "skin_cancer": "Skin_TSP1_30_version2d_10X_smartseq_scvi_Nov122024_updated.h5ad",
+      "small_intestine_cancer": "Small_Intestine_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "spleen_cancer": "Spleen_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "stomach_cancer": "Stomach_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "testis_cancer": "Testis_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "thymus_cancer": "Thymus_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "tongue_cancer": "Tongue_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "trachea_cancer": "Trachea_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "uterus_cancer": "Uterus_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad",
+      "vasculature_cancer": "Vasculature_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad"
+    }
+  },
+  "healthy_atlases": {
+    "zenodo_url": "NOT_STORED: users download manually from the SCART Zenodo record and give Claude the local paths",
+    "files": {
+      "hpa": "hpa_alltissues_geosketch_10k.h5ad",
+      "hpa_alt_name": "HPA_tier1_tier2_filtered.h5ad",
+      "tabula": "tabula_sapiens_alltissues_10k.h5ad",
+      "tabula_alt_name": "Tabula_Sapiens_tier1_tier2_filtered.h5ad"
+    },
+    "note": "Filenames must never be renamed. Either file alone is enough if atlas='hpa' or 'tabula'.",
+    "why": {
+      "hpa": "healthy-tissue map used to check a target is not on healthy cells (safety)",
+      "tabula": "second independent healthy map; both must agree"
+    }
+  },
+  "heme_cancer_types": [
+    "blood_cancer",
+    "bone_marrow_cancer"
+  ],
+  "website": "https://csblab23.github.io/SCART/",
+  "repo": "https://github.com/csblab23/SCART"
+}

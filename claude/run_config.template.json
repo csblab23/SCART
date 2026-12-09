@@ -1,0 +1,43 @@
+{
+  "_comment": "Claude copies this to <run-dir>/run_config.json and fills it from the user's answers. Every value shown is SCART's recommended default.",
+  "run_name": "ovary_GSE158937_2026-01-01",
+  "cancer_type": "ovary_cancer",
+  "inputs": ["GSE158937"],
+  "stages": ["module1", "module2", "module3", "module4a", "module4b"],
+
+  "min_genes": 200,
+  "max_mt": 40,
+  "batch_key": null,
+  "exclude_gsm_ids": [],
+  "manual_annotation_col": null,
+  "target_cell_labels": null,
+
+  "tabula_reference": "C:/path/to/Ovary_TSP1_30_version2d_10X_smartseq_scvi_Nov262024.h5ad",
+
+  "popv": { "nsamples": 300, "seed": 0, "n_jobs": 1 },
+
+  "module3": {
+    "malignant_strategy": "intersection",
+    "log2fc_threshold": 2.0,
+    "pval_adj_threshold": 0.05,
+    "cc_score_threshold": 0.5,
+    "scevan_ref_max_cells": 100,
+    "scevan_par_cores": 1,
+    "scevan_batch_size": 3000,
+    "scevan_organism": "human",
+    "scevan_subclones": false,
+    "min_malignant_per_sample": 100,
+    "run_cancer_composition": true
+  },
+
+  "atlas": {
+    "mode": "both",
+    "hpa_path": "C:/path/to/hpa_alltissues_geosketch_10k.h5ad",
+    "tabula_path": "C:/path/to/tabula_sapiens_alltissues_10k.h5ad",
+    "safety_threshold": 0.9,
+    "rra_efficacy_threshold": 0.7,
+    "rra_safety_threshold": 0.9
+  },
+
+  "module4b": { "pop_size": 1000, "Gmax": 100, "patience": 50, "n_runs": 10, "n_jobs": null }
+}
