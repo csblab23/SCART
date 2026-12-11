@@ -154,6 +154,9 @@ progress screen. Never start `scart_runner.py` directly, and never start a secon
 - **Whenever anything runs automatically, the user must always be given the live view** - for EVERY stage, not only the first:
   **in the Claude app (you have `run_in_terminal`) the live view MUST open in Claude's OWN terminal panel, never as a separate PC console window**:
   start with `scart_start.py ... --no-watch-window` and, in the SAME message, open the view as a titled tab with `run_in_terminal` (details below).
+  **Then make the panel visible - a tab in a closed terminal panel is invisible to the user**: right after `run_in_terminal`, call
+  `mcp__ccd_view__show_pane` with pane `"terminal"` (if that tool is deferred, load it first with `ToolSearch` query `select:mcp__ccd_view__show_pane`),
+  and do the same again whenever you start a later stage/run. If the tool is not available, tell the user to open the Terminal panel and click the "SCART live progress" tab.
   Only if you do NOT have `run_in_terminal` (plain CLI / other client), run `scart_start.py` without the flag - it then opens the live view in its own
   window (Windows / macOS / Linux, one per run) next to `live.html`. After every start read the launcher's JSON: if you opened nothing and
   `terminal_view_opened` is false, give the user `watch_command` in a code block to paste in their own terminal. Always tell the user BOTH views exist (terminal + `live.html`). When you pass the flag, in the
