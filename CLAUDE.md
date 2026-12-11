@@ -152,7 +152,10 @@ progress screen. Never start `scart_runner.py` directly, and never start a secon
   `python claude/scart_runner.py --run-dir <run> --status` and paste its card **verbatim** in a code block plus one plain
   sentence on what the current step does and a time estimate. Check `status.json` (`finished`, stage `state`) to know when it is over.
 - **Whenever anything runs automatically, the user must always be given the live view** - for EVERY stage, not only the first:
-  start with `scart_start.py --no-watch-window` (by default it opens the view in its own console window on Windows) and, in the
+  **default: just run `scart_start.py` - it opens the terminal live view itself** (its own window on Windows / macOS / Linux, one per run) next to
+  `live.html`. Add `--no-watch-window` ONLY if you have the `run_in_terminal` tool and open the view as a titled tab yourself; if you are not sure
+  you have that tool, do NOT pass the flag. After every start read the launcher's JSON: if `terminal_view_opened` is false, or you opened nothing, give
+  the user `watch_command` in a code block to paste in their own terminal. Always tell the user BOTH views exist (terminal window + `live.html`). If you pass the flag, in the
   SAME message, open the terminal view with `run_in_terminal`
   (`python claude/scart_watch.py --run-dir <run>`, title "SCART live progress", cwd = the run folder; ONE window for the whole run: the view stays open across stages and picks up the next one by itself, so open it only if it is not already open) and tell the user both views exist: the terminal tab and `live.html`. Outside Claude, `scart_start.py` opens the same
   view in its own console window by default (Windows). It shows bars per module, machine load, warnings (a yellow warning line appears

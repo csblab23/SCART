@@ -16,6 +16,7 @@ and can show the same data in a terminal with:   python claude/scart_watch.py --
 Use the python of the activated scart_env (sys.executable is reused for every child process).
 """
 import argparse
+import shlex
 import json
 import os
 import subprocess
@@ -67,6 +68,34 @@ def spawn_detached(cmd, cwd, log_path):
     log = open(log_path, "ab")
     env = dict(os.environ, **scart_env_vars())
     return subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env, **kw)
+
+
+def open_watch_window(py, run):
+    """Open the live terminal view in its own window (Windows / macOS / Linux). One per run folder. Returns True if started."""
+    mark = run / ".watch_window.pid"
+    try:
+        if mark.exists() and pid_alive(int(mark.read_text().strip())):
+            return True                      # already open: the view follows the next stage by itself
+    except (ValueError, OSError):
+        pass
+    cmd = [py, "-X", "utf8", str(HERE / "scart_watch.py"), "--run-dir", str(run)]
+    try:
+        if os.name == "nt":
+            p = subprocess.Popen(cmd, creationflags=0x00000010, env=dict(os.environ, **scart_env_vars()))
+        elif sys.platform == "darwin":
+            line = " ".join(shlex.quote(c) for c in cmd)
+            script = 'tell application "Terminal" to do script ' + json.dumps(line) + '\ntell application "Terminal" to activate'
+            p = subprocess.Popen(["osascript", "-e", script])
+        else:
+            import shutil
+            term = next((t for t in ("x-terminal-emulator", "gnome-terminal", "konsole", "xterm") if shutil.which(t)), None)
+            if not term:
+                return False
+            p = subprocess.Popen([term, "-e"] + cmd if term != "gnome-terminal" else [term, "--"] + cmd)
+        mark.write_text(str(p.pid))
+        return True
+    except Exception:
+        return False
 
 
 def main():
@@ -125,12 +154,13 @@ def main():
         except Exception:
             pass
 
-    if not a.no_watch_window and os.name == "nt":
-        subprocess.Popen([py, "-X", "utf8", str(HERE / "scart_watch.py"), "--run-dir", str(run)],
-                         creationflags=0x00000010, env=dict(os.environ, **scart_env_vars()))
+    watch_opened = False
+    if not a.no_watch_window:
+        watch_opened = open_watch_window(py, run)
     print(json.dumps({
         "run_dir": str(run), "stage": a.stage, "runner_pid": runner.pid, "web_pid": web.pid,
-        "live_page": str(live), "opened_in_browser": opened,
+        "live_page": str(live), "opened_in_browser": opened, "terminal_view_opened": watch_opened,
+        "note": "" if watch_opened or a.no_watch_window else "Terminal view could not be opened automatically - give the user watch_command to paste in their own terminal.",
         "status_command": f'"{py}" "{HERE / "scart_runner.py"}" --run-dir "{run}" --status',
         "watch_command": f'"{py}" "{HERE / "scart_watch.py"}" --run-dir "{run}"',
     }, indent=2))
