@@ -20,7 +20,9 @@ Defaults below are the values recommended in the SCART tutorial. Where the code'
 | Where the downloaded reference files are (or permission to download them) | See "Files" below | `tabula_reference`, `atlas.*_path` |
 
 If the cancer isn't in `reference_files.json`, SCART still runs, but the user must supply their own healthy reference - tell them.
-Blood / bone-marrow cancers look for B / plasma cells instead of epithelial cells (automatic).
+Module 3 analyses only the cells of the tumour's tissue of origin: by default the built-in Tabula Sapiens labels of the cancer type
+(`CANCER_TARGET_LABELS` in `SCART/geo_fetcher.py`, any of them = OR). The user can replace them with their own `target_cell_labels`
+(see CLAUDE.md, Module 3). The subtype table is `SCART/external/cancer_to_TabulaSapiens_v2_tissues.xlsx`.
 
 ## 2. Files the user must have (give exact filenames and full paths)
 
@@ -41,7 +43,8 @@ Blood / bone-marrow cancers look for B / plasma cells instead of epithelial cell
 | `max_mt` | 40 | drop cells with >40 % mitochondrial reads (dying cells) | 20-50 reasonable |
 | `exclude_gsm_ids` | none | GEO samples to leave out (e.g. engineered CAR-T products, non-tumour) | the dataset mixes in unwanted samples |
 | `batch_key` | GSM ID | what counts as a "batch" for correction | one GSM pools several donors, or own h5ad has a donor column |
-| `manual_annotation_col` | none | column holding the user's own cell-type labels → **skips Module 2**. Epithelial labels must contain "epithelial cell" | user already annotated cells |
+| `manual_annotation_col` | none | column holding the user's own cell-type labels → **skips Module 2**. If none of the labels matches the built-in list, give `target_cell_labels` (exact spelling); a single label is used automatically | user already annotated cells |
+| `target_cell_labels` | none (= built-in labels of the cancer type) | list of the user's own labels; **replaces** the built-in list in every later step | flagged subtype, ear_cancer, or the built-in list is not the cells wanted |
 
 ## 4. Annotation (Module 2)
 
@@ -122,7 +125,10 @@ never delete a run folder. Full logs: `<run>/logs/<stage>.log`.
 | Module 1: data not raw counts | Normalised h5ad / GEO matrix | Stop - ask for raw counts. SCART normalises internally |
 | Module 2 tries to download ~4 GB | `tabula_reference` missing from the config | Provide the local path (never let it silently auto-download) |
 | Module 2 out of memory | `nsamples` too high | Lower `popv.nsamples` (e.g. 150), close other programs |
-| Module 3: "no epithelial cells detected" | Own labels don't contain the phrase `epithelial cell` (blood cancers use B / plasma cells) | Relabel to e.g. `glandular epithelial cell`, or set `target_cell_labels` to the exact label list |
+| Module 3: "None of the built-in labels for '<type>' ... was found" (also `ear_cancer`) | Tabula Sapiens has no label for this tumour's cell of origin, or the data uses other label names | Ask the user which labels to analyse; set `target_cell_labels` to the exact labels printed from `popv_majority_vote_prediction` |
+| Module 3: a label "not found ... did you mean" | Own label misspelt (case/space/punctuation must match exactly) | Copy the label exactly from the printed list; give a list, a label containing a comma is ONE entry |
+| Module 4b: "has no downregulated-gene data (uns['down_gene_names'])" | `final_tumor.h5ad` was made by an older SCART | Re-run Module 3 once (`--force` on `module3`), then Module 4a/4b again |
+| Module 4b "A &! B" missing from the results | Module 3 found no downregulated surfaceome genes | Expected: only `A & B` / `A \| B` are searched; tell the user, or loosen `log2fc_threshold` / `pval_adj_threshold` and re-run Module 3 |
 | Module 3 out of memory in SCEVAN | batches too big | `scevan_batch_size` 1000-1500, `scevan_ref_max_cells` 100 |
 | Module 3 very slow | `scevan_par_cores`=1 | Set to the machine's core count (leave 1-2 free); `scMalignant` strategy is the fast, less specific fallback |
 | Module 3 yields ~0 final genes | thresholds too strict for the dataset | Re-run Module 3 only with lower `log2fc_threshold` (1.0) / `cc_score_threshold` (0.0-0.3); say what changed |
@@ -145,5 +151,4 @@ never delete a run folder. Full logs: `<run>/logs/<stage>.log`.
 | `TypeError: run_preprocessing_pipeline() got an unexpected keyword argument ...` | An older copy of SCART is installed in site-packages and shadows the repo | Already handled: the runner puts the repo's own `SCART` folder first on `sys.path` |
 | Status card shows a yellow warning "SCEVAN failed / Falling back" | SCEVAN could not run; SCART silently continues with scMalignantFinder only (or, if SCEVAN ran and failed, with 0 malignant cells under `intersection`) | Do not treat the result as final; fix SCEVAN (rows above) and re-run Module 3 with `--force` into the same run folder, keeping the old `preprocessing_results` renamed |
 | Module 3 (Windows): "SCEVAN Rscript exited 3221226505" (0xC0000409), stderr "Mingw-w64 runtime failure: 32 bit pseudo relocation ... out of range", at SCEVAN step "10) Adjust baseline" | R dies at random when it is started from a Python process (also via cmd / PowerShell / Start-Process). Same script, data and install run fine from a normal terminal. Not caused by the R build, Rtools, pipes or env vars (all tested). Cause unknown | `scart_runner.py` retries Module 3 up to 8x for exactly this crash (finished SCEVAN batches are reused) - in our test 8 of 8 retries crashed, so do not rely on it. Reliable route: when the log shows the crash, run the generated driver from the user's Terminal panel (`Rscript --vanilla <run>/preprocessing_results/scevan/run_scevan.R`, uses the saved batches, ~20 min per batch), then `python claude/scart_winr.py --seal <run>/preprocessing_results/scevan` and re-run Module 3 with `--force`: `scart_winr.py` reuses the results only if a fingerprint of scevan_counts.csv + normal_barcodes.csv matches |
-| `Could not find tools necessary to compile a package` when installing SCEVAN on Windows | Rtools missing or older than your R (R 4.5 needs Rtools 4.5) | Ask the user, then install Rtools from cran.r-project.org/bin/windows/Rtools (signed installer). A conda R ships an incomplete compiler (`cannot find dllcrt2.o`): point the build at Rtools with an `R_MAKEVARS_USER` file setting CC/CXX/FC to `C:/rtools45/x86_64-w64-mingw32.static.posix/bin/x86_64-w64-mingw32.static.posix-gcc.exe` (g++, gfortran likewise), with `RTOOLS45_HOME=C:
-tools45` |
+| `Could not find tools necessary to compile a package` when installing SCEVAN on Windows | Rtools missing or older than your R (R 4.5 needs Rtools 4.5) | Ask the user, then install Rtools from cran.r-project.org/bin/windows/Rtools (signed installer). A conda R ships an incomplete compiler (`cannot find dllcrt2.o`): point the build at Rtools with an `R_MAKEVARS_USER` file setting CC/CXX/FC to `C:/rtools45/x86_64-w64-mingw32.static.posix/bin/x86_64-w64-mingw32.static.posix-gcc.exe` (g++, gfortran likewise), with `RTOOLS45_HOME=C:/rtools45` |
