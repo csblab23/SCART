@@ -11,7 +11,8 @@ first, so the unchanged SCART code runs correctly in parallel on Windows.
 import multiprocessing as mp
 import importlib
 
-_STATE_NAMES = ("_gene_names", "_n_genes", "_safety_thresh", "_tumor_cols", "_healthy_cols")
+# _n_up / _has_down: size of the upregulated gene pool and whether "A & !B" is searched (newer SCART; absent in older ones)
+_STATE_NAMES = ("_gene_names", "_n_genes", "_safety_thresh", "_tumor_cols", "_healthy_cols", "_n_up", "_has_down")
 
 
 def _worker_init(module_name, state):
@@ -31,7 +32,7 @@ class _SpawnParallel:
 
     def __call__(self, iterable):
         tasks = list(iterable)                         # joblib.delayed(f)(*a, **k) -> (f, a, k)
-        state = {k: getattr(self.module, k) for k in _STATE_NAMES}
+        state = {k: getattr(self.module, k) for k in _STATE_NAMES if hasattr(self.module, k)}
         n = max(1, min(self.n_jobs or len(tasks), len(tasks)))
         ctx = mp.get_context("spawn")
         with ctx.Pool(n, initializer=_worker_init, initargs=(self.module.__name__, state)) as pool:
