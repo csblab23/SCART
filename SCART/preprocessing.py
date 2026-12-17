@@ -37,7 +37,21 @@ in Module 1). Only those labels are then selected, in every step above,
 including the SCEVAN normal baseline. Labels are matched EXACTLY against
 'popv_majority_vote_prediction' (case, spaces, commas); a label that is not
 found stops the run with a list of the available labels. Without
-target_cell_labels, the automatic "B cell" / "plasma cell" selection is used.
+target_cell_labels, the built-in labels of the cancer type are used (next
+section).
+
+═══════════════════════════════════════════════════════════════════════════════
+BUILT-IN TARGET LABELS (all cancer types)
+═══════════════════════════════════════════════════════════════════════════════
+
+If no labels are given, the cells selected in Step 2/3 are those whose label is
+ANY of the built-in Tabula Sapiens v2 labels listed for the cancer type in
+CANCER_TARGET_LABELS (OR; a cancer type with several tumour subtypes lists the
+labels of all of them). This applies to PopV output, a user h5ad with
+manual_annotation_col=, and a hand-supplied PopV h5ad. Labels the user gives
+(target_cell_labels=, or Module 1) replace the built-in list completely. If a
+cancer type has no built-in label (empty list) or none of its labels is in the
+data, the run stops and asks for target_cell_labels=[...].
 
 ═══════════════════════════════════════════════════════════════════════════════
 RAW COUNT HANDLING
@@ -688,6 +702,176 @@ def _target_cell_mask(labels, heme_mode, target_labels=None):
     if heme_mode:
         return labels.str.lower().str.contains(_HEME_TARGET_REGEX, regex=True, na=False)
     return labels.str.contains("epithelial cell", case=False, na=False)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Built-in target-cell labels per cancer type (Tabula Sapiens v2 labels)
+# ═══════════════════════════════════════════════════════════════════════════
+# Used when the user gives NO labels: the cells whose PopV (or manual
+# annotation) label is ANY label listed for the cancer type (OR) are the
+# cells that go into malignancy detection. A cancer type with several tumour
+# subtypes lists the labels of all its subtypes. Labels the user supplies
+# (target_cell_labels=, or Module 1) always replace this list completely.
+# An empty list means Tabula Sapiens has no label for that tumour's cell of
+# origin, so labels must be supplied by the user. Keep this table in sync with
+# the copy in geo_fetcher.py.
+CANCER_TARGET_LABELS = {
+    "bladder_cancer": [
+        "bladder urothelial cell",
+    ],
+    "blood_cancer": [
+        "hematopoietic stem cell",
+        "hematopoietic precursor cell",
+        "b cell",
+        "cd4-positive, alpha-beta t cell",
+        "cd8-positive, alpha-beta t cell",
+        "plasma cell",
+    ],
+    "bone_marrow_cancer": [
+        "plasma cell",
+        "hematopoietic stem cell",
+        "hematopoietic precursor cell",
+    ],
+    "breast_cancer": [
+        "luminal epithelial cell of mammary gland",
+        "basal cell",
+    ],
+    "ear_cancer": [],
+    "eye_cancer": [
+        "eye photoreceptor cell",
+        "conjunctival epithelial cell",
+    ],
+    "fat_cancer": [
+        "mesenchymal stem cell of adipose tissue",
+    ],
+    "heart_cancer": [
+        "cardiac endothelial cell",
+        "regular atrial cardiac myocyte",
+        "ventricular cardiac muscle cell",
+    ],
+    "kidney_cancer": [
+        "kidney epithelial cell",
+    ],
+    "large_intestine_cancer": [
+        "enterocyte of epithelium of large intestine",
+        "intestinal crypt stem cell of colon",
+    ],
+    "liver_cancer": [
+        "hepatocyte",
+        "intrahepatic cholangiocyte",
+    ],
+    "lung_cancer": [
+        "type ii pneumocyte",
+        "basal cell",
+        "mesothelial cell",
+    ],
+    "lymph_node_cancer": [
+        "b cell",
+        "cd4-positive, alpha-beta t cell",
+        "cd8-positive, alpha-beta t cell",
+    ],
+    "muscle_cancer": [
+        "skeletal muscle satellite stem cell",
+        "smooth muscle cell",
+    ],
+    "ovary_cancer": [
+        "ovarian surface epithelial cell",
+        "glandular epithelial cell",
+    ],
+    "pancreas_cancer": [
+        "pancreatic ductal cell",
+        "pancreatic acinar cell",
+        "type b pancreatic cell",
+        "pancreatic a cell",
+    ],
+    "prostate_cancer": [
+        "luminal cell of prostate epithelium",
+    ],
+    "salivary_gland_cancer": [
+        "acinar cell of salivary gland",
+        "duct epithelial cell",
+        "myoepithelial cell",
+    ],
+    "skin_cancer": [
+        "melanocyte",
+        "keratinocyte",
+        "epithelial cell",
+    ],
+    "small_intestine_cancer": [
+        "enterocyte of epithelium proper of duodenum",
+        "enterocyte of epithelium proper of jejunum",
+        "enterocyte of epithelium proper of ileum",
+        "interstitial cell of cajal",
+    ],
+    "spleen_cancer": [
+        "b cell",
+        "endothelial cell",
+    ],
+    "stomach_cancer": [
+        "epithelial cell",
+    ],
+    "testis_cancer": [
+        "male germ cell",
+        "spermatogonium",
+    ],
+    "thymus_cancer": [
+        "medullary thymic epithelial cell",
+        "myo-medullary thymic epithelial cell",
+        "neuro-medullary thymic epithelial cell",
+    ],
+    "tongue_cancer": [
+        "basal cell",
+        "stratified squamous epithelial cell",
+    ],
+    "trachea_cancer": [
+        "basal cell",
+        "serous cell of epithelium of trachea",
+        "mucus secreting cell",
+    ],
+    "uterus_cancer": [
+        "epithelial cell of uterus",
+        "ciliated epithelial cell",
+        "epithelial fate stem cell",
+        "myometrial cell",
+        "vascular associated smooth muscle cell",
+    ],
+    "vasculature_cancer": [
+        "endothelial cell",
+        "endothelial cell of lymphatic vessel",
+    ],
+}
+
+
+def _norm_label_key(s):
+    """Case / extra-space / trailing-plural insensitive form of a label."""
+    s = " ".join(str(s).lower().split())
+    return s[:-1] if s.endswith("s") else s
+
+
+def _builtin_target_labels(cancer_type):
+    """
+    Built-in labels (OR) for a cancer type string such as 'lung_cancer' or
+    'lung_cancer, breast_cancer'. Returns None when none of the types is in
+    the table, otherwise the union list (empty if no type has a label).
+    """
+    if cancer_type is None:
+        return None
+    tokens = [t.strip().lower() for t in str(cancer_type).split(",") if t.strip()]
+    known  = [t for t in tokens if t in CANCER_TARGET_LABELS]
+    if not known:
+        return None
+    out = []
+    for t in known:
+        for l in CANCER_TARGET_LABELS[t]:
+            if l not in out:
+                out.append(l)
+    return out
+
+
+def _match_builtin_labels(builtin, available):
+    """Labels of `available` that match a built-in label (case / space / plural-insensitive)."""
+    want = {_norm_label_key(b) for b in builtin}
+    return [a for a in sorted({str(x) for x in available}) if _norm_label_key(a) in want]
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1787,9 +1971,8 @@ def run_preprocessing_pipeline(
     # no uns['cancer_type'] (e.g. a hand-supplied PopV h5ad).
     cancer_type=None,
     # ALL cancer types.
-    # None (default) -> automatic: epithelial labels (solid tumours) or every
-    # label containing "B cell" / "plasma cell" (blood_cancer /
-    # bone_marrow_cancer). A list of labels -> ONLY those labels, matched EXACTLY
+    # None (default) -> automatic: the built-in labels of the cancer type
+    # (CANCER_TARGET_LABELS, any of them). A list of labels -> ONLY those labels, matched EXACTLY
     # against 'popv_majority_vote_prediction', e.g.
     #   target_cell_labels=["plasma cell", "B cell", "hematopoietic stem cell"]
     # If None, labels stored in adata.uns['target_cell_labels'] by Module 1
@@ -1861,6 +2044,32 @@ def run_preprocessing_pipeline(
     if _user_labels is None:
         _user_labels = _normalize_target_labels(adata_full.uns.get("target_cell_labels", None))
         _labels_src  = "adata.uns['target_cell_labels'] (stored by Module 1)"
+    # No labels from the user: use the built-in labels of the cancer type (OR of
+    # all its labels in the table). Your own labels, when given, replace them.
+    _auto_table = False
+    if (not _user_labels) and "popv_majority_vote_prediction" in adata_full.obs.columns:
+        _ct_src  = cancer_type if cancer_type is not None else adata_full.uns.get("cancer_type", None)
+        _builtin = _builtin_target_labels(_ct_src)
+        if _builtin is not None:
+            _avail   = adata_full.obs["popv_majority_vote_prediction"].astype(str).unique()
+            _matched = _match_builtin_labels(_builtin, _avail) if _builtin else []
+            if _matched:
+                _user_labels = _matched
+                _labels_src  = f"built-in labels for '{_ct_src}'"
+                _auto_table  = True
+            elif not adata_full.uns.get("skip_popv", False):
+                if not _target_cell_mask(pd.Series(list(_avail)), heme_mode, None).any():
+                    raise ValueError(
+                        f"None of the built-in labels for '{_ct_src}' "
+                        + ("(Tabula Sapiens has no label for this tumour's cell of origin) "
+                           if not _builtin else f"{_builtin} ")
+                        + "was found in 'popv_majority_vote_prediction'.\n"
+                        f"Labels present: {sorted(_avail)}\n"
+                        "Pass the label(s) of the cells you want, e.g. "
+                        "target_cell_labels=['<label>'] (exact spelling)."
+                    )
+                print(f"  None of the built-in labels for '{_ct_src}' was found; "
+                      "using the previous default rule instead.")
     # Manual-annotation mode: the user's labels can have ANY name. If no
     # target labels were given and none matches the built-in rule, a single
     # label is used automatically; with several labels the user is asked to
@@ -1885,13 +2094,16 @@ def run_preprocessing_pipeline(
                 )
     _custom_labels = bool(_user_labels)
     if _custom_labels:
-        print(f"  Using YOUR target labels (exact match, from {_labels_src}):")
+        if _auto_table:
+            print(f"  Using the built-in target labels (any of them), from {_labels_src}:")
+        else:
+            print(f"  Using YOUR target labels (exact match, from {_labels_src}):")
         for _l in _user_labels:
             print(f"    - {_l}")
 
     if _custom_labels:
         _cell_desc, _tgt_grp, _rest_grp = "target", "malignant_target", "non_target_rest"
-        _label_phrase = f"your labels {_user_labels}"
+        _label_phrase = f"{'built-in' if _auto_table else 'your'} labels {_user_labels}"
     elif heme_mode:
         _cell_desc, _tgt_grp, _rest_grp = "B/plasma cell", "malignant_b_plasma", "non_b_plasma_rest"
         _label_phrase = "'B cell' / 'plasma cell'"
@@ -1929,7 +2141,7 @@ def run_preprocessing_pipeline(
         print(
             f"  Label summary (popv_majority_vote_prediction):\n"
             + _label_counts.to_string()
-            + f"\n\n  {'Your target' if _custom_labels else ('B cell / plasma cell' if heme_mode else 'Epithelial')} labels that will be selected in Step 3:\n"
+            + f"\n\n  {('Built-in target' if _auto_table else 'Your target') if _custom_labels else ('B cell / plasma cell' if heme_mode else 'Epithelial')} labels that will be selected in Step 3:\n"
             + ("  " + "\n  ".join(_epi_labels) if _epi_labels
                else "  *** NONE FOUND — check your label names! ***")
             + "\n"
@@ -1994,7 +2206,7 @@ def run_preprocessing_pipeline(
     # cells a second time against the same numbers (a "double QC"). The
     # qc_params read above (Step 2) is still carried through to the final
     # output's uns['qc_params'] purely as a record of what Module 1 did.
-    print(f"\n--- Step 3: {'user-selected label' if _custom_labels else ('B cell + plasma cell' if heme_mode else 'Epithelial')} selection ---")
+    print(f"\n--- Step 3: {('built-in label' if _auto_table else 'user-selected label') if _custom_labels else ('B cell + plasma cell' if heme_mode else 'Epithelial')} selection ---")
 
     labels  = adata_full.obs["popv_majority_vote_prediction"].astype(str)
     if _custom_labels:
@@ -2474,6 +2686,27 @@ def run_preprocessing_pipeline(
         final_gene_list = surf_genes_set
 
     final_in_mal = adata_mal.var_names.intersection(final_gene_list)
+
+    # Downregulated surfaceome genes (mirror of the upregulated DEG filter:
+    # log2FC < -log2fc_threshold, pvals_adj < pval_adj_threshold, in the
+    # surfaceome list). Their binary expression is kept in obsm so that X and
+    # var of final_tumor.h5ad (the upregulated genes) stay exactly as they
+    # were. Used by Module 4b for the B gene of the "A & !B" gate.
+    down_deg    = deg[
+        (deg["logfoldchanges"] < -log2fc_threshold) &
+        (deg["pvals_adj"]      < pval_adj_threshold)
+    ]
+    down_in_mal = adata_mal.var_names.intersection(set(down_deg["names"]) & surf_genes_set)
+    down_in_mal = down_in_mal.difference(final_in_mal, sort=False)
+    down_bin    = None
+    if len(down_in_mal) > 0:
+        _x_down  = adata_mal[:, down_in_mal].X
+        down_bin = sp.csr_matrix(
+            (np.asarray(_x_down.toarray() if sp.issparse(_x_down) else _x_down) > 0).astype(np.int8)
+        )
+    print(f"Downregulated surfaceome genes (log2FC < -{log2fc_threshold}, "
+          f"pvals_adj < {pval_adj_threshold}): {len(down_in_mal)}")
+
     adata_mal    = adata_mal[:, final_in_mal].copy()
     print(f"Malignant cells subset to {len(final_in_mal)} final genes.")
 
@@ -2485,11 +2718,24 @@ def run_preprocessing_pipeline(
     adata_mal.X = sp.csr_matrix(adata_mal.X)
     print("Expression converted to binary (0/1).")
 
+    if down_bin is not None:
+        adata_mal.obsm["down_gene_binary"] = down_bin
+        adata_mal.uns["down_gene_names"]   = [str(g) for g in down_in_mal]
+        adata_mal.uns["down_gene_params"]  = {
+            "log2fc_threshold"   : -float(log2fc_threshold),
+            "pval_adj_threshold" : float(pval_adj_threshold),
+            "n_down_deg"         : int(down_deg.shape[0]),
+            "n_down_surfaceome"  : int(len(down_in_mal)),
+        }
+    else:
+        print("WARNING: no downregulated surfaceome genes passed the filter — "
+              "the 'A & !B' gate in Module 4b will have no B genes.")
+
     adata_mal.uns["filtered_deg"] = filtered_deg.reset_index(drop=True)
     adata_mal.uns["all_deg"]      = deg.reset_index(drop=True)
     adata_mal.uns["deg_params"]   = {
         "comparison"         : f"{_tgt_grp} vs {_rest_grp}",
-        "target_cell_route"  : "user-selected labels" if _custom_labels else ("B cell + plasma cell" if heme_mode else "epithelial"),
+        "target_cell_route"  : ("built-in labels" if _auto_table else "user-selected labels") if _custom_labels else ("B cell + plasma cell" if heme_mode else "epithelial"),
         "log2fc_threshold"   : log2fc_threshold,
         "pval_adj_threshold" : pval_adj_threshold,
         "method"             : "wilcoxon",
