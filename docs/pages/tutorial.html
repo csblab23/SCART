@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutorial — SCART</title>
+<title>Tutorial | SCART</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -244,7 +244,7 @@
   <div class="page-header-inner">
     <div class="page-header-tag">Tutorial</div>
     <h1>End-to-End Tutorial</h1>
-    <p>A complete beginner-friendly walkthrough — from raw data to ranked CAR-T target candidates, with examples for GEO IDs, h5ad files, HPC clusters, and Jupyter notebooks.</p>
+    <p>A complete beginner-friendly walkthrough, from raw data to ranked chimeric antigen receptor (CAR) T-cell target candidates, with examples for Gene Expression Omnibus (GEO) IDs, h5ad files, high-performance computing (HPC) clusters, and Jupyter notebooks.</p>
   </div>
 </div>
 
@@ -256,38 +256,39 @@
       <li><a href="#before-data">Data Requirements</a></li>
       <li><a href="#before-ref">Reference Files</a></li>
       <li><a href="#before-cancer">Cancer Type Keys</a></li>
+      <li><a href="#before-labels">Which Cells Are Analysed</a></li>
       <li class="sidebar-group">Input Scenarios</li>
       <li><a href="#scenario1">① GEO ID(s)</a></li>
       <li><a href="#scenario2">② h5ad File(s)</a></li>
       <li><a href="#scenario3">③ GEO + h5ad Mixed</a></li>
       <li class="sidebar-group">Running SCART</li>
       <li><a href="#modules">Pipeline Steps</a></li>
-      <li><a href="#module1">Module 1 — GEO Fetch</a></li>
-      <li><a href="#module2">Module 2 — Annotation</a></li>
-      <li><a href="#module3">Module 3 — Malignant ID</a></li>
-      <li><a href="#module4a">Module 4a — Single Gene</a></li>
-      <li><a href="#module4b">Module 4b — Two Gene</a></li>
+      <li><a href="#module1">Module 1: GEO Fetch</a></li>
+      <li><a href="#module2">Module 2: Annotation</a></li>
+      <li><a href="#module3">Module 3: Malignant ID</a></li>
+      <li><a href="#module4a">Module 4a: Single Gene</a></li>
+      <li><a href="#module4b">Module 4b: Two Gene</a></li>
     </ul>
   </aside>
 
   <div class="content-body">
 
     <!-- ══════════════════ BEFORE YOU BEGIN ══════════════════════════════ -->
-    <h2 id="before-data">Before You Begin — Data Requirements</h2>
+    <h2 id="before-data">Before You Begin: Data Requirements</h2>
     <p>SCART is designed to be straightforward to use, even if you are new to computational tools. Before running any code, please read these important rules. They will save you time and prevent the most common mistakes.</p>
 
     <div class="warn-banner">
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
-        <strong>Rule 1 — Always supply RAW (unnormalised) count data</strong>
-        SCART expects raw integer count matrices — the unprocessed output from Cell Ranger or equivalent. Do <strong>not</strong> supply log-normalised, scaled, or batch-corrected data. Both GEO downloads and any h5ad files you provide must contain raw counts. SCART handles all normalisation internally.
+        <strong>Rule 1: Always supply RAW (unnormalised) count data</strong>
+        SCART expects raw integer count matrices, the unprocessed output from Cell Ranger or equivalent. Do <strong>not</strong> supply log-normalised, scaled, or batch-corrected data. Both GEO downloads and any h5ad files you provide must contain raw counts. SCART handles all normalisation internally.
       </div>
     </div>
 
     <div class="warn-banner">
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
-        <strong>Rule 2 — One cancer type per analysis</strong>
+        <strong>Rule 2: One cancer type per analysis</strong>
         Each SCART run must focus on a single cancer type. Do not mix, for example, lung cancer samples with ovarian cancer samples in the same run. If you have data from multiple cancer types, run SCART separately for each.
       </div>
     </div>
@@ -295,7 +296,7 @@
     <div class="warn-banner">
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
-        <strong>Rule 3 — Make sure your conda environment is active</strong>
+        <strong>Rule 3: Make sure your conda environment is active</strong>
         Every command and script on this page assumes you have activated your <code>scart_env</code> conda environment. If you have not set it up yet, please complete the <a href="install.html">Installation guide</a> first.
       </div>
     </div>
@@ -303,7 +304,7 @@
     <div class="warn-banner">
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
-        <strong>Rule 4 — Keep reference file names exact, and use a separate folder for every run</strong>
+        <strong>Rule 4: Keep reference file names exact, and use a separate folder for every run</strong>
         <ol style="margin:6px 0 0 18px; padding:0;">
           <li style="margin-bottom:6px;">SCART expects the safety atlas files (<code>hpa_alltissues_geosketch_10k.h5ad</code> and <code>tabula_sapiens_alltissues_10k.h5ad</code>) and the Tabula Sapiens tissue reference files to keep <b>exactly the same file names</b> as given on this website. Do not rename them.</li>
           <li>We suggest running each separate analysis (h5ad file, GEO ID, or a combined GEO + h5ad run) in its <b>own, different folder</b>. SCART creates output folders and temporary files with the same names for your data (for example <code>GSE_data/</code>, <code>popv_results/</code>, <code>preprocessing_results/</code> and <code>input_tumor.h5ad</code>), so two runs in one folder will overwrite or mix each other.</li>
@@ -312,14 +313,14 @@
     </div>
 
     <!-- ══════════════════ REFERENCE FILES ═══════════════════════════════ -->
-    <h2 id="before-ref">Reference Files — Where to Download</h2>
+    <h2 id="before-ref">Reference Files: Where to Download</h2>
     <p>SCART uses two types of external reference files. You need to download these once and store them somewhere accessible on your computer or cluster.</p>
 
     <div class="download-box">
       <div class="download-box-icon">🧬</div>
       <div class="download-box-body">
         <strong>Tabula Sapiens tissue references (for Modules 2 &amp; 3)</strong>
-        <p>These are tissue-specific healthy-cell references used for cell-type annotation (PopV) and malignant cell identification (SCEVAN). Download the file that matches your cancer type from the table below.<br>
+        <p>These are tissue-specific healthy-cell references used for cell-type annotation (Popular Vote, PopV) and malignant cell identification (Single CEll Variational ANeuploidy analysis, SCEVAN). Download the file that matches your cancer type from the table below.<br>
         <a href="https://doi.org/10.6084/m9.figshare.27921984" target="_blank">→ Download from Figshare: doi.org/10.6084/m9.figshare.27921984</a></p>
       </div>
     </div>
@@ -328,15 +329,15 @@
       <div class="download-box-icon">🛡️</div>
       <div class="download-box-body">
         <strong>Healthy-tissue reference atlases (for Module 4)</strong>
-        <p>Modules 4a and 4b assess safety — i.e., whether a candidate target gene is expressed in healthy tissues — against two independent healthy single-cell atlases: <code>hpa_alltissues_geosketch_10k.h5ad</code> (Human Protein Atlas) and <code>tabula_sapiens_alltissues_10k.h5ad</code> (Tabula Sapiens). These are <strong>not</strong> bundled with SCART or the GitHub repo — download whichever one(s) you plan to use from the SCART Zenodo record.<br>
+        <p>Modules 4a and 4b assess safety, i.e., whether a candidate target gene is expressed in healthy tissues, against two independent healthy single-cell atlases: <code>hpa_alltissues_geosketch_10k.h5ad</code> (Human Protein Atlas) and <code>tabula_sapiens_alltissues_10k.h5ad</code> (Tabula Sapiens). These are <strong>not</strong> bundled with SCART or the GitHub repo, download whichever one(s) you plan to use from the SCART Zenodo record.<br>
         <a href="#" target="_blank">→ Download from Zenodo: (see SCART documentation for the record link)</a></p>
-        <p style="margin-top:8px;">You only need the file(s) for the atlas you're actually using — either one on its own is fine. Module 4 defaults to running against both and combining the results with Robust Rank Aggregation (RRA), but this is optional. See <a href="#module4a">Module 4a</a> below.</p>
+        <p style="margin-top:8px;">You only need the file(s) for the atlas you're actually using, either one on its own is fine. Module 4 defaults to running against both and combining the results with Robust Rank Aggregation (RRA), but this is optional. See <a href="#module4a">Module 4a</a> below.</p>
       </div>
     </div>
 
     <!-- ══════════════════ CANCER TYPE TABLE ═════════════════════════════ -->
     <h2 id="before-cancer">Cancer Type Keys &amp; Tabula Sapiens Reference Files</h2>
-    <p>When you call <code>SampleAnnotator</code>, you must supply a <code>cancer_type</code> argument. Use one of the exact keys from the <strong>Key to use</strong> column below. The table also shows which Tabula Sapiens file to download for that cancer type. If your cancer is not listed, pass any descriptive string (e.g. <code>"brain_cancer"</code>) — SCART will store the label and instruct you to supply your own reference.</p>
+    <p>When you call <code>SampleAnnotator</code>, you must supply a <code>cancer_type</code> argument. Use one of the exact keys from the <strong>Key to use</strong> column below. The table also shows which Tabula Sapiens file to download for that cancer type. If your cancer is not listed, pass any descriptive string (e.g. <code>"brain_cancer"</code>): SCART will store the label and instruct you to supply your own reference.</p>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
@@ -385,6 +386,28 @@
       </table>
     </div>
 
+    <!-- ══════════════════ WHICH CELLS ARE ANALYSED (pointer) ═══════════════════ -->
+    <h2 id="before-labels" style="margin-top:42px;">Which Cells SCART Analyses</h2>
+    <p>SCART analyses the cells of your tumour's tissue of origin. For every cancer type key above it has a built-in list of Tabula Sapiens cell-type labels, and a cell is analysed if it carries <strong>any</strong> of them (OR). You do not need to do anything for this, it is picked automatically.</p>
+
+    <div class="download-box">
+      <div class="download-box-icon">📊</div>
+      <div class="download-box-body">
+        <strong>Check your tumour subtype before you start</strong>
+        <p>This table lists, for every tumour subtype, the Tabula Sapiens tissue file, the matching labels and where Tabula Sapiens has no suitable label.<br>
+        <a href="SCART/external/cancer_to_TabulaSapiens_v2_tissues.xlsx" download>→ Download: cancer_to_TabulaSapiens_v2_tissues.xlsx</a> (stored in the <code>SCART/external</code> folder of the repository)</p>
+      </div>
+    </div>
+
+    <div class="warn-banner">
+      <div class="warn-banner-icon">⚠️</div>
+      <div class="warn-banner-body">
+        <strong>Use your own labels for flagged subtypes</strong>
+        If your subtype is marked <code>(none in this tissue)</code> or <code>MISMATCH</code> in the table (and always for <code>ear_cancer</code>), give your own labels with <code>target_cell_labels=[...]</code>, in Module 1 if you skip PopV, or in Module 3 after PopV. Full instructions, with code, are in <a href="#module3-labels">Module 3: Which Cells SCART Analyses</a>.
+      </div>
+    </div>
+
+
     <!-- ══════════════════ 4 INPUT SCENARIO CARDS ═════════════════════════ -->
     <h2 id="scenario-overview" style="margin-top:42px;">Choose Your Input Scenario</h2>
     <p>SCART supports three main ways to supply your data. Pick the one that matches your situation and jump straight to that section.</p>
@@ -393,7 +416,7 @@
       <div class="mode-card">
         <div class="mode-card-num">①</div>
         <h4>GEO Accession ID(s)</h4>
-        <p>You have a GEO ID (e.g. <code>GSE158937</code>). SCART downloads and processes everything automatically. Also covers excluding specific samples (GSM IDs).</p>
+        <p>You have a GEO ID (e.g. <code>GSE158937</code>). SCART downloads and processes everything automatically. Also covers excluding specific samples (Gene Expression Omnibus sample IDs, GSM IDs).</p>
         <p style="margin-top:8px;"><a href="#scenario1" style="color:#b41e28;font-weight:600;">→ Jump to Section ①</a></p>
       </div>
       <div class="mode-card">
@@ -411,26 +434,31 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════
-         SCENARIO 1 — GEO ID(s)
+         SCENARIO 1: GEO ID(s)
     ════════════════════════════════════════════════════════════════════════ -->
     <div class="scenario-header" id="scenario1">
       <div class="scenario-header-num">①</div>
       <div class="scenario-header-text">
-        <h3>Scenario 1 — Using GEO Accession ID(s)</h3>
+        <h3>Scenario 1: Using GEO Accession ID(s)</h3>
         <p>SCART downloads the data directly from NCBI GEO. You only need the GEO ID(s) and your reference files. This is the most common starting point.</p>
       </div>
     </div>
 
-    <h3 style="margin-top:24px;">What you need before starting</h3>
+        <div class="callout callout-tip">
+      <span class="callout-icon">⚙️</span>
+      <div><strong>Default thresholds of Module 1</strong><br>• <code>min_genes</code> (minimum genes per cell): <b>none</b>, no filtering unless you set it (the examples use 200)<br>• <code>max_mt</code> (maximum mitochondrial gene percentage per cell): <b>none</b>, no filtering unless you set it (the examples use 40)<br>If you set neither, quality control (QC) is skipped. Change them in <code>SampleAnnotator(..., min_genes=..., max_mt=...)</code> to suit your data.</div>
+    </div>
+
+<h3 style="margin-top:24px;">What you need before starting</h3>
     <ul class="checklist">
       <li>A GEO accession ID (format: <code>GSExxxxxx</code>). Find these on <a href="https://www.ncbi.nlm.nih.gov/geo/" target="_blank">ncbi.nlm.nih.gov/geo</a>.</li>
-      <li>The Tabula Sapiens reference file for your cancer type (download from Figshare — see table above).</li>
-      <li>The Module 4 healthy reference atlas file(s) — <code>hpa_alltissues_geosketch_10k.h5ad</code> and/or <code>tabula_sapiens_alltissues_10k.h5ad</code> (download from Zenodo — see above).</li>
+      <li>The Tabula Sapiens reference file for your cancer type (download from Figshare, see table above).</li>
+      <li>The Module 4 healthy reference atlas file(s), <code>hpa_alltissues_geosketch_10k.h5ad</code> and/or <code>tabula_sapiens_alltissues_10k.h5ad</code> (download from Zenodo, see above).</li>
       <li>At least 20 GB free disk space and a stable internet connection for the download.</li>
     </ul>
 
     <!-- 1A single GEO -->
-    <div class="variant-label">Variant A — Single GEO dataset (most common)</div>
+    <div class="variant-label">Variant A: Single GEO dataset (most common)</div>
     <p>This example uses ovarian cancer dataset <code>GSE158937</code>. Replace the GEO ID, <code>cancer_type</code>, and file paths with your own values.</p>
 
     <div class="code-wrap">
@@ -441,7 +469,7 @@
 <span class="c"># ── Step 1: Download &amp; classify the GEO dataset ──────────────────────────</span>
 <span class="c"># USER: change "GSE158937" to your GEO ID</span>
 <span class="c"># USER: change cancer_type to match your cancer (see table above)</span>
-<span class="c"># USER: min_genes and max_mt are QC filters — adjust or remove if unsure</span>
+<span class="c"># USER: min_genes and max_mt are QC filters, adjust or remove if unsure</span>
 annotator = SampleAnnotator(
     <span class="str">"GSE158937"</span>,
     cancer_type=<span class="str">"ovary_cancer"</span>,
@@ -458,14 +486,14 @@ print(<span class="str">f"Output file: {query_h5ad}"</span>)</pre>
     </div>
 
     <!-- 1B multiple GEO -->
-    <div class="variant-label" style="margin-top:24px;">Variant B — Multiple GEO datasets merged</div>
+    <div class="variant-label" style="margin-top:24px;">Variant B: Multiple GEO datasets merged</div>
     <p>To combine data from several GEO datasets into one analysis, list all IDs as separate arguments. SCART merges them and saves a single <code>combined_tumor.h5ad</code>. This example uses two lung cancer datasets.</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
 
-<span class="c"># USER: add or remove GEO IDs as needed — all must be the same cancer type</span>
+<span class="c"># USER: add or remove GEO IDs as needed, all must be the same cancer type</span>
 annotator = SampleAnnotator(
     <span class="str">"GSE184880"</span>,
     <span class="str">"GSE173682"</span>,
@@ -480,8 +508,8 @@ print(<span class="str">f"Output file: {query_h5ad}"</span>)</pre>
     </div>
 
     <!-- 1C exclude GSM -->
-    <div class="variant-label" style="margin-top:24px;">Variant C — Excluding specific samples (GSM IDs)</div>
-    <p>Some GEO datasets contain samples you do not want — for example, a CAR-T therapy study may include engineered CAR-T cell products alongside patient tumour samples. You can exclude any samples by their GSM ID. <strong>Tip:</strong> run without <code>exclude_gsm_ids</code> first to see the full sample list printed by SCART, then re-run with the IDs you want to drop.</p>
+    <div class="variant-label" style="margin-top:24px;">Variant C: Excluding specific samples (GSM IDs)</div>
+    <p>Some GEO datasets contain samples you do not want, for example, a CAR-T therapy study may include engineered CAR-T cell products alongside patient tumour samples. You can exclude any samples by their GSM ID. <strong>Tip:</strong> run without <code>exclude_gsm_ids</code> first to see the full sample list printed by SCART, then re-run with the IDs you want to drop.</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -495,16 +523,16 @@ annotator = SampleAnnotator(
     <span class="c"># USER: list the GSM IDs you want to exclude</span>
     <span class="c"># Common use case: drop CAR-T cell product samples, keep patient PBMCs</span>
     exclude_gsm_ids=[
-        <span class="str">"GSM7025839"</span>, <span class="str">"GSM7025840"</span>,  <span class="c"># CAR-T product — patient P1</span>
-        <span class="str">"GSM7025847"</span>, <span class="str">"GSM7025848"</span>,  <span class="c"># CAR-T product — patient P2</span>
+        <span class="str">"GSM7025839"</span>, <span class="str">"GSM7025840"</span>,  <span class="c"># CAR-T product, patient P1</span>
+        <span class="str">"GSM7025847"</span>, <span class="str">"GSM7025848"</span>,  <span class="c"># CAR-T product, patient P2</span>
     ],
 )
 normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = annotator.run()</pre>
     </div>
 
     <!-- 1D batch key hint -->
-    <div class="variant-label" style="margin-top:24px;">Variant D — Telling SCART what your batch is (<code>batch_key</code>)</div>
-    <p>By default, SCART uses the <strong>GSM ID</strong> (one value per GEO sample) as the batch for downstream batch correction — this is correct for most datasets, where one GSM = one library/capture run. If a GSM in your dataset actually contains <strong>multiple pooled patients or donors</strong>, GSM ID is too coarse. Pass <code>batch_key</code> with a keyword (e.g. <code>"donor"</code>, <code>"patient"</code>, <code>"timepoint"</code>) and SCART will search each sample's GEO metadata for a matching field (e.g. <code>"donor: P1"</code>) and save it as its own column.</p>
+    <div class="variant-label" style="margin-top:24px;">Variant D: Telling SCART what your batch is (<code>batch_key</code>)</div>
+    <p>By default, SCART uses the <strong>GSM ID</strong> (one value per GEO sample) as the batch for downstream batch correction, this is correct for most datasets, where one GSM = one library/capture run. If a GSM in your dataset actually contains <strong>multiple pooled patients or donors</strong>, GSM ID is too coarse. Pass <code>batch_key</code> with a keyword (e.g. <code>"donor"</code>, <code>"patient"</code>, <code>"timepoint"</code>) and SCART will search each sample's GEO metadata for a matching field (e.g. <code>"donor: P1"</code>) and save it as its own column.</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -517,7 +545,7 @@ annotator = SampleAnnotator(
     max_mt=<span class="num">40</span>,
     <span class="c"># USER: a keyword to search for in each GSM's GEO metadata (title /</span>
     <span class="c"># source_name_ch1 / characteristics_ch1), e.g. "donor", "patient".</span>
-    <span class="c"># Only needed if one GSM in your GSE pools multiple donors/patients —</span>
+    <span class="c"># Only needed if one GSM in your GSE pools multiple donors/patients:</span>
     <span class="c"># leave this out and GSM ID is used as the batch automatically.</span>
     batch_key=<span class="str">"donor"</span>,
 )
@@ -531,28 +559,28 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Batch key — what SCART uses, and how to override it</strong><br>
-      If you don't set <code>batch_key</code> here (or in Module 2 below), <strong>GSM ID is used as the batch</strong> automatically — no configuration needed for the common case.
+      <div><strong>Batch key, what SCART uses, and how to override it</strong><br>
+      If you don't set <code>batch_key</code> here (or in Module 2 below), <strong>GSM ID is used as the batch</strong> automatically, no configuration needed for the common case.
       <br><br>
       If GSM ID isn't right for your data (pooled multi-donor GSMs), you have two options:
-      <br>1. Set <code>batch_key='&lt;keyword&gt;'</code> here (Variant D above) to try extracting it automatically from GEO sample metadata — works only for GEO ID input, not your own h5ad.
+      <br>1. Set <code>batch_key='&lt;keyword&gt;'</code> here (Variant D above) to try extracting it automatically from GEO sample metadata, works only for GEO ID input, not your own h5ad.
       <br>2. Supply your own h5ad with a batch column already in <code>adata.obs</code>, and pass its name as <code>batch_key='&lt;your column name&gt;'</code> directly to Module 2 (skips Module 1's extraction entirely).
       </div>
     </div>
 
     <div class="callout callout-tip">
       <span class="callout-icon">✅</span>
-      <div>After completing Module 1 for any of the variants above, continue directly to <a href="#module2">Module 2 — Cell-Type Annotation</a>.</div>
+      <div>After completing Module 1 for any of the variants above, continue directly to <a href="#module2">Module 2: Cell-Type Annotation</a>.</div>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════
-         SCENARIO 2 — h5ad FILE(S)
+         SCENARIO 2: h5ad FILE(S)
     ════════════════════════════════════════════════════════════════════════ -->
     <div class="scenario-header" id="scenario2" style="margin-top:40px;">
       <div class="scenario-header-num">②</div>
       <div class="scenario-header-text">
-        <h3>Scenario 2 — Using Your Own h5ad File(s)</h3>
-        <p>If you already have processed scRNA-seq data as a <code>.h5ad</code> file, you can supply it directly. The file must contain <strong>raw integer counts</strong>. Also covered: supplying your own cell-type labels to skip the PopV annotation step.</p>
+        <h3>Scenario 2: Using Your Own h5ad File(s)</h3>
+        <p>If you already have processed single-cell RNA sequencing (scRNA-seq) data as a <code>.h5ad</code> file, you can supply it directly. The file must contain <strong>raw integer counts</strong>. Also covered: supplying your own cell-type labels to skip the Popular Vote (PopV) annotation step.</p>
       </div>
     </div>
 
@@ -560,18 +588,18 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
     <ul class="checklist">
       <li>Your <code>.h5ad</code> file(s) with raw (un-normalised) counts in <code>adata.X</code> or <code>adata.layers['counts']</code>.</li>
       <li>The Tabula Sapiens reference file for your cancer type.</li>
-      <li>The Module 4 healthy reference atlas file(s) — <code>hpa_alltissues_geosketch_10k.h5ad</code> and/or <code>tabula_sapiens_alltissues_10k.h5ad</code> (download from Zenodo — see above).</li>
+      <li>The Module 4 healthy reference atlas file(s), <code>hpa_alltissues_geosketch_10k.h5ad</code> and/or <code>tabula_sapiens_alltissues_10k.h5ad</code> (download from Zenodo, see above).</li>
       <li>(Optional) If you already have cell-type labels in your h5ad, the name of the column in <code>adata.obs</code> that holds them.</li>
-      <li>The name of your h5ad's own batch/donor column, if it has one — see the callout below.</li>
+      <li>The name of your h5ad's own batch/donor column, if it has one, see the callout below.</li>
     </ul>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Your own batch column</strong> — <code>batch_key</code> on <code>SampleAnnotator</code> is a GEO-only feature (it searches GEO's own metadata text). It has no effect here, because SCART has no way to know what you named your batch/donor column in your own h5ad. If your file already has one, skip <code>batch_key</code> in Module 1 entirely and just pass that column's exact name straight to Module 2 instead: <code>popv_annotation.auto_run_popv(..., batch_key='&lt;your column name&gt;')</code>. If it has none, PopV falls back to no batch correction for these cells.</div>
+      <div><strong>Your own batch column</strong>: <code>batch_key</code> on <code>SampleAnnotator</code> is a GEO-only feature (it searches GEO's own metadata text). It has no effect here, because SCART has no way to know what you named your batch/donor column in your own h5ad. If your file already has one, skip <code>batch_key</code> in Module 1 entirely and just pass that column's exact name straight to Module 2 instead: <code>popv_annotation.auto_run_popv(..., batch_key='&lt;your column name&gt;')</code>. If it has none, PopV falls back to no batch correction for these cells.</div>
     </div>
 
     <!-- 2A single h5ad -->
-    <div class="variant-label">Variant A — Single h5ad file</div>
+    <div class="variant-label">Variant A: Single h5ad file</div>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -583,7 +611,7 @@ annotator = SampleAnnotator(
     cancer_type=<span class="str">"ovary_cancer"</span>,
     min_genes=<span class="num">200</span>,
     max_mt=<span class="num">40</span>,
-    <span class="c"># No batch_key here — it's a GEO-only feature and has no effect on</span>
+    <span class="c"># No batch_key here, it's a GEO-only feature and has no effect on</span>
     <span class="c"># your own h5ad. If your file has its own batch/donor column, pass</span>
     <span class="c"># its name straight to Module 2 instead (see below).</span>
 )
@@ -599,13 +627,13 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
     </div>
 
     <!-- 2B multiple h5ad -->
-    <div class="variant-label" style="margin-top:24px;">Variant B — Multiple h5ad files merged</div>
+    <div class="variant-label" style="margin-top:24px;">Variant B: Multiple h5ad files merged</div>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
 
-<span class="c"># USER: list all h5ad files — they must all be the same cancer type</span>
+<span class="c"># USER: list all h5ad files, they must all be the same cancer type</span>
 annotator = SampleAnnotator(
     <span class="str">"/path/to/dataset1.h5ad"</span>,
     <span class="str">"/path/to/dataset2.h5ad"</span>,
@@ -619,8 +647,8 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
     </div>
 
     <!-- 2C manual annotation -->
-    <div class="variant-label" style="margin-top:24px;">Variant C — h5ad with your own cell-type labels (skip PopV)</div>
-    <p>If your h5ad file already contains reliable cell-type annotations (from Seurat, CellTypist, or any other tool), you can skip Module 2 (PopV) entirely by providing the column name. <strong>Important:</strong> epithelial cell labels in your column must contain the text <code>"epithelial cell"</code> (case-insensitive) for Module 3 to detect them correctly. Examples of valid labels: <code>epithelial cell</code>, <code>glandular epithelial cell</code>, <code>ovarian surface epithelial cell</code>.</p>
+    <div class="variant-label" style="margin-top:24px;">Variant C: h5ad with your own cell-type labels (skip PopV)</div>
+    <p>If your h5ad file already contains reliable cell-type annotations (from Seurat, CellTypist, or any other tool), you can skip Module 2 (PopV) entirely by providing the column name. <strong>Important:</strong> Module 3 then selects the cells whose label is on the built-in list for your cancer type (see <a href="#module3-labels">Module 3: Which Cells SCART Analyses</a>). For <code>ovary_cancer</code> these are <code>ovarian surface epithelial cell</code> and <code>glandular epithelial cell</code>. Capital letters, extra spaces and a trailing "s" are ignored when your labels are compared with the built-in names. If your labels are named differently, you do <strong>not</strong> need to rename anything, give the labels you want with <code>target_cell_labels</code> (see the example below).</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -633,47 +661,50 @@ annotator = SampleAnnotator(
     max_mt=<span class="num">40</span>,
     <span class="c"># USER: replace "cell_type" with the actual column name in your adata.obs</span>
     manual_annotation_col=<span class="str">"cell_type"</span>,
+    <span class="c"># OPTIONAL: choose the cells to analyse yourself. Exact labels from your column</span>
+    <span class="c"># (a list). Leave this out to use the built-in labels of your cancer type.</span>
+    <span class="c"># target_cell_labels=["Epithelial cells", "Ciliated cells"],</span>
 )
 normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = annotator.run()
 
-<span class="c"># ✅ Skip Module 2 entirely — go straight to Module 3</span></pre>
+<span class="c"># ✅ Skip Module 2 entirely: go straight to Module 3</span></pre>
     </div>
 
     <div class="callout callout-warn">
       <span class="callout-icon">⚠️</span>
-      <div>When using <code>manual_annotation_col</code>, your epithelial cell labels <strong>must</strong> contain the exact phrase <code>"epithelial cell"</code>. Labels like <code>"Epithelial"</code> or <code>"epithelial_cells"</code> will not be recognised. SCART prints a warning if no epithelial cells are detected.</div>
+      <div>When using <code>manual_annotation_col</code>, SCART prints which of your labels match the built-in list for your cancer type. If <strong>none</strong> matches (for example your column says <code>"Epithelial"</code>), pass the labels you want with <code>target_cell_labels=[...]</code>, spelled exactly as in your column, no renaming of your h5ad is needed. If your column has only one label, that label is used automatically; with several unmatched labels and no <code>target_cell_labels</code>, Module 3 stops and lists the labels it found.</div>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════
-         SCENARIO 3 — GEO + h5ad MIXED
+         SCENARIO 3: GEO + h5ad MIXED
     ════════════════════════════════════════════════════════════════════════ -->
     <div class="scenario-header" id="scenario3" style="margin-top:40px;">
       <div class="scenario-header-num">③</div>
       <div class="scenario-header-text">
-        <h3>Scenario 3 — GEO ID + h5ad File Combined</h3>
+        <h3>Scenario 3: GEO ID + h5ad File Combined</h3>
         <p>You can mix GEO accession IDs and local h5ad files in the same run. SCART downloads the GEO data, loads the h5ad, and merges everything into one combined output.</p>
       </div>
     </div>
 
     <div class="callout callout-warn">
       <span class="callout-icon">⚠️</span>
-      <div><strong>Batch key in a mixed run</strong> — <code>batch_key</code> here only extracts a value for the <strong>GEO-derived</strong> cells (by searching GEO metadata); your own h5ad's cells keep whatever columns they already had, completely untouched — SCART still doesn't know what you named them. If you don't set anything, the GEO cells get <code>gsm_id</code>/<code>gse_id</code> while your h5ad's cells have neither, so those rows end up with no batch value after combining. For one clean, unified batch column across both sources: give your own h5ad a batch/donor column first, then pass that <strong>same name</strong> as <code>batch_key='&lt;name&gt;'</code> to <strong>both</strong> this <code>SampleAnnotator</code> call (so the GEO side gets it extracted from metadata too) <strong>and</strong> to Module 2.</div>
+      <div><strong>Batch key in a mixed run</strong>: <code>batch_key</code> here only extracts a value for the <strong>GEO-derived</strong> cells (by searching GEO metadata); your own h5ad's cells keep whatever columns they already had, completely untouched: SCART still doesn't know what you named them. If you don't set anything, the GEO cells get <code>gsm_id</code>/<code>gse_id</code> while your h5ad's cells have neither, so those rows end up with no batch value after combining. For one clean, unified batch column across both sources: give your own h5ad a batch/donor column first, then pass that <strong>same name</strong> as <code>batch_key='&lt;name&gt;'</code> to <strong>both</strong> this <code>SampleAnnotator</code> call (so the GEO side gets it extracted from metadata too) <strong>and</strong> to Module 2.</div>
     </div>
 
     <div class="code-wrap" style="margin-top:20px;">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
 
-<span class="c"># Mix GEO IDs and h5ad paths freely — all must be the same cancer type</span>
+<span class="c"># Mix GEO IDs and h5ad paths freely, all must be the same cancer type</span>
 annotator = SampleAnnotator(
     <span class="str">"GSE158937"</span>,                     <span class="c"># downloaded from GEO</span>
-    <span class="str">"/path/to/extra_data.h5ad"</span>,      <span class="c"># your own local file — MUST already have</span>
+    <span class="str">"/path/to/extra_data.h5ad"</span>,      <span class="c"># your own local file: MUST already have</span>
                                             <span class="c"># its own "donor" column for this to line up</span>
     cancer_type=<span class="str">"ovary_cancer"</span>,
     min_genes=<span class="num">200</span>,
     max_mt=<span class="num">40</span>,
     <span class="c"># USER: only meaningful if your own h5ad ALSO already has a column</span>
-    <span class="c"># with this exact name — otherwise those rows get no batch value.</span>
+    <span class="c"># with this exact name, otherwise those rows get no batch value.</span>
     batch_key=<span class="str">"donor"</span>,
 )
 normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = annotator.run()
@@ -687,8 +718,8 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
     <!-- ═══════════════════════════════════════════════════════════════════
          PIPELINE STEPS OVERVIEW
     ════════════════════════════════════════════════════════════════════════ -->
-    <h2 id="modules" style="margin-top:48px;">Pipeline Steps — Overview</h2>
-    <p>Regardless of which input scenario you used, all five modules run in the same order. Each module automatically detects the output of the previous one — you do not need to manually pass file paths between steps (unless you want to use custom locations).</p>
+    <h2 id="modules" style="margin-top:48px;">Pipeline Steps: Overview</h2>
+    <p>Regardless of which input scenario you used, all five modules run in the same order. Each module automatically detects the output of the previous one, you do not need to manually pass file paths between steps (unless you want to use custom locations).</p>
 
     <div class="table-wrap">
       <table>
@@ -696,11 +727,11 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
           <tr><th>Step</th><th>What it does</th><th>Output file</th><th>Typical time</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Module 1</strong></td><td>Downloads / loads data, classifies tumour vs normal samples, applies QC</td><td><code>*_tumor.h5ad</code></td><td>5–30 min</td></tr>
-          <tr><td><strong>Module 2</strong></td><td>Annotates cell types using PopV consensus framework</td><td><code>final_popv_annotated.h5ad</code></td><td>30–120 min</td></tr>
-          <tr><td><strong>Module 3</strong></td><td>Identifies malignant epithelial cells (SCEVAN + scMalignantFinder); runs DEG (malignant vs. rest) <strong>and</strong> a Harmony-integrated tumour-vs-healthy-reference Cancer Composition Score; keeps genes common to all three: DEG ∩ Cancer Composition (z-score ≥ 0.5) ∩ surfaceome list</td><td><code>final_tumor.h5ad</code></td><td>45–210 min</td></tr>
+          <tr><td><strong>Module 1</strong></td><td>Downloads / loads data, classifies tumour vs normal samples, applies quality control (QC)</td><td><code>*_tumor.h5ad</code></td><td>5–30 min</td></tr>
+          <tr><td><strong>Module 2</strong></td><td>Annotates cell types using the Popular Vote (PopV) consensus framework</td><td><code>final_popv_annotated.h5ad</code></td><td>30–120 min</td></tr>
+          <tr><td><strong>Module 3</strong></td><td>Identifies malignant cells among the cells of your tumour's tissue of origin, selected with the built-in labels of your cancer type, or your own labels (Single CEll Variational ANeuploidy analysis, SCEVAN, + scMalignantFinder); runs differentially expressed gene (DEG) analysis (malignant vs. rest) <strong>and</strong> a Harmony-integrated tumour-vs-healthy-reference Cancer Composition Score; keeps genes common to all three: DEG ∩ Cancer Composition (z-score ≥ 0.5) ∩ surfaceome list</td><td><code>final_tumor.h5ad</code></td><td>45–210 min</td></tr>
           <tr><td><strong>Module 4a</strong></td><td>Scores every candidate surface gene for efficacy and safety against one or both healthy atlases</td><td><code>final_single_gene_candidates_RRA_HPA_Tabula.csv</code></td><td>5–15 min</td></tr>
-          <tr><td><strong>Module 4b</strong></td><td>Finds optimal two-gene pairs using a genetic algorithm with AND / OR / NAND logic gates, against one or both healthy atlases</td><td><code>final_candidates_RRA_HPA_Tabula.csv</code></td><td>30–240 min</td></tr>
+          <tr><td><strong>Module 4b</strong></td><td>Finds optimal two-gene pairs using a genetic algorithm with AND / OR / AND-NOT logic gates, against one or both healthy atlases</td><td><code>final_candidates_RRA_HPA_Tabula.csv</code></td><td>30–240 min</td></tr>
         </tbody>
       </table>
     </div>
@@ -709,26 +740,31 @@ normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = 
     <div class="step-divider" id="module2">
       <div class="step-divider-num">2</div>
       <div>
-        <div class="step-divider-label">Module 2 — Cell-Type Annotation (PopV)</div>
+        <div class="step-divider-label">Module 2: Cell-Type Annotation (Popular Vote, PopV)</div>
         <div class="step-divider-sub">Skip this step if you used <code>manual_annotation_col</code> in Module 1</div>
       </div>
     </div>
 
-    <p>PopV runs multiple annotation methods in parallel (CELLTYPIST, KNN-SCVI, SCANVI, and others) and reports a majority-vote cell-type prediction for each cell. Module 1 prints the name of the Tabula Sapiens reference file recommended for your cancer type — download that file before running this step.</p>
+    <p>PopV runs multiple annotation methods in parallel (CELLTYPIST, KNN-SCVI, SCANVI, and others) and reports a majority-vote cell-type prediction for each cell. Module 1 prints the name of the Tabula Sapiens reference file recommended for your cancer type, download that file before running this step.</p>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Batch key default</strong> — if you don't pass <code>batch_key</code> below (and didn't set it in Module 1), <strong>GSM ID is used as the batch automatically</strong>. If GSM ID isn't valid for your data (e.g. pooled multi-donor GSMs), either re-run Module 1 with <code>batch_key='&lt;keyword&gt;'</code>, or pass <code>batch_key='&lt;your column name&gt;'</code> here directly.</div>
+      <div><strong>Batch key default</strong>: if you don't pass <code>batch_key</code> below (and didn't set it in Module 1), <strong>the Gene Expression Omnibus sample ID (GSM ID) is used as the batch automatically</strong>. If GSM ID isn't valid for your data (e.g. pooled multi-donor GSMs), either re-run Module 1 with <code>batch_key='&lt;keyword&gt;'</code>, or pass <code>batch_key='&lt;your column name&gt;'</code> here directly.</div>
     </div>
 
-    <div class="table-wrap">
+        <div class="callout callout-tip">
+      <span class="callout-icon">⚙️</span>
+      <div><strong>Default threshold of Module 2</strong><br>• <code>nsamples</code> (cells sampled per reference label): <b>300</b><br>All of these can be changed to suit your data by passing the parameter in the call (see the table below).</div>
+    </div>
+
+<div class="table-wrap">
       <table>
         <thead><tr><th>Parameter</th><th>Status</th><th>Default</th><th>What to change</th></tr></thead>
         <tbody>
           <tr><td><code>nsamples</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">300</span></td><td>Cells sampled per label from reference. Increase for better accuracy, decrease to save memory.</td></tr>
-          <tr><td><code>user_reference</code></td><td><span class="badge badge-required">required</span></td><td>—</td><td>Path to the Tabula Sapiens tissue reference file for your cancer type. Download from <a href="https://doi.org/10.6084/m9.figshare.27921984" target="_blank">Figshare</a> — see the cancer type table above for the exact filename.</td></tr>
+          <tr><td><code>user_reference</code></td><td><span class="badge badge-required">required</span></td><td>none</td><td>Path to the Tabula Sapiens tissue reference file for your cancer type. Download from <a href="https://doi.org/10.6084/m9.figshare.27921984" target="_blank">Figshare</a>, see the cancer type table above for the exact filename.</td></tr>
           <tr><td><code>output_dir</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"popv_results"</span></td><td>Where to save the annotated h5ad. Change if you want a custom location.</td></tr>
-          <tr><td><code>batch_key</code></td><td><span class="badge badge-optional">optional</span></td><td>auto-detected (<code>gsm_id</code> first)</td><td>Column in your query h5ad's <code>.obs</code> to use as the batch key. Defaults to GSM ID for GEO-derived data. Set this to match whatever <code>batch_key</code> you used in Module 1, or to your own h5ad's batch column name.</td></tr>
+          <tr><td><code>batch_key</code></td><td><span class="badge badge-optional">optional</span></td><td>auto-detected (<code>gsm_id</code> first)</td><td>Column in your query h5ad's <code>.obs</code> to use as the batch key. Defaults to GSM ID for Gene Expression Omnibus (GEO)-derived data. Set this to match whatever <code>batch_key</code> you used in Module 1, or to your own h5ad's batch column name.</td></tr>
           <tr><td><code>seed</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0</span></td><td>Random seed for reproducibility. Seeds python's and numpy's global RNG before annotation, and is also passed to PopV's own methods if your installed PopV version accepts a seed there. Change only if you specifically want a different run's randomness.</td></tr>
         </tbody>
       </table>
@@ -747,7 +783,7 @@ adata = popv_annotation.auto_run_popv(
     <span class="c"># If you passed batch_key="donor" in Module 1 (or your own h5ad</span>
     <span class="c"># has a "donor" column), uncomment this to match it:</span>
     <span class="c"># batch_key = "donor",</span>
-    seed = <span class="num">0</span>,  <span class="c"># reproducible by default — change only if you want different randomness</span>
+    seed = <span class="num">0</span>,  <span class="c"># reproducible by default, change only if you want different randomness</span>
 )
 
 <span class="c"># Inspect the annotation results</span>
@@ -760,33 +796,131 @@ print(adata.obs[<span class="str">"popv_majority_vote_prediction"</span>].value_
     <div class="step-divider" id="module3">
       <div class="step-divider-num">3</div>
       <div>
-        <div class="step-divider-label">Module 3 — Malignant Cell Identification &amp; Surfaceome DE</div>
+        <div class="step-divider-label">Module 3: Malignant Cell Identification &amp; Surface-Gene (Surfaceome) Differential Expression</div>
         <div class="step-divider-sub">Requires the same Tabula Sapiens reference used in Module 2</div>
       </div>
     </div>
 
-    <p>Module 3 identifies high-confidence malignant epithelial cells using two independent tools (scMalignantFinder and SCEVAN) and then narrows candidate surface genes down using <strong>three independent criteria</strong> run in parallel, keeping only genes that pass <strong>all three</strong>: (1) standard DEG — malignant epithelial vs. the non-epithelial "rest" of the same sample (Wilcoxon, log2FC/adjusted p-value); (2) a <strong>Cancer Composition Score</strong> — malignant cells vs. an external healthy reference (the same Tabula Sapiens file used above), Harmony-integrated to remove batch effects, scored per gene by how much more often it's detected in tumour cells than healthy cells; and (3) surfaceome membership (the GESP list). The <code>"intersection"</code> strategy for malignant calling — requiring both tools to agree — is strongly recommended for maximum specificity.</p>
+    <p>Module 3 identifies high-confidence malignant cells using two independent tools (scMalignantFinder and Single CEll Variational ANeuploidy analysis, SCEVAN) and then narrows candidate surface genes down using <strong>three independent criteria</strong> run in parallel, keeping only genes that pass <strong>all three</strong>: (1) standard differentially expressed gene (DEG) test: malignant cells vs. all other cells ("rest") of the same sample (Wilcoxon test, log2 fold change [log2FC] and adjusted p-value); (2) a <strong>Cancer Composition Score</strong>: malignant cells vs. an external healthy reference (the same Tabula Sapiens file used above), Harmony-integrated to remove batch effects, scored per gene by how much more often it's detected in tumour cells than healthy cells; and (3) surfaceome membership (the list of genes that encode cell-surface proteins). The <code>"intersection"</code> strategy for malignant calling, requiring both tools to agree, is strongly recommended for maximum specificity.</p>
+
+    <!-- ══════════ Module 3: BUILT-IN LABELS / OWN LABELS ══════════ -->
+    <h3 id="module3-labels" style="margin-top:30px;">Which Cells SCART Analyses: Built-in Labels &amp; Your Own Labels</h3>
+    <p>Before Module 3 looks for malignant cells, it first selects the cells that could be malignant, the cells of the tissue your tumour comes from. It does this from the cell-type labels of each cell: the Popular Vote (PopV) prediction (<code>popv_majority_vote_prediction</code>) or, if you supplied your own annotation, your annotation column. <strong>You decide on the labels after Module 2 has finished</strong>, because PopV determines which labels exist in your data: check them first, and keep the built-in selection or replace it with your own.</p>
+
+    <p><strong>Built-in labels (automatic).</strong> For every cancer type key above, SCART has a built-in list of Tabula Sapiens v2 cell-type labels. A cell is analysed if its label is <strong>any one</strong> of the labels on that list (OR). If one key covers several tumour subtypes, the list pools the labels of all of them, for example <code>lung_cancer</code> uses <em>type ii pneumocyte</em>, <em>basal cell</em> and <em>mesothelial cell</em>. When Module 3 starts, it prints the labels it selected, so you can check them before the long steps begin.</p>
+
+    <div class="download-box">
+      <div class="download-box-icon">📊</div>
+      <div class="download-box-body">
+        <strong>Which labels belong to which tumour subtype</strong>
+        <p>For every tumour subtype, this table gives the Tabula Sapiens tissue file, the malignant cell lineage, the matching labels with their cell counts, and notes on where Tabula Sapiens has no suitable label.<br>
+        <a href="SCART/external/cancer_to_TabulaSapiens_v2_tissues.xlsx" download>→ Download: cancer_to_TabulaSapiens_v2_tissues.xlsx</a> (stored in the <code>SCART/external</code> folder of the repository)</p>
+      </div>
+    </div>
+
+    <div class="warn-banner">
+      <div class="warn-banner-icon">⚠️</div>
+      <div class="warn-banner-body">
+        <strong>When you should give your own labels</strong>
+        Look up your tumour subtype in the xlsx table above and use <b>your own labels</b> if:
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          <li style="margin-bottom:4px;">its row says <code>(none in this tissue)</code> or <code>MISMATCH</code>: Tabula Sapiens has no label for that tumour's cell of origin (for example vestibular schwannoma, uveal melanoma, Wilms tumour, SCLC, Merkel cell carcinoma, cardiac myxoma, synovial sarcoma). For <code>ear_cancer</code> there is no built-in label at all, so your own labels are required;</li>
+          <li style="margin-bottom:4px;">you work with only <b>one subtype</b> of a key that covers several, the built-in list then contains labels of the other subtypes too (for example <code>blood_cancer</code> also includes T cells and stem/progenitor cells, <code>uterus_cancer</code> includes both epithelial and smooth-muscle labels);</li>
+          <li>the labels picked automatically are not the cells you want to analyse. Check the printed list, and replace it with yours.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="margin-top:22px;">How to give your own labels</h4>
+    <p>Your labels <strong>replace</strong> the built-in list completely: only cells carrying your labels are analysed, and the same labels are used in every later step (malignancy detection, the normal baseline for SCEVAN, and the "rest" group for the DEG).</p>
+
+    <div class="variant-label">Option 1: After running PopV (Module 2)</div>
+    <p>Look at the labels PopV found, then pass the ones you want to Module 3 as <code>target_cell_labels</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="kw">from</span> SCART <span class="kw">import</span> preprocessing
+
+<span class="c"># 1) See which labels PopV assigned to your cells (from Module 2)</span>
+print(adata.obs[<span class="str">"popv_majority_vote_prediction"</span>].value_counts())
+
+<span class="c"># 2) Run Module 3 with YOUR labels</span>
+adata_preprocessed = preprocessing.run_preprocessing_pipeline(
+    reference_h5ad     = <span class="str">"/path/to/Lung_TSP1_30_version2d_10X_smartseq_scvi_Nov122024.h5ad"</span>,
+    target_cell_labels = [<span class="str">"type ii pneumocyte"</span>, <span class="str">"club cell"</span>],
+                         <span class="c"># ← CHANGE: copy the labels exactly as printed in step 1</span>
+    <span class="c"># cancer_type = "lung_cancer",</span>
+                         <span class="c"># ← only needed if SCART says it cannot find the cancer type</span>
+                         <span class="c">#   (for example when you supply a PopV h5ad that you made yourself)</span>
+    log2fc_threshold   = <span class="num">2.0</span>,
+    pval_adj_threshold = <span class="num">0.05</span>,
+    malignant_strategy = <span class="str">"intersection"</span>,
+)</pre>
+    </div>
+
+    <div class="variant-label" style="margin-top:24px;">Option 2: Your own h5ad with your own annotation column (no PopV)</div>
+    <p>Give the labels in Module 1, next to <code>manual_annotation_col</code>. SCART checks them against your column straight away and stores them in the output file, so Module 3 uses them automatically, nothing extra to pass there.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
+
+annotator = SampleAnnotator(
+    <span class="str">"/path/to/my_annotated_data.h5ad"</span>,
+    cancer_type=<span class="str">"lung_cancer"</span>,
+    min_genes=<span class="num">200</span>,
+    max_mt=<span class="num">40</span>,
+    manual_annotation_col=<span class="str">"cell_type"</span>,                       <span class="c"># your annotation column</span>
+    target_cell_labels=[<span class="str">"AT2 cell"</span>, <span class="str">"Basal cell"</span>],         <span class="c"># ← CHANGE: exact labels from that column</span>
+)
+normal, tumor, unspecified, annotation_info, query_h5ad, cancer_type, results = annotator.run()
+
+<span class="c"># Then go straight to Module 3: it picks up your labels automatically.</span></pre>
+    </div>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Cancer Composition Score</strong> — alongside the standard DEG test, Module 3 Harmony-integrates your malignant cells with a healthy reference dataset and computes a per-gene "Cancer Composition Score" (how much more a gene is detected in tumour cells vs. healthy cells, expressed as a difference of z-scores). Genes are only kept in the final output if they pass this score <strong>and</strong> the DEG test <strong>and</strong> are on the surfaceome list — not any one of the three alone. This step always reuses the same <code>reference_h5ad</code> you already provide above — there's no separate file to download or path to configure. It also saves a before/after UMAP plot (unintegrated vs. Harmony-integrated) so you can visually confirm the integration worked.</div>
+      <div><strong>Rules for your own labels</strong>
+      <br>• Spell them <b>exactly</b> as they appear in the label column: same capital letters, spaces and punctuation. (The built-in labels are matched more loosely: capitals, extra spaces and a trailing "s" are ignored, but yours are not.)
+      <br>• Always give them as a <b>list</b>, one entry per label. A label that contains a comma, such as <code>"cd4-positive, alpha-beta t cell"</code>, is one entry; a single string is never split at commas.
+      <br>• If a label is spelled wrongly, SCART stops before the long steps, suggests the closest label (<em>"did you mean …?"</em>) and prints every label available in your data.
+      <br>• Labels given to Module 3 directly override labels stored by Module 1.
+      <br>• If you do not give any labels, the built-in list for your cancer type is used.</div>
     </div>
 
-    <div class="table-wrap">
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div><strong>Reference file for your subtype</strong>: the xlsx table also shows which Tabula Sapiens tissue file each subtype belongs to, which can differ from the file listed for its key (for example GIST uses the Stomach file, and T-cell leukaemia uses the Blood file). Pass that file as <code>user_reference</code> in Module 2 and as <code>reference_h5ad</code> in Module 3.</div>
+    </div>
+
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div><strong>Cancer Composition Score</strong>: alongside the standard DEG test, Module 3 Harmony-integrates your malignant cells with a healthy reference dataset and computes a per-gene "Cancer Composition Score" (how much more a gene is detected in tumour cells vs. healthy cells, expressed as a difference of z-scores). Genes are only kept in the final output if they pass this score <strong>and</strong> the DEG test <strong>and</strong> are on the surfaceome list, not any one of the three alone. This step always reuses the same <code>reference_h5ad</code> you already provide above, there's no separate file to download or path to configure. It also saves a before/after Uniform Manifold Approximation and Projection (UMAP) plot (unintegrated vs. Harmony-integrated) so you can visually confirm the integration worked.</div>
+    </div>
+
+        <div class="callout callout-tip">
+      <span class="callout-icon">⚙️</span>
+      <div><strong>Default thresholds of Module 3</strong><br>• <code>log2fc_threshold</code> (minimum log2 fold change): <b>1.0</b><br>• <code>pval_adj_threshold</code> (maximum adjusted p-value): <b>0.05</b><br>• <code>cc_score_threshold</code> (minimum Cancer Composition Score): <b>0.5</b><br>• <code>malignant_strategy</code>: <b>"intersection"</b> (both tools must agree)<br>• <code>scevan_ref_max_cells</code> (normal reference cells for SCEVAN): <b>500</b><br>• <code>min_malignant_per_sample</code> (samples with fewer malignant cells are removed): <b>100</b><br>All of these can be changed to suit your data by passing the parameter in the call (see the table below). The downregulated genes for Module 4b use the same log2FC and adjusted p-value cutoffs.</div>
+    </div>
+
+<div class="table-wrap">
       <table>
         <thead><tr><th>Parameter</th><th>Status</th><th>Default</th><th>What to change</th></tr></thead>
         <tbody>
-          <tr><td><code>reference_h5ad</code></td><td><span class="badge badge-required">required</span></td><td>—</td><td>Path to the same Tabula Sapiens file used in Module 2.</td></tr>
-          <tr><td><code>malignant_strategy</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"intersection"</span></td><td>Use <code>"intersection"</code> (both tools agree — most specific), <code>"scMalignant"</code> (no SCEVAN), or <code>"scevan"</code> (SCEVAN only).</td></tr>
-          <tr><td><code>log2fc_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">2.0</span></td><td>Minimum log2 fold-change for a gene to be called differentially expressed. Lower = more genes reported.</td></tr>
+          <tr><td><code>reference_h5ad</code></td><td><span class="badge badge-required">required</span></td><td>none</td><td>Path to the same Tabula Sapiens file used in Module 2.</td></tr>
+          <tr><td><code>target_cell_labels</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">None</span></td><td>List of your own cell-type labels, matched <strong>exactly</strong> against <code>popv_majority_vote_prediction</code>, e.g. <code>["plasma cell", "B cell"]</code>. When given, only these cells are analysed and the built-in labels of your cancer type are ignored. If left out, labels stored by Module 1 are used, otherwise the built-in labels.</td></tr>
+          <tr><td><code>cancer_type</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">None</span></td><td>Normally read from the output of Module 1. Pass it here (e.g. <code>"lung_cancer"</code>) only if SCART cannot find the cancer type, for example with a PopV h5ad you made yourself.</td></tr>
+          <tr><td><code>malignant_strategy</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"intersection"</span></td><td>Use <code>"intersection"</code> (both tools agree, most specific), <code>"scMalignant"</code> (no SCEVAN), or <code>"scevan"</code> (SCEVAN only).</td></tr>
+          <tr><td><code>log2fc_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">1.0</span></td><td>Minimum log2 fold-change for a gene to be called differentially expressed. Lower = more genes reported. The downregulated genes use the same cutoff (below minus this value).</td></tr>
           <tr><td><code>pval_adj_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.05</span></td><td>Maximum adjusted p-value. Lower = stricter statistical cutoff.</td></tr>
-          <tr><td><code>scevan_ref_max_cells</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">100</span></td><td>Max normal reference cells given to SCEVAN. Increase (up to 500) for a more stable baseline; decrease to save memory.</td></tr>
+          <tr><td><code>scevan_ref_max_cells</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">500</span></td><td>Max normal reference cells given to SCEVAN. Lower it (for example to 100) to save memory and run time; <code>None</code> uses all available reference cells.</td></tr>
           <tr><td><code>scevan_par_cores</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">1</span></td><td>CPU cores for SCEVAN. Set to the number of cores available on your machine to speed things up.</td></tr>
           <tr><td><code>scevan_batch_size</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">3000</span></td><td>Cells processed per SCEVAN batch. Lower if you run out of memory.</td></tr>
           <tr><td><code>scevan_organism</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"human"</span></td><td>Set to <code>"mouse"</code> for mouse data.</td></tr>
-          <tr><td><code>run_cancer_composition</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">True</span></td><td>Whether to run the Harmony-integrated Cancer Composition Score step at all — it uses the same <code>reference_h5ad</code> above, no separate file needed. Set <code>False</code> to skip it and fall back to DEG ∩ surfaceome only (the old Module 3 behaviour).</td></tr>
+          <tr><td><code>run_cancer_composition</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">True</span></td><td>Whether to run the Harmony-integrated Cancer Composition Score step at all, it uses the same <code>reference_h5ad</code> above, no separate file needed. Set <code>False</code> to skip it and fall back to DEG ∩ surfaceome only (the old Module 3 behaviour).</td></tr>
           <tr><td><code>cc_score_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.5</span></td><td>Minimum Cancer Composition Score (Tumour_Z − Healthy_Z) for a gene to pass this criterion. Lower = more genes pass; raise for stricter tumour-preferential selection.</td></tr>
-          <tr><td><code>cc_n_top_genes</code>, <code>cc_n_pcs</code>, <code>cc_max_iter_harmony</code>, <code>cc_theta</code>, <code>cc_seed</code>, <code>cc_tumor_batch_key</code>, <code>cc_healthy_batch_key</code></td><td><span class="badge badge-optional">optional</span></td><td>see below</td><td>Harmony integration settings for the Cancer Composition step (HVG count, PCA dimensions, Harmony iterations/diversity penalty/seed, and batch columns). Defaults match <code>run_harmony_integration.py</code> and auto-detect batch columns — only change these if you know you need to.</td></tr>
+          <tr><td><code>cc_n_top_genes</code>, <code>cc_n_pcs</code>, <code>cc_max_iter_harmony</code>, <code>cc_theta</code>, <code>cc_seed</code>, <code>cc_tumor_batch_key</code>, <code>cc_healthy_batch_key</code></td><td><span class="badge badge-optional">optional</span></td><td>see below</td><td>Harmony integration settings for the Cancer Composition step (highly variable gene [HVG] count, principal component analysis [PCA] dimensions, Harmony iterations/diversity penalty/seed, and batch columns). Defaults match <code>run_harmony_integration.py</code> and auto-detect batch columns, only change these if you know you need to.</td></tr>
         </tbody>
       </table>
     </div>
@@ -798,6 +932,8 @@ print(adata.obs[<span class="str">"popv_majority_vote_prediction"</span>].value_
 <span class="c"># USER: replace the reference path with your Tabula Sapiens file</span>
 adata_preprocessed = preprocessing.run_preprocessing_pipeline(
     reference_h5ad     = <span class="str">"/path/to/Ovary_TSP1_30_version2d_10X_smartseq_scvi_Nov262024.h5ad"</span>,
+    <span class="c"># target_cell_labels = ["type ii pneumocyte", "club cell"],  # OPTIONAL: your own exact labels</span>
+    <span class="c"># cancer_type        = "lung_cancer",                       # OPTIONAL: only if SCART cannot find it</span>
     log2fc_threshold   = <span class="num">2.0</span>,
     pval_adj_threshold = <span class="num">0.05</span>,
     malignant_strategy = <span class="str">"intersection"</span>,
@@ -825,29 +961,39 @@ print(adata_preprocessed.uns[<span class="str">"final_gene_selection"</span>])
 #   preprocessing_results/cancer_composition/cancer_composition_cancer_composition_scores.csv</span></pre>
     </div>
 
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div><strong>Downregulated genes for Module 4b</strong>: besides the upregulated candidate genes, <code>final_tumor.h5ad</code> now also stores the <em>downregulated</em> surfaceome genes (log2FC below minus the <code>log2fc_threshold</code> and adjusted p-value below <code>pval_adj_threshold</code>, the same thresholds as above). Module 4b uses them as gene B of the <code>A &amp; !B</code> gate. Files made by an older version of SCART do not contain them: re-run Module 3 once before Module 4b.</div>
+    </div>
+
     <!-- ══════════════ MODULE 4a ══════════════ -->
     <div class="step-divider" id="module4a">
       <div class="step-divider-num">4a</div>
       <div>
-        <div class="step-divider-label">Module 4a — Single-Gene CAR-T Target Scoring</div>
+        <div class="step-divider-label">Module 4a: Single-Gene Chimeric Antigen Receptor (CAR) T-cell Target Scoring</div>
         <div class="step-divider-sub">Requires the Module 4 healthy atlas file(s) downloaded from Zenodo</div>
       </div>
     </div>
 
-    <p>Module 4a scores every surface gene identified in Module 3 for two properties: <strong>Efficacy</strong> (how well the gene distinguishes tumour cells) and <strong>Safety</strong> (how absent the gene is from healthy tissue). Higher is better for both. Safety can be checked against either healthy atlas alone, or — recommended — against <strong>both independently</strong>, with the two ranked gene lists then combined via Robust Rank Aggregation (RRA) so a candidate only counts as "safe" once two independent references agree.</p>
+    <p>Module 4a scores every surface gene identified in Module 3 for two properties: <strong>Efficacy</strong> (how well the gene distinguishes tumour cells) and <strong>Safety</strong> (how absent the gene is from healthy tissue). Higher is better for both. Safety can be checked against either healthy atlas alone, or (recommended) against <strong>both independently</strong>, with the two ranked gene lists then combined via Robust Rank Aggregation (RRA) so a candidate only counts as "safe" once two independent references agree.</p>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div>You only need to download and supply the atlas file you're actually using. Set <code>atlas="hpa"</code> with just <code>hpa_path=</code>, or <code>atlas="tabula"</code> with just <code>tabula_path=</code> — the other path argument is not required and can be left out entirely. Both files (and both path arguments) are only needed when <code>atlas="both"</code>.</div>
+      <div>You only need to download and supply the atlas file you're actually using. Set <code>atlas="hpa"</code> with just <code>hpa_path=</code>, or <code>atlas="tabula"</code> with just <code>tabula_path=</code>, the other path argument is not required and can be left out entirely. Both files (and both path arguments) are only needed when <code>atlas="both"</code>.</div>
     </div>
 
-    <div class="table-wrap">
+        <div class="callout callout-tip">
+      <span class="callout-icon">⚙️</span>
+      <div><strong>Default thresholds of Module 4a</strong><br>• <code>safety_threshold</code> (fraction of healthy cell types that must not express the gene): <b>0.9</b><br>• <code>rra_efficacy_threshold</code> (efficacy cutoff in both atlases, used with <code>atlas="both"</code>): <b>0.7</b><br>• <code>rra_safety_threshold</code> (safety cutoff in both atlases, used with <code>atlas="both"</code>): <b>0.9</b><br>All of these can be changed to suit your data by passing the parameter in the call (see the table below). Lower a threshold to get more candidates; raise it for stricter results.</div>
+    </div>
+
+<div class="table-wrap">
       <table>
         <thead><tr><th>Parameter</th><th>Status</th><th>Default</th><th>What to change</th></tr></thead>
         <tbody>
           <tr><td><code>atlas</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"both"</span></td><td>Which healthy atlas(es) to score safety against: <code>"hpa"</code>, <code>"tabula"</code>, or <code>"both"</code>. <code>"both"</code> runs against each atlas independently and combines the results with RRA; <code>"hpa"</code>/<code>"tabula"</code> return a single result from that one atlas only.</td></tr>
-          <tr><td><code>hpa_path</code></td><td><span class="badge badge-optional">optional</span></td><td>—</td><td>Path to your local copy of <code>hpa_alltissues_geosketch_10k.h5ad</code>. Needed when <code>atlas="hpa"</code> or <code>"both"</code>. If omitted, SCART auto-searches the current directory and <code>./healthy_atlases/</code> for this filename.</td></tr>
-          <tr><td><code>tabula_path</code></td><td><span class="badge badge-optional">optional</span></td><td>—</td><td>Path to your local copy of <code>tabula_sapiens_alltissues_10k.h5ad</code>. Needed when <code>atlas="tabula"</code> or <code>"both"</code>. Same auto-detection rule as <code>hpa_path</code>.</td></tr>
+          <tr><td><code>hpa_path</code></td><td><span class="badge badge-optional">optional</span></td><td>none</td><td>Path to your local copy of <code>hpa_alltissues_geosketch_10k.h5ad</code>. Needed when <code>atlas="hpa"</code> or <code>"both"</code>. If omitted, SCART auto-searches the current directory and <code>./healthy_atlases/</code> for this filename.</td></tr>
+          <tr><td><code>tabula_path</code></td><td><span class="badge badge-optional">optional</span></td><td>none</td><td>Path to your local copy of <code>tabula_sapiens_alltissues_10k.h5ad</code>. Needed when <code>atlas="tabula"</code> or <code>"both"</code>. Same auto-detection rule as <code>hpa_path</code>.</td></tr>
           <tr><td><code>safety_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.9</span></td><td>Fraction of healthy cell types that must NOT express the target, applied within each atlas's own evaluation. 0.9 = 90% safety (recommended). Lower to get more candidates, raise for stricter safety.</td></tr>
           <tr><td><code>rra_efficacy_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.7</span></td><td>Only used when <code>atlas="both"</code>. A gene must clear this efficacy threshold in BOTH atlases to enter the final RRA-combined ranking.</td></tr>
           <tr><td><code>rra_safety_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.9</span></td><td>Only used when <code>atlas="both"</code>. A gene must clear this safety threshold in BOTH atlases to enter the final RRA-combined ranking.</td></tr>
@@ -855,8 +1001,8 @@ print(adata_preprocessed.uns[<span class="str">"final_gene_selection"</span>])
       </table>
     </div>
 
-    <div class="variant-label">Variant A — Using both atlases (recommended, default)</div>
-    <p>Runs against HPA and Tabula Sapiens independently, then combines the two ranked gene lists via Robust Rank Aggregation (RRA) — a gene only counts as "safe" once both independent references agree.</p>
+    <div class="variant-label">Variant A: Using both atlases (recommended, default)</div>
+    <p>Runs against the Human Protein Atlas (HPA) and Tabula Sapiens independently, then combines the two ranked gene lists via Robust Rank Aggregation (RRA), a gene only counts as "safe" once both independent references agree.</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -875,20 +1021,20 @@ df_hpa    = result[<span class="str">"hpa"</span>]
 df_tabula = result[<span class="str">"tabula"</span>]
 df_rra    = result[<span class="str">"rra"</span>]
 
-print(<span class="str">"Top 10 — HPA only:"</span>);            print(df_hpa.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
-print(<span class="str">"Top 10 — Tabula Sapiens only:"</span>); print(df_tabula.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
-print(<span class="str">"Top 10 — RRA-combined:"</span>);        print(df_rra.head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (HPA only):"</span>);            print(df_hpa.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (Tabula Sapiens only):"</span>); print(df_tabula.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (RRA-combined):"</span>);        print(df_rra.head(<span class="num">10</span>))
 
 <span class="c"># Outputs saved to:
 #   single_gene_results_hpa.csv / single_gene_results_tabula.csv   → per-atlas results
 #   final_single_gene_candidates_RRA_HPA_Tabula.csv                → RRA-combined ranking (start here)</span></pre>
     </div>
 
-    <div class="variant-label" style="margin-top:24px;">Variant B — Using a single atlas</div>
-    <p>If you only downloaded one reference file, or only want to check safety against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and supply only that atlas's path — the other <code>*_path</code> argument is not required. No second run, no RRA — <code>run()</code> returns a single <code>DataFrame</code>, exactly as it did before RRA existed.</p>
+    <div class="variant-label" style="margin-top:24px;">Variant B: Using a single atlas</div>
+    <p>If you only downloaded one reference file, or only want to check safety against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and supply only that atlas's path, the other <code>*_path</code> argument is not required. No second run, no RRA, <code>run()</code> returns a single <code>DataFrame</code>, exactly as it did before RRA existed.</p>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — HPA only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · HPA only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> one_gene_combination
 
 df = one_gene_combination.run(
@@ -905,7 +1051,7 @@ print(top.head(<span class="num">20</span>))
     </div>
 
     <div class="code-wrap" style="margin-top:16px;">
-      <div class="code-header"><span class="code-lang">python — Tabula Sapiens only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Tabula Sapiens only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> one_gene_combination
 
 df = one_gene_combination.run(
@@ -925,40 +1071,50 @@ print(top.head(<span class="num">20</span>))
     <div class="step-divider" id="module4b">
       <div class="step-divider-num">4b</div>
       <div>
-        <div class="step-divider-label">Module 4b — Two-Gene Logic-Gate Scoring</div>
+        <div class="step-divider-label">Module 4b: Two-Gene Logic-Gate Scoring</div>
         <div class="step-divider-sub">Searches for optimal gene pairs using a genetic algorithm</div>
       </div>
     </div>
 
-    <p>Module 4b extends the single-gene analysis to pairs of genes, evaluated with three logic gates: <code>A &amp; B</code> (both expressed), <code>A | B</code> (either expressed), and <code>A &amp;! B</code> (A expressed, B not expressed — NAND gate for safety). A genetic algorithm efficiently searches the combination space. Like Module 4a, it can score safety against either healthy atlas alone, or — recommended, and the default — against <strong>both independently</strong>, combining the two ranked candidate-pair lists via Robust Rank Aggregation (RRA).</p>
+    <p>Module 4b extends the single-gene analysis to pairs of genes, evaluated with three logic gates: <code>A &amp; B</code> (both expressed), <code>A | B</code> (either expressed), and <code>A &amp; !B</code> (A expressed, B not expressed, an AND-NOT gate for safety). For <code>A &amp; B</code> and <code>A | B</code>, both genes come from the upregulated genes; for <code>A &amp; !B</code>, gene A comes from the upregulated genes and gene B from the <strong>downregulated</strong> genes (surfaceome genes that are lower in the tumour), so healthy cells that carry B are spared. A genetic algorithm (GA) efficiently searches the combination space. Like Module 4a, it can score safety against either healthy atlas alone, or (recommended, and the default) against <strong>both independently</strong>, combining the two ranked candidate-pair lists via Robust Rank Aggregation (RRA).</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>Needs the downregulated genes from Module 3</strong>: gene B of the <code>A &amp; !B</code> gate is taken from the downregulated genes stored in <code>final_tumor.h5ad</code>. If your file was made by an older version of SCART, Module 4b stops with a message asking you to re-run Module 3 once.</div>
+    </div>
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div>Same rule as Module 4a: you only need the atlas file you're actually using. Set <code>atlas="hpa"</code> with just <code>hpa_path=</code>, or <code>atlas="tabula"</code> with just <code>tabula_path=</code> — the other path argument isn't required. Both files are only needed when <code>atlas="both"</code>.</div>
+      <div>Same rule as Module 4a: you only need the atlas file you're actually using. Set <code>atlas="hpa"</code> with just <code>hpa_path=</code>, or <code>atlas="tabula"</code> with just <code>tabula_path=</code>, the other path argument isn't required. Both files are only needed when <code>atlas="both"</code>.</div>
     </div>
 
-    <div class="table-wrap">
+        <div class="callout callout-tip">
+      <span class="callout-icon">⚙️</span>
+      <div><strong>Default thresholds of Module 4b</strong><br>• <code>safety_threshold</code>: <b>0.9</b>, <code>rra_efficacy_threshold</code>: <b>0.7</b>, <code>rra_safety_threshold</code>: <b>0.9</b> (same meaning as in Module 4a)<br>• Genetic algorithm (GA) settings: <code>pop_size</code> <b>1000</b>, <code>Gmax</code> (maximum generations) <b>100</b>, <code>patience</code> (early stop) <b>50</b>, <code>n_runs</code> (independent runs) <b>10</b>, <code>n_islands</code> <b>8</b><br>All of these can be changed to suit your data by passing the parameter in the call (see the table below).</div>
+    </div>
+
+<div class="table-wrap">
       <table>
         <thead><tr><th>Parameter</th><th>Status</th><th>Default</th><th>What to change</th></tr></thead>
         <tbody>
           <tr><td><code>atlas</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">"both"</span></td><td>Same meaning as Module 4a: <code>"hpa"</code>, <code>"tabula"</code>, or <code>"both"</code>.</td></tr>
-          <tr><td><code>hpa_path</code></td><td><span class="badge badge-optional">optional</span></td><td>—</td><td>Path to your local copy of <code>hpa_alltissues_geosketch_10k.h5ad</code>. Same file and auto-detection rule as Module 4a.</td></tr>
-          <tr><td><code>tabula_path</code></td><td><span class="badge badge-optional">optional</span></td><td>—</td><td>Path to your local copy of <code>tabula_sapiens_alltissues_10k.h5ad</code>. Same file and auto-detection rule as Module 4a.</td></tr>
-          <tr><td><code>safety_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.9</span></td><td>Same as Module 4a — applied as the GA fitness cutoff inside each atlas's own search.</td></tr>
+          <tr><td><code>hpa_path</code></td><td><span class="badge badge-optional">optional</span></td><td>none</td><td>Path to your local copy of <code>hpa_alltissues_geosketch_10k.h5ad</code>. Same file and auto-detection rule as Module 4a.</td></tr>
+          <tr><td><code>tabula_path</code></td><td><span class="badge badge-optional">optional</span></td><td>none</td><td>Path to your local copy of <code>tabula_sapiens_alltissues_10k.h5ad</code>. Same file and auto-detection rule as Module 4a.</td></tr>
+          <tr><td><code>safety_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.9</span></td><td>Same as Module 4a: applied as the GA fitness cutoff inside each atlas's own search.</td></tr>
           <tr><td><code>rra_efficacy_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.7</span></td><td>Only used when <code>atlas="both"</code>. Same meaning as Module 4a.</td></tr>
           <tr><td><code>rra_safety_threshold</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">0.9</span></td><td>Only used when <code>atlas="both"</code>. Same meaning as Module 4a.</td></tr>
           <tr><td><code>pop_size</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">1000</span></td><td>Total population size per seed, split evenly across the islands. Larger = more thorough search but slower.</td></tr>
           <tr><td><code>Gmax</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">100</span></td><td>Maximum number of generations the algorithm runs.</td></tr>
           <tr><td><code>patience</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">50</span></td><td>Early stop if no improvement for N generations.</td></tr>
           <tr><td><code>n_runs</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">10</span></td><td>Independent GA runs (different random seeds), run in parallel via joblib and combined afterward. More runs = more robust results.</td></tr>
-          <tr><td><code>n_jobs</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">None</span></td><td>Parallel workers across seeds. Defaults to <code>n_runs</code> (one worker per seed) — lower this if <code>n_runs</code> exceeds your available CPU cores.</td></tr>
-          <tr><td><code>n_islands</code>, <code>migrate_interval</code>, <code>migrate_k</code>, <code>and_quota_frac</code>, <code>nand_quota_frac</code>, <code>gate_min_frac</code>, <code>mutpb</code>, <code>sbx_eta</code></td><td><span class="badge badge-optional">optional</span></td><td>see below</td><td>Island-model GA configuration — gate-quota population seeding, ring migration, gate-quota selection, and SBX crossover. Defaults match the reference script and work well for most runs; see the <a href="algorithm.html">Genetic Algorithm page</a> for what each one controls.</td></tr>
+          <tr><td><code>n_jobs</code></td><td><span class="badge badge-optional">optional</span></td><td><span class="badge badge-default">None</span></td><td>Parallel workers across seeds. Defaults to <code>n_runs</code> (one worker per seed), lower this if <code>n_runs</code> exceeds your available central processing unit (CPU) cores.</td></tr>
+          <tr><td><code>n_islands</code>, <code>migrate_interval</code>, <code>migrate_k</code>, <code>and_quota_frac</code>, <code>nand_quota_frac</code>, <code>gate_min_frac</code>, <code>mutpb</code>, <code>sbx_eta</code></td><td><span class="badge badge-optional">optional</span></td><td>see below</td><td>Island-model GA configuration, gate-quota population seeding, ring migration, gate-quota selection, and SBX crossover. Defaults match the reference script and work well for most runs; see the <a href="algorithm.html">Genetic Algorithm page</a> for what each one controls.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="variant-label">Variant A — Using both atlases (recommended, default)</div>
-    <p>Runs the full GA search independently against HPA and Tabula Sapiens, then combines the two ranked candidate-pair lists via Robust Rank Aggregation (RRA).</p>
+    <div class="variant-label">Variant A: Using both atlases (recommended, default)</div>
+    <p>Runs the full genetic algorithm (GA) search independently against the Human Protein Atlas (HPA) and Tabula Sapiens, then combines the two ranked candidate-pair lists via Robust Rank Aggregation (RRA).</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -981,9 +1137,9 @@ df_hof_hpa,    df_all_hpa    = result[<span class="str">"hpa"</span>]
 df_hof_tabula, df_all_tabula = result[<span class="str">"tabula"</span>]
 df_rra                       = result[<span class="str">"rra"</span>]
 
-print(<span class="str">"Top 10 — HPA only:"</span>);            print(df_hof_hpa.head(<span class="num">10</span>))
-print(<span class="str">"Top 10 — Tabula Sapiens only:"</span>); print(df_hof_tabula.head(<span class="num">10</span>))
-print(<span class="str">"Top 10 — RRA-combined:"</span>);        print(df_rra.head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (HPA only):"</span>);            print(df_hof_hpa.head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (Tabula Sapiens only):"</span>); print(df_hof_tabula.head(<span class="num">10</span>))
+print(<span class="str">"Top 10 (RRA-combined):"</span>);        print(df_rra.head(<span class="num">10</span>))
 
 <span class="c"># Outputs saved to:
 #   two_gene_complete_hpa.csv / two_gene_hof_hpa.csv       → per-atlas full results
@@ -991,11 +1147,11 @@ print(<span class="str">"Top 10 — RRA-combined:"</span>);        print(df_rra.
 #   final_candidates_RRA_HPA_Tabula.csv                    → RRA-combined ranking (start here)</span></pre>
     </div>
 
-    <div class="variant-label" style="margin-top:24px;">Variant B — Using a single atlas</div>
-    <p>If you only downloaded one reference file, or only want to search against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and supply only that atlas's path. Only one GA search runs, no RRA — <code>run()</code> returns <code>(df_hof, df_all)</code> exactly as it did before RRA existed.</p>
+    <div class="variant-label" style="margin-top:24px;">Variant B: Using a single atlas</div>
+    <p>If you only downloaded one reference file, or only want to search against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and supply only that atlas's path. Only one GA search runs, no RRA, <code>run()</code> returns <code>(df_hof, df_all)</code> exactly as it did before RRA existed.</p>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — HPA only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · HPA only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> two_gene_combination
 
 df_hof, df_all = two_gene_combination.run(
@@ -1016,7 +1172,7 @@ print(<span class="str">"Top AND-gate pairs:"</span>); print(and_pairs.head(<spa
     </div>
 
     <div class="code-wrap" style="margin-top:16px;">
-      <div class="code-header"><span class="code-lang">python — Tabula Sapiens only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Tabula Sapiens only</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> two_gene_combination
 
 df_hof, df_all = two_gene_combination.run(
@@ -1039,16 +1195,16 @@ print(<span class="str">"Top AND-gate pairs:"</span>); print(and_pairs.head(<spa
     <!-- ═══════════════════════════════════════════════════════════════════
          COMPLETE EXAMPLE SCRIPT
     ════════════════════════════════════════════════════════════════════════ -->
-    <h2 id="complete-script">Complete Example Script — All Scenarios &amp; Parameters Explained</h2>
-    <p>Below is a single, fully annotated script that covers every input scenario and explains every parameter you might want to change. Read through it top to bottom — each line that you are likely to edit is marked with a plain-English comment explaining what it does and what happens when you change it. Copy the version that matches your data, replace the highlighted paths and values, and run it.</p>
+    <h2 id="complete-script">Complete Example Script: All Scenarios &amp; Parameters Explained</h2>
+    <p>Below is a single, fully annotated script that covers every input scenario and explains every parameter you might want to change. Read through it top to bottom, each line that you are likely to edit is marked with a plain-English comment explaining what it does and what happens when you change it. Copy the version that matches your data, replace the highlighted paths and values, and run it.</p>
 
     <div class="callout callout-info">
       <span class="callout-icon">ℹ️</span>
-      <div><strong>How to use this script</strong> — You can save it as a <strong>.py file and run with <code>python my_script.py</code></strong>, or embed it in an <strong>HPC/SLURM batch script</strong>. The Python code itself is identical in all three cases. See the <a href="install.html#jupyter-notebook">Installation page</a> for Jupyter and HPC/SLURM setup details.</div>
+      <div><strong>How to use this script</strong>: You can save it as a <strong>.py file and run with <code>python my_script.py</code></strong>, or embed it in a <strong>high-performance computing (HPC) / SLURM (Simple Linux Utility for Resource Management) batch script</strong>. The Python code itself is identical in all three cases. See the <a href="install.html#jupyter-notebook">Installation page</a> for Jupyter and HPC/SLURM setup details.</div>
     </div>
 
     <!-- ── QUICK START ── -->
-    <h3 style="margin-top:32px;">Quick Start — Full pipeline in one script</h3>
+    <h3 style="margin-top:32px;">Quick Start: Full pipeline in one script</h3>
     <p>Paste all modules into a single cell and execute at once. Useful for automated runs or re-running end-to-end. For running each module in its own Jupyter cell and inspecting intermediate outputs, see the <a href="https://csblab23.github.io/SCART/docs/pages/install.html#jupyter-notebook">Jupyter Notebook section on the Installation page</a>. [This is an example dataset]</p>
 
     <div class="callout callout-tip">
@@ -1057,8 +1213,8 @@ print(<span class="str">"Top AND-gate pairs:"</span>); print(and_pairs.head(<spa
     </div>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Full SCART pipeline · Quick Start</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-      <pre><span class="c"># ── Full SCART pipeline — single cell ──────────────────────────────────────</span>
+      <div class="code-header"><span class="code-lang">python · Full SCART pipeline · Quick Start</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c"># ── Full SCART pipeline, single cell ──────────────────────────────────────</span>
 
 <span class="kw">import</span> SCART
 <span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
@@ -1088,7 +1244,7 @@ adata_preprocessed = preprocessing.run_preprocessing_pipeline(
     scevan_subclones     = <span class="kw">False</span>,
     scevan_batch_size    = <span class="num">3000</span>,
     <span class="c"># Cancer Composition Score runs by default (reuses reference_h5ad above</span>
-    <span class="c"># as the healthy reference) — final genes = DEG ∩ Cancer Composition ∩ surfaceome</span>
+    <span class="c"># as the healthy reference), final genes = DEG ∩ Cancer Composition ∩ surfaceome</span>
     cc_score_threshold    = <span class="num">0.5</span>,
 )
 
@@ -1116,16 +1272,16 @@ df_rra_pairs = result_4b[<span class="str">"rra"</span>]  <span class="c"># RRA-
     </div>
 
     <!-- ── STEP 1 ── -->
-    <h3 style="margin-top:32px;">Step 1 — Choose your input (pick one of three scenarios)</h3>
+    <h3 style="margin-top:32px;">Step 1: Choose your input (pick one of three scenarios)</h3>
     <p>The only thing that changes between scenarios is how you construct the <code>SampleAnnotator</code> call. Everything from Module 2 onwards is identical regardless of which scenario you use.</p>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Module 1 · Data Input</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Module 1 · Data Input</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">import</span> SCART
 <span class="kw">from</span> SCART.geo_fetcher <span class="kw">import</span> SampleAnnotator
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ① — One GEO accession ID
+#  SCENARIO ①: One GEO accession ID
 #  Use this when your data comes from a public GEO dataset.
 #  SCART downloads and processes everything automatically.
 # ════════════════════════════════════════════════════════════════════════════</span>
@@ -1145,14 +1301,14 @@ annotator = SampleAnnotator(
 
     max_mt=<span class="num">40</span>,             <span class="c"># ← OPTIONAL quality filter: cells where more than this</span>
                            <span class="c">#   percentage of reads come from mitochondrial genes are</span>
-                           <span class="c">#   removed — high mitochondrial content usually means</span>
+                           <span class="c">#   removed, high mitochondrial content usually means</span>
                            <span class="c">#   a dying or damaged cell. Typical range: 20–50.</span>
                            <span class="c">#   Remove this line entirely to skip the filter.</span>
 
     <span class="c"># batch_key="donor",</span>
                            <span class="c"># ← OPTIONAL, commented out by default. Without it, GSM ID</span>
                            <span class="c">#   is used as the batch automatically (correct for most</span>
-                           <span class="c">#   data — one GSM = one library). Only uncomment this if</span>
+                           <span class="c">#   data, one GSM = one library). Only uncomment this if</span>
                            <span class="c">#   one GSM in your GSE actually pools multiple patients/</span>
                            <span class="c">#   donors: SCART will search each sample's GEO metadata</span>
                            <span class="c">#   for a field matching your keyword (e.g. "donor: P1")</span>
@@ -1161,7 +1317,7 @@ annotator = SampleAnnotator(
 )
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ② — Multiple GEO datasets merged into one analysis
+#  SCENARIO ②: Multiple GEO datasets merged into one analysis
 #  Use this when you want to combine data from several GEO studies.
 #  All datasets must be from the same cancer type.
 #  Output will be saved as combined_tumor.h5ad
@@ -1176,8 +1332,8 @@ annotator = SampleAnnotator(
 # )
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ② VARIANT — Exclude specific samples from a GEO dataset
-#  Use this when a dataset contains samples you do not want — for example,
+#  SCENARIO ② VARIANT: Exclude specific samples from a GEO dataset
+#  Use this when a dataset contains samples you do not want, for example,
 #  a CAR-T therapy study may include engineered CAR-T cell products alongside
 #  patient tumour samples. Run without exclude_gsm_ids first to see the full
 #  sample list printed by SCART, then re-run adding the IDs to drop.
@@ -1195,7 +1351,7 @@ annotator = SampleAnnotator(
 # )
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ③ — Your own h5ad file(s)
+#  SCENARIO ③: Your own h5ad file(s)
 #  Use this when you already have processed scRNA-seq data as an h5ad file.
 #  The file MUST contain raw (unnormalised) integer counts.
 #  Output will be saved as input_tumor.h5ad
@@ -1209,15 +1365,15 @@ annotator = SampleAnnotator(
 # )
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ③ VARIANT — h5ad with your own cell-type labels (skip PopV)
+#  SCENARIO ③ VARIANT: h5ad with your own cell-type labels (skip PopV)
 #  Use this when your h5ad already has reliable cell-type annotations from
 #  Seurat, CellTypist, or another tool. Setting manual_annotation_col means
-#  Module 2 (PopV) is skipped entirely — go straight to Module 3 after run().
+#  Module 2 (PopV) is skipped entirely, go straight to Module 3 after run().
 #
-#  IMPORTANT: epithelial cell labels in your column MUST contain the phrase
-#  "epithelial cell" (case-insensitive) for Module 3 to find them.
-#  Valid:   "glandular epithelial cell", "ovarian surface epithelial cell"
-#  Invalid: "Epithelial", "epithelial_cells", "cancer cell"
+#  Module 3 analyses the cells whose label is on the built-in list for your
+#  cancer_type (case, extra spaces and a trailing "s" are ignored). If your
+#  labels are named differently, do NOT rename them, give the labels you want
+#  with target_cell_labels below (exact spelling, as a list).
 # ════════════════════════════════════════════════════════════════════════════
 
 # annotator = SampleAnnotator(
@@ -1227,10 +1383,13 @@ annotator = SampleAnnotator(
 #     max_mt=40,
 #     manual_annotation_col="cell_type",  # ← CHANGE: name of the obs column
 #                                         #   that holds your cell-type labels
+#     target_cell_labels=["Epithelial cells"],  # ← OPTIONAL: exact labels of the
+#                                         #   cells to analyse. Leave out to use
+#                                         #   the built-in labels of your cancer type.
 # )
 
 <span class="c"># ════════════════════════════════════════════════════════════════════════════
-#  SCENARIO ④ — GEO ID + h5ad mixed (combined into one analysis)
+#  SCENARIO ④: GEO ID + h5ad mixed (combined into one analysis)
 # ════════════════════════════════════════════════════════════════════════════
 
 # annotator = SampleAnnotator(
@@ -1253,11 +1412,11 @@ print(<span class="str">f"Output file:    {query_h5ad}"</span>)</pre>
     </div>
 
     <!-- ── STEP 2 ── -->
-    <h3 style="margin-top:36px;">Step 2 — Cell-type annotation</h3>
-    <p><em>Skip this step if you used <code>manual_annotation_col</code> in Step 1 — go directly to Step 3.</em></p>
+    <h3 style="margin-top:36px;">Step 2: Cell-type annotation</h3>
+    <p><em>Skip this step if you used <code>manual_annotation_col</code> in Step 1: go directly to Step 3.</em></p>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Module 2 · PopV Cell-Type Annotation</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Module 2 · Popular Vote (PopV) Cell-Type Annotation</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART <span class="kw">import</span> popv_annotation
 
 adata = popv_annotation.auto_run_popv(
@@ -1272,7 +1431,7 @@ adata = popv_annotation.auto_run_popv(
                            <span class="c"># ← CHANGE: full path to the Tabula Sapiens reference file</span>
                            <span class="c">#   you downloaded for your cancer type.</span>
                            <span class="c">#   If you leave this as None, SCART attempts an automatic</span>
-                           <span class="c">#   download — this requires a good internet connection and</span>
+                           <span class="c">#   download, this requires a good internet connection and</span>
                            <span class="c">#   can be slow (~4 GB file). Supplying the path yourself</span>
                            <span class="c">#   is always faster and more reliable.</span>
 
@@ -1291,10 +1450,10 @@ print(adata.obs[<span class="str">"popv_majority_vote_prediction"</span>].value_
     </div>
 
     <!-- ── STEP 3 ── -->
-    <h3 style="margin-top:36px;">Step 3 — Malignant cell identification &amp; surfaceome analysis</h3>
+    <h3 style="margin-top:36px;">Step 3: Malignant cell identification &amp; surface-gene (surfaceome) differential expression</h3>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Module 3 · Malignant Cell Identification</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Module 3 · Malignant Cell Identification</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART <span class="kw">import</span> preprocessing
 
 adata_preprocessed = preprocessing.run_preprocessing_pipeline(
@@ -1305,23 +1464,33 @@ adata_preprocessed = preprocessing.run_preprocessing_pipeline(
                            <span class="c">#   which detects copy number variations to identify</span>
                            <span class="c">#   malignant cells.</span>
 
+    <span class="c"># target_cell_labels=["type ii pneumocyte", "club cell"],</span>
+                           <span class="c"># ← OPTIONAL. By default Module 3 analyses the cells that carry ANY</span>
+                           <span class="c">#   of the built-in labels of your cancer type. If you are not happy</span>
+                           <span class="c">#   with them (see the label table on this page), uncomment this and</span>
+                           <span class="c">#   list the labels you want, copied EXACTLY from</span>
+                           <span class="c">#   adata.obs["popv_majority_vote_prediction"].value_counts().</span>
+                           <span class="c">#   Your labels replace the built-in ones completely.</span>
+    <span class="c"># cancer_type="lung_cancer",</span>
+                           <span class="c"># ← OPTIONAL. Only if SCART says it cannot find the cancer type.</span>
+
     malignant_strategy=<span class="str">"intersection"</span>,
                            <span class="c"># ← RECOMMENDED: "intersection" means BOTH scMalignantFinder</span>
                            <span class="c">#   AND SCEVAN must agree that a cell is malignant.</span>
-                           <span class="c">#   This gives the highest confidence results — fewer false</span>
+                           <span class="c">#   This gives the highest confidence results, fewer false</span>
                            <span class="c">#   positives, better CAR-T targets downstream.</span>
                            <span class="c">#</span>
                            <span class="c">#   Alternatives (use only if you have a specific reason):</span>
-                           <span class="c">#   "scMalignant" — use scMalignantFinder only (no SCEVAN).</span>
+                           <span class="c">#   "scMalignant"  : use scMalignantFinder only (no SCEVAN).</span>
                            <span class="c">#     Use if you do not have a Tabula Sapiens reference or</span>
                            <span class="c">#     want a faster run. Less specific than intersection.</span>
-                           <span class="c">#   "scevan"       — use SCEVAN only.</span>
+                           <span class="c">#   "scevan"       : use SCEVAN only.</span>
 
     log2fc_threshold=<span class="num">2.0</span>,  <span class="c"># ← Minimum fold-change a gene must show between malignant</span>
                            <span class="c">#   and non-malignant cells to be called differentially</span>
                            <span class="c">#   expressed (and thus a candidate CAR-T target).</span>
                            <span class="c">#   log2FC of 2.0 means the gene is expressed ~4× higher</span>
-                           <span class="c">#   in tumour cells — a stringent, sensible default.</span>
+                           <span class="c">#   in tumour cells, a stringent, sensible default.</span>
                            <span class="c">#   Increase (e.g. 3.0) for a shorter, higher-confidence</span>
                            <span class="c">#   target list. Decrease (e.g. 0.5–1.0) if you are getting</span>
                            <span class="c">#   very few candidates and want to cast a wider net.</span>
@@ -1330,14 +1499,14 @@ adata_preprocessed = preprocessing.run_preprocessing_pipeline(
                            <span class="c"># ← Maximum adjusted p-value for a gene to be included.</span>
                            <span class="c">#   0.05 is the standard statistical significance cutoff</span>
                            <span class="c">#   (5% false discovery rate). Only change this if you</span>
-                           <span class="c">#   have a specific statistical reason — 0.05 is almost</span>
+                           <span class="c">#   have a specific statistical reason: 0.05 is almost</span>
                            <span class="c">#   always appropriate.</span>
 
     scevan_ref_max_cells=<span class="num">100</span>,
                            <span class="c"># ← Maximum number of healthy reference cells given to</span>
                            <span class="c">#   SCEVAN per run. 100 is a conservative, memory-safe</span>
                            <span class="c">#   default that works on most machines.</span>
-                           <span class="c">#   Increase to 200–500 if you have 32+ GB RAM — a larger</span>
+                           <span class="c">#   Increase to 200–500 if you have 32+ GB RAM, a larger</span>
                            <span class="c">#   reference gives SCEVAN a more stable baseline, which</span>
                            <span class="c">#   can improve malignant cell detection accuracy.</span>
                            <span class="c">#   Decrease if SCART runs out of memory.</span>
@@ -1368,17 +1537,17 @@ adata_preprocessed = preprocessing.run_preprocessing_pipeline(
                            <span class="c">#   (genetically distinct sub-populations within the tumour).</span>
                            <span class="c">#   False is faster and sufficient for CAR-T target discovery.</span>
                            <span class="c">#   Set to True only if you specifically want subclone</span>
-                           <span class="c">#   information — it significantly increases run time.</span>
+                           <span class="c">#   information, it significantly increases run time.</span>
 
     <span class="c"># ── Cancer Composition Score (Step 8b) ────────────────────────────────</span>
     <span class="c"># Alongside the DEG test above (malignant vs. the rest of the same</span>
     <span class="c"># sample), Module 3 also Harmony-integrates your malignant cells</span>
-    <span class="c"># with reference_h5ad (the SAME file you already gave above — no second</span>
+    <span class="c"># with reference_h5ad (the SAME file you already gave above, no second</span>
     <span class="c"># file to download or configure) and scores every gene by how much more</span>
     <span class="c"># it's detected in tumour cells than in that healthy reference. The</span>
     <span class="c"># FINAL gene list kept in the output is genes common to ALL THREE:</span>
     <span class="c"># DEG-passing ∩ Cancer-Composition-passing ∩ surfaceome list.</span>
-    <span class="c"># This runs automatically — nothing below is required to turn it on.</span>
+    <span class="c"># This runs automatically, nothing below is required to turn it on.</span>
 
     cc_score_threshold=<span class="num">0.5</span>,
                            <span class="c"># ← Minimum Cancer Composition Score (Tumour_Z − Healthy_Z)</span>
@@ -1388,7 +1557,7 @@ adata_preprocessed = preprocessing.run_preprocessing_pipeline(
                            <span class="c">#   0.0–0.3 → lenient, more candidates pass</span>
 
     <span class="c"># --- Optional overrides for this step (defaults are fine for almost</span>
-    <span class="c">#     every run — only uncomment if you know you need to) ---</span>
+    <span class="c">#     every run, only uncomment if you know you need to) ---</span>
     <span class="c"># run_cancer_composition=True,  # set False to skip this step entirely</span>
     <span class="c">#                                # and fall back to DEG ∩ surfaceome only</span>
     <span class="c"># cc_n_top_genes=3000,        # HVGs used to build the Harmony/UMAP embedding</span>
@@ -1418,10 +1587,10 @@ print(adata_preprocessed.uns[<span class="str">"final_gene_selection"</span>])
     </div>
 
     <!-- ── STEP 4a ── -->
-    <h3 style="margin-top:36px;">Step 4a — Single-gene CAR-T target scoring</h3>
+    <h3 style="margin-top:36px;">Step 4a: Single-gene CAR-T (chimeric antigen receptor T-cell) target scoring</h3>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Module 4a · Single-Gene Scoring</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Module 4a · Single-Gene Scoring</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> one_gene_combination
 
 result = one_gene_combination.run(
@@ -1430,7 +1599,7 @@ result = one_gene_combination.run(
                            <span class="c">#   "both"   → runs against HPA AND Tabula Sapiens</span>
                            <span class="c">#   independently, then combines the two ranked gene</span>
                            <span class="c">#   lists via Robust Rank Aggregation (RRA). Returns a</span>
-                           <span class="c">#   dict — see below. Default, and recommended: a gene</span>
+                           <span class="c">#   dict, see below. Default, and recommended: a gene</span>
                            <span class="c">#   only counts as "safe" once it has been checked</span>
                            <span class="c">#   against two independent healthy references.</span>
                            <span class="c">#   "hpa"    → HPA only. Returns a single DataFrame.</span>
@@ -1439,7 +1608,7 @@ result = one_gene_combination.run(
     hpa_path=<span class="str">"/path/to/hpa_alltissues_geosketch_10k.h5ad"</span>,
                            <span class="c"># ← CHANGE: path to your local copy of</span>
                            <span class="c">#   hpa_alltissues_geosketch_10k.h5ad, downloaded from</span>
-                           <span class="c">#   Zenodo (see Reference Files section above — NOT</span>
+                           <span class="c">#   Zenodo (see Reference Files section above: NOT</span>
                            <span class="c">#   bundled with SCART). Needed when atlas="hpa" or</span>
                            <span class="c">#   "both". If omitted, SCART looks for this exact</span>
                            <span class="c">#   filename in the current directory and</span>
@@ -1455,7 +1624,7 @@ result = one_gene_combination.run(
                            <span class="c">#   NOT express this gene for it to be considered safe,</span>
                            <span class="c">#   applied independently within each atlas.</span>
                            <span class="c">#   0.9 = the gene must be absent from at least 90% of</span>
-                           <span class="c">#   healthy tissues — the recommended default.</span>
+                           <span class="c">#   healthy tissues, the recommended default.</span>
                            <span class="c">#</span>
                            <span class="c">#   0.95 → very strict, fewer candidates, lower off-tumour</span>
                            <span class="c">#          risk, good for clinical prioritisation</span>
@@ -1478,18 +1647,18 @@ result = one_gene_combination.run(
 <span class="kw">if</span> <span class="kw">isinstance</span>(result, <span class="kw">dict</span>):
     df_hpa    = result[<span class="str">"hpa"</span>]      <span class="c"># full results, HPA only</span>
     df_tabula = result[<span class="str">"tabula"</span>]   <span class="c"># full results, Tabula Sapiens only</span>
-    df_rra    = result[<span class="str">"rra"</span>]      <span class="c"># RRA-combined ranking — the headline result</span>
+    df_rra    = result[<span class="str">"rra"</span>]      <span class="c"># RRA-combined ranking, the headline result</span>
 
-    print(<span class="str">"Top 10 — HPA only:"</span>)
+    print(<span class="str">"Top 10 (HPA only):"</span>)
     print(df_hpa.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
 
-    print(<span class="str">"\nTop 10 — Tabula Sapiens only:"</span>)
+    print(<span class="str">"\nTop 10 (Tabula Sapiens only):"</span>)
     print(df_tabula.sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>).head(<span class="num">10</span>))
 
-    print(<span class="str">"\nTop 10 — RRA-combined (safe + effective in BOTH atlases):"</span>)
+    print(<span class="str">"\nTop 10 (RRA-combined, safe and effective in BOTH atlases):"</span>)
     print(df_rra.head(<span class="num">10</span>))
 <span class="kw">else</span>:
-    <span class="c"># atlas="hpa" or atlas="tabula" — single-atlas run, single DataFrame back</span>
+    <span class="c"># atlas="hpa" or atlas="tabula", single-atlas run, single DataFrame back</span>
     top = result[result[<span class="str">"Safety"</span>] &gt;= <span class="num">0.9</span>].sort_values(<span class="str">"Efficacy"</span>, ascending=<span class="kw">False</span>)
     print(top.head(<span class="num">20</span>))
 
@@ -1500,7 +1669,7 @@ result = one_gene_combination.run(
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Using only one atlas</strong> — if you only have one reference file downloaded, or only want to check safety against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and drop the other <code>*_path</code> argument. This skips RRA entirely and returns a single DataFrame, e.g.:
+      <div><strong>Using only one atlas</strong>: if you only have one reference file downloaded, or only want to check safety against one atlas, set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and drop the other <code>*_path</code> argument. This skips Robust Rank Aggregation (RRA) entirely and returns a single DataFrame, e.g.:
       <pre style="margin-top:10px;"><span class="kw">df</span> = one_gene_combination.run(
     atlas    = <span class="str">"hpa"</span>,
     hpa_path = <span class="str">"/path/to/hpa_alltissues_geosketch_10k.h5ad"</span>,
@@ -1511,11 +1680,11 @@ result = one_gene_combination.run(
     </div>
 
     <!-- ── STEP 4b ── -->
-    <h3 style="margin-top:36px;">Step 4b — Two-gene logic-gate CAR-T target scoring</h3>
-    <p>This module searches for optimal pairs of genes, tested with three logic gates: <code>A &amp; B</code> (target cells expressing both genes), <code>A | B</code> (expressing either), and <code>A &amp;! B</code> (expressing A but not B — useful for safety, since a healthy-tissue marker can be used as an exclusion signal). A genetic algorithm efficiently explores millions of possible pairs.</p>
+    <h3 style="margin-top:36px;">Step 4b: Two-gene logic-gate CAR-T target scoring</h3>
+    <p>This module searches for optimal pairs of genes, tested with three logic gates: <code>A &amp; B</code> (target cells expressing both genes), <code>A | B</code> (expressing either), and <code>A &amp; !B</code> (expressing A but not B, useful for safety, since a healthy-tissue marker can be used as an exclusion signal; gene A comes from the upregulated genes and gene B from the downregulated genes of Module 3). A genetic algorithm efficiently explores millions of possible pairs.</p>
 
     <div class="code-wrap">
-      <div class="code-header"><span class="code-lang">python — Module 4b · Two-Gene Combination Scoring</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <div class="code-header"><span class="code-lang">python · Module 4b · Two-Gene Combination Scoring</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre><span class="kw">from</span> SCART.gene_combination_predictor <span class="kw">import</span> two_gene_combination
 
 result = two_gene_combination.run(
@@ -1542,7 +1711,7 @@ result = two_gene_combination.run(
 
     pop_size=<span class="num">1000</span>,         <span class="c"># ← Number of gene pairs in each "generation" of the</span>
                            <span class="c">#   genetic algorithm. Think of it as the population size</span>
-                           <span class="c">#   in an evolutionary search — larger means the algorithm</span>
+                           <span class="c">#   in an evolutionary search, larger means the algorithm</span>
                            <span class="c">#   explores more of the search space per generation.</span>
                            <span class="c">#   200  → fast test run (laptop / first look)</span>
                            <span class="c">#   1000 → standard run (recommended)</span>
@@ -1563,7 +1732,7 @@ result = two_gene_combination.run(
                            <span class="c">#   100 → keeps running longer, for thorough HPC runs</span>
 
     n_jobs=<span class="kw">None</span>,            <span class="c"># ← Parallel workers across seeds (joblib). Defaults to</span>
-                           <span class="c">#   n_runs (one worker per seed) — this is the single</span>
+                           <span class="c">#   n_runs (one worker per seed), this is the single</span>
                            <span class="c">#   biggest speed lever for Module 4b.</span>
                            <span class="c">#   Lower this if n_runs exceeds your available CPU cores,</span>
                            <span class="c">#   e.g. n_jobs=4 on a laptop, n_jobs=8 on a workstation,</span>
@@ -1592,28 +1761,28 @@ result = two_gene_combination.run(
 <span class="kw">if</span> <span class="kw">isinstance</span>(result, <span class="kw">dict</span>):
     df_hof_hpa,    df_all_hpa    = result[<span class="str">"hpa"</span>]      <span class="c"># full results, HPA only</span>
     df_hof_tabula, df_all_tabula = result[<span class="str">"tabula"</span>]   <span class="c"># full results, Tabula Sapiens only</span>
-    df_rra                       = result[<span class="str">"rra"</span>]      <span class="c"># RRA-combined ranking — the headline result</span>
+    df_rra                       = result[<span class="str">"rra"</span>]      <span class="c"># RRA-combined ranking, the headline result</span>
 
-    print(<span class="str">"Top 10 — HPA only:"</span>)
+    print(<span class="str">"Top 10 (HPA only):"</span>)
     print(df_hof_hpa.head(<span class="num">10</span>))
 
-    print(<span class="str">"\nTop 10 — Tabula Sapiens only:"</span>)
+    print(<span class="str">"\nTop 10 (Tabula Sapiens only):"</span>)
     print(df_hof_tabula.head(<span class="num">10</span>))
 
-    print(<span class="str">"\nTop 10 — RRA-combined (safe + effective in BOTH atlases):"</span>)
+    print(<span class="str">"\nTop 10 (RRA-combined, safe and effective in BOTH atlases):"</span>)
     print(df_rra.head(<span class="num">10</span>))
 <span class="kw">else</span>:
-    <span class="c"># atlas="hpa" or atlas="tabula" — single-atlas run, (df_hof, df_all) back</span>
+    <span class="c"># atlas="hpa" or atlas="tabula", single-atlas run, (df_hof, df_all) back</span>
     df_hof, df_all = result
 
     <span class="c"># View the best AND-gate pairs (both genes must be expressed on tumour cell)</span>
     and_pairs = df_hof[df_hof[<span class="str">"LogicGates"</span>] == <span class="str">"A &amp; B"</span>]
     print(<span class="str">"Top AND-gate pairs:"</span>); print(and_pairs.head(<span class="num">10</span>))
 
-    <span class="c"># View the best NAND-gate pairs (tumour expresses A but NOT B —</span>
+    <span class="c"># View the best AND-NOT gate pairs (tumour expresses A but NOT B,</span>
     <span class="c"># B acts as a "safety catch" to spare healthy cells that express B)</span>
-    nand_pairs = df_hof[df_hof[<span class="str">"LogicGates"</span>] == <span class="str">"A &amp;! B"</span>]
-    print(<span class="str">"Top NAND-gate pairs:"</span>); print(nand_pairs.head(<span class="num">10</span>))
+    nand_pairs = df_hof[df_hof[<span class="str">"LogicGates"</span>] == <span class="str">"A &amp; !B"</span>]
+    print(<span class="str">"Top AND-NOT gate pairs:"</span>); print(nand_pairs.head(<span class="num">10</span>))
 
 <span class="c"># Outputs saved to:
 #   two_gene_complete_hpa.csv / two_gene_hof_hpa.csv       → per-atlas full results
@@ -1623,7 +1792,7 @@ result = two_gene_combination.run(
 
     <div class="callout callout-tip">
       <span class="callout-icon">💡</span>
-      <div><strong>Using only one atlas</strong> — same idea as Module 4a: set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and drop the other <code>*_path</code> argument. This skips the second GA run and RRA entirely, and <code>run()</code> returns a plain <code>(df_hof, df_all)</code> tuple, e.g.:
+      <div><strong>Using only one atlas</strong>: same idea as Module 4a: set <code>atlas="hpa"</code> or <code>atlas="tabula"</code> and drop the other <code>*_path</code> argument. This skips the second genetic algorithm (GA) run and Robust Rank Aggregation (RRA) entirely, and <code>run()</code> returns a plain <code>(df_hof, df_all)</code> tuple, e.g.:
       <pre style="margin-top:10px;">df_hof, df_all = two_gene_combination.run(
     atlas    = <span class="str">"hpa"</span>,
     hpa_path = <span class="str">"/path/to/hpa_alltissues_geosketch_10k.h5ad"</span>,
