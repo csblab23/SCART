@@ -258,17 +258,19 @@
         <p>At least one gene is ON. CAR-T activates when either antigen is present, maximising tumour coverage.</p>
       </div>
       <div class="gate-inline-card gate-nand">
-        <div class="gate-sym">A &amp;! B</div>
+        <div class="gate-sym">A &amp; !B</div>
         <h4>NAND Gate</h4>
-        <p>Gene A is ON <em>and</em> Gene B is OFF. Exploits loss-of-expression patterns unique to tumour cells.</p>
+        <p>Gene A is ON <em>and</em> Gene B is OFF. Exploits loss-of-expression patterns unique to tumour cells. Gene A comes from the upregulated genes and Gene B from the downregulated genes.</p>
       </div>
     </div>
+
+    <p><strong>Where the genes come from.</strong> Module 3 produces two gene lists from the differential expression test, using the same thresholds for both (log2 fold change and adjusted p-value): the <strong>upregulated</strong> surfaceome genes (higher in the tumour) and the <strong>downregulated</strong> surfaceome genes (lower in the tumour). For <code>A &amp; B</code> and <code>A | B</code>, both genes are taken from the upregulated genes. For <code>A &amp; !B</code>, gene A is taken from the upregulated genes and gene B from the downregulated genes.</p>
 
     <p>Collectively, these logical configurations cover the full range of binary gene-expression relationships, providing the means to determine how distinct ON/OFF patterns can be leveraged for logic-based CAR-T target design.</p>
 
     <!-- ── NOT GATE ─────────────────────────────────────────────────── -->
-    <h2 id="not-gate">Handling the NOT Gate (A &amp;! B)</h2>
-    <p>Python booleans are used to handle the <code>!</code> NOT operation precisely. Consider the following worked example with <code>A &amp;! B</code>:</p>
+    <h2 id="not-gate">Handling the NOT Gate (A &amp; !B)</h2>
+    <p>Python booleans are used to handle the <code>!</code> NOT operation precisely. Consider the following worked example with <code>A &amp; !B</code>:</p>
 
     <div class="code-wrap">
       <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -291,7 +293,9 @@ result = A &amp; not_B_int           <span class="c"># [1, 0, 0, 0]</span>
 <span class="c"># 1 = Gene A is ON and Gene B is OFF ✓</span></pre>
     </div>
 
-    <p>In the result, <code>1</code> means Gene A is ON and Gene B is OFF — exactly the condition required. This pipeline uses Boolean conversion and bitwise NOT operations to precisely execute the <code>A &amp;! B</code> logic gate, empowering SCART to identify samples where Gene A is expressed and Gene B is absent.</p>
+    <p>In the result, <code>1</code> means Gene A is ON and Gene B is OFF — exactly the condition required. This pipeline uses Boolean conversion and bitwise NOT operations to precisely execute the <code>A &amp; !B</code> logic gate, empowering SCART to identify samples where Gene A is expressed and Gene B is absent.</p>
+
+    <p>In this gate, gene A is always an upregulated gene and gene B is always a downregulated gene. Gene B is therefore expressed in few tumour cells, so the gate keeps the tumour cells that carry A, while healthy cells that carry B are excluded and spared. If Module 3 finds no downregulated genes, this gate is skipped and only <code>A &amp; B</code> and <code>A | B</code> are searched.</p>
 
     <!-- ── OBJECTIVE SCORE ──────────────────────────────────────────── -->
     <h2 id="objective-score">Objective Score Calculation</h2>
@@ -355,14 +359,15 @@ result = A &amp; not_B_int           <span class="c"># [1, 0, 0, 0]</span>
       <div class="code-header"><span class="code-lang">text</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
       <pre>ind = [GA, GB, LogicGate]
 
-GA         — index of Gene A in the binary expression matrix
+GA         — index of Gene A in the binary expression matrix (upregulated genes)
 GB         — index of Gene B in the binary expression matrix
+             (upregulated genes for A&amp;B and A|B, downregulated genes for A&amp;!B)
 LogicGate  — index of the logic gate (0 = A&amp;B, 1 = A|B, 2 = A&amp;!B)
 
 Example: [10, 32, 2]  →  gene index 10  AND NOT  gene index 32</pre>
     </div>
 
-    <p>In the first generation, 1000 individuals are randomly generated. Gene A and Gene B indices are drawn uniformly from the available genes in the expression binary matrix; the logic gate index is drawn uniformly from {0, 1, 2}. Each randomly assigned pair is then evaluated by the objective score function.</p>
+    <p>In the first generation, 1000 individuals are randomly generated. The gene indices are drawn uniformly from the gene lists allowed for the chosen gate: both genes from the upregulated genes for <code>A &amp; B</code> and <code>A | B</code>, and gene A from the upregulated and gene B from the downregulated genes for <code>A &amp; !B</code>. The logic gate index is drawn uniformly from {0, 1, 2}. Any individual that leaves its allowed gene lists after crossover or mutation is corrected before it is scored. Each randomly assigned pair is then evaluated by the objective score function.</p>
 
     <!-- ── POPULATION QUOTA ─────────────────────────────────────────── -->
     <h2 id="population-quota">Population Quota</h2>
@@ -454,7 +459,7 @@ Example: [10, 32, 2]  →  gene index 10  AND NOT  gene index 32</pre>
         <tbody>
           <tr><td><code>Seed</code></td><td>Which random seed (42–51) produced this candidate</td></tr>
           <tr><td><code>Generation</code></td><td>Generation number within that seed</td></tr>
-          <tr><td><code>LogicGate</code></td><td>Gate type: <code>A &amp; B</code>, <code>A | B</code>, or <code>A &amp;! B</code></td></tr>
+          <tr><td><code>LogicGate</code></td><td>Gate type: <code>A &amp; B</code>, <code>A | B</code>, or <code>A &amp; !B</code></td></tr>
           <tr><td><code>GeneA</code> / <code>GeneB</code></td><td>Gene names for the two-gene combination</td></tr>
           <tr><td><code>Efficacy</code></td><td>Fraction of tumour cells targeted (0 – 1)</td></tr>
           <tr><td><code>Safety</code></td><td>Fraction of healthy cells spared (0 – 1)</td></tr>
