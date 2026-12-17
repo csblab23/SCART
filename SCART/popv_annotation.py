@@ -83,7 +83,7 @@ def make_celltype_to_cell_ontology_id_dict(obo_file: str):
     id2name : dict  {CL:xxxxxxx -> cell type name}
     """
     logger.info(f"Parsing OBO: {obo_file}")
-    # CLAUDE EDIT — explicit UTF-8. Without this, Python falls back to the
+    # explicit UTF-8. Without this, Python falls back to the
     # OS's default locale encoding: UTF-8 on Linux/Mac (works by luck), but
     # typically cp1252 on Windows, which crashes with UnicodeDecodeError on
     # the non-ASCII bytes present in cl.obo (~17k terms). cl.obo is a UTF-8
@@ -997,7 +997,7 @@ def run_popv_annotation(
     """
     os.makedirs(output_dir, exist_ok=True)
 
-    # CLAUDE EDIT — global seed for reproducibility. Mirrors the same
+    # global seed for reproducibility. Mirrors the same
     # pattern as run_harmony_integration.py / Module 3's cc_seed: seed
     # python's and numpy's RNGs before anything stochastic runs.
     random.seed(seed)
@@ -1268,7 +1268,7 @@ def run_popv_annotation(
                 f"{type(exc).__name__}: {exc}"
             )
         finally:
-            # CLAUDE EDIT — explicit memory reclamation between methods.
+            # explicit memory reclamation between methods.
             # All 7 methods run in sequence on the SAME adata_combined
             # object, each building its own embedding/neighbor graph/
             # intermediate arrays. Without an explicit collect() here,
