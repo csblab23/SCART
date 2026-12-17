@@ -49,6 +49,159 @@ VALID_CANCER_TYPES = sorted(TABULA_FILES.keys())
 HEMATOLOGICAL_CANCER_TYPES = {"blood_cancer", "bone_marrow_cancer"}
 _HEME_TARGET_REGEX = r"(?:^|[^a-z])b[ -]?cell|plasma cell"
 
+# Built-in target-cell labels per cancer type (Tabula Sapiens v2 labels), used
+# by Module 3 when no target_cell_labels are given: the cells whose label is
+# ANY label listed for the cancer type (OR) are analysed. Here it is only used
+# to show which labels will be picked. An empty list means no built-in label
+# exists for that tumour. Keep in sync with the copy in preprocessing.py.
+CANCER_TARGET_LABELS = {
+    "bladder_cancer": [
+        "bladder urothelial cell",
+    ],
+    "blood_cancer": [
+        "hematopoietic stem cell",
+        "hematopoietic precursor cell",
+        "b cell",
+        "cd4-positive, alpha-beta t cell",
+        "cd8-positive, alpha-beta t cell",
+        "plasma cell",
+    ],
+    "bone_marrow_cancer": [
+        "plasma cell",
+        "hematopoietic stem cell",
+        "hematopoietic precursor cell",
+    ],
+    "breast_cancer": [
+        "luminal epithelial cell of mammary gland",
+        "basal cell",
+    ],
+    "ear_cancer": [],
+    "eye_cancer": [
+        "eye photoreceptor cell",
+        "conjunctival epithelial cell",
+    ],
+    "fat_cancer": [
+        "mesenchymal stem cell of adipose tissue",
+    ],
+    "heart_cancer": [
+        "cardiac endothelial cell",
+        "regular atrial cardiac myocyte",
+        "ventricular cardiac muscle cell",
+    ],
+    "kidney_cancer": [
+        "kidney epithelial cell",
+    ],
+    "large_intestine_cancer": [
+        "enterocyte of epithelium of large intestine",
+        "intestinal crypt stem cell of colon",
+    ],
+    "liver_cancer": [
+        "hepatocyte",
+        "intrahepatic cholangiocyte",
+    ],
+    "lung_cancer": [
+        "type ii pneumocyte",
+        "basal cell",
+        "mesothelial cell",
+    ],
+    "lymph_node_cancer": [
+        "b cell",
+        "cd4-positive, alpha-beta t cell",
+        "cd8-positive, alpha-beta t cell",
+    ],
+    "muscle_cancer": [
+        "skeletal muscle satellite stem cell",
+        "smooth muscle cell",
+    ],
+    "ovary_cancer": [
+        "ovarian surface epithelial cell",
+        "glandular epithelial cell",
+    ],
+    "pancreas_cancer": [
+        "pancreatic ductal cell",
+        "pancreatic acinar cell",
+        "type b pancreatic cell",
+        "pancreatic a cell",
+    ],
+    "prostate_cancer": [
+        "luminal cell of prostate epithelium",
+    ],
+    "salivary_gland_cancer": [
+        "acinar cell of salivary gland",
+        "duct epithelial cell",
+        "myoepithelial cell",
+    ],
+    "skin_cancer": [
+        "melanocyte",
+        "keratinocyte",
+        "epithelial cell",
+    ],
+    "small_intestine_cancer": [
+        "enterocyte of epithelium proper of duodenum",
+        "enterocyte of epithelium proper of jejunum",
+        "enterocyte of epithelium proper of ileum",
+        "interstitial cell of cajal",
+    ],
+    "spleen_cancer": [
+        "b cell",
+        "endothelial cell",
+    ],
+    "stomach_cancer": [
+        "epithelial cell",
+    ],
+    "testis_cancer": [
+        "male germ cell",
+        "spermatogonium",
+    ],
+    "thymus_cancer": [
+        "medullary thymic epithelial cell",
+        "myo-medullary thymic epithelial cell",
+        "neuro-medullary thymic epithelial cell",
+    ],
+    "tongue_cancer": [
+        "basal cell",
+        "stratified squamous epithelial cell",
+    ],
+    "trachea_cancer": [
+        "basal cell",
+        "serous cell of epithelium of trachea",
+        "mucus secreting cell",
+    ],
+    "uterus_cancer": [
+        "epithelial cell of uterus",
+        "ciliated epithelial cell",
+        "epithelial fate stem cell",
+        "myometrial cell",
+        "vascular associated smooth muscle cell",
+    ],
+    "vasculature_cancer": [
+        "endothelial cell",
+        "endothelial cell of lymphatic vessel",
+    ],
+}
+
+
+def _norm_label_key(s):
+    """Case / extra-space / trailing-plural insensitive form of a label."""
+    s = " ".join(str(s).lower().split())
+    return s[:-1] if s.endswith("s") else s
+
+
+def _builtin_target_labels(cancer_type):
+    """Union (OR) of the built-in labels of the cancer type(s); None if none is in the table."""
+    if cancer_type is None:
+        return None
+    tokens = [t.strip().lower() for t in str(cancer_type).split(",") if t.strip()]
+    known  = [t for t in tokens if t in CANCER_TARGET_LABELS]
+    if not known:
+        return None
+    out = []
+    for t in known:
+        for l in CANCER_TARGET_LABELS[t]:
+            if l not in out:
+                out.append(l)
+    return out
+
 
 def _normalize_target_labels(labels):
     """
@@ -346,6 +499,9 @@ class SampleAnnotator:
         import re as _re
         _tokens = [t.strip().lower() for t in self._user_cancer_type.split(",") if t.strip()]
         _heme   = bool(_tokens) and all(t in HEMATOLOGICAL_CANCER_TYPES for t in _tokens)
+        _builtin     = _builtin_target_labels(self._user_cancer_type)
+        _builtin_set = {_norm_label_key(x) for x in (_builtin or [])}
+        _builtin_hit = [l for l in unique_labels if _norm_label_key(l) in _builtin_set]
         if self.target_cell_labels:
             _missing = [l for l in self.target_cell_labels if l not in set(unique_labels)]
             if _missing:
@@ -363,6 +519,10 @@ class SampleAnnotator:
             epithelial     = [l for l in unique_labels if l in _chosen]
             non_epithelial = [l for l in unique_labels if l not in _chosen]
             _lbl, _non = "Your target labels found", "Other labels"
+        elif _builtin_hit:
+            epithelial     = _builtin_hit
+            non_epithelial = [l for l in unique_labels if l not in set(_builtin_hit)]
+            _lbl, _non = "Built-in target labels found", "Other labels"
         elif _heme:
             epithelial     = [l for l in unique_labels if _re.search(_HEME_TARGET_REGEX, l.lower())]
             non_epithelial = [l for l in unique_labels if not _re.search(_HEME_TARGET_REGEX, l.lower())]
@@ -386,8 +546,9 @@ class SampleAnnotator:
                 )
             else:
                 print(
-                    "\n  NOTE: No label matches the built-in epithelial rule.\n"
-                    "  No renaming is needed: a single label is used automatically in Module 3;\n"
+                    ("\n  NOTE: No label matches the built-in labels of this cancer type.\n" if _builtin
+                     else "\n  NOTE: No label matches the built-in epithelial rule.\n")
+                    + "  No renaming is needed: a single label is used automatically in Module 3;\n"
                     "  with several labels, pass target_cell_labels=[...]."
                 )
 
