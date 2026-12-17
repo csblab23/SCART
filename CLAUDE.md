@@ -225,7 +225,7 @@ Most are already prevented by `scart_start.py` / `scart_runner.py` (Windows path
 | access violation on `import` (annoy + pandas<2) | broken env | `scart_preflight.py` detects it; ask before upgrading pandas in a clone env (`scart_env_test`), never touch the original env silently |
 | `'\S' is an unrecognized escape` (M3 SCEVAN, M4a/4b RRA) | Windows backslash paths in generated R scripts | handled by the runner; if seen, the run was not started via the launcher - restart it that way |
 | `SCEVAN Rscript exited 3221226505` / 0xC0000409 | random R crash when Python starts R on Windows | runner retries; then the SCEVAN procedure in step 5 (run driver in a visible terminal, `scart_winr.py --seal`, rerun M3 `--force`) |
-| SCEVAN / RobustRankAggreg "not installed" though installed | SCART runs R with `--vanilla`: only the env's own R library counts | install into `<env>\Lib\R\library`; Windows needs Rtools (see TROUBLESHOOTING) |
+| SCEVAN / RobustRankAggreg "not installed" though installed | SCART runs R with `--vanilla`: only the env's own R library counts | install into `<env>\Lib\R\library`; Windows needs Rtools (see REFERENCE.md Part B) |
 | M4b `start a new process before ... bootstrapping` or `'NoneType' ... 'register'` | Windows cannot fork GA workers | handled (`__main__` guard + `scart_winmp.py`); restart via the launcher |
 | Warning line "falling back to scMalignantFinder" | SCEVAN failed silently | result is NOT final - tell the user, fix SCEVAN, rerun M3 |
 | `PermissionError` on `status.json` / "already active" | viewer/runner clash | launcher handles; never start a second run in one folder |
