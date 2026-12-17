@@ -563,6 +563,7 @@ _n_genes        = None
 _safety_thresh  = 0.9
 _logic_gates    = LOGIC_GATES
 _n_up           = None    # genes [0, _n_up) = upregulated pool; [_n_up, _n_genes) = downregulated pool
+_has_down       = True    # False when no downregulated genes exist: the "A & !B" gate is then skipped
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -628,7 +629,10 @@ def _enforce_gene_pools(individual):
     """Keep every individual inside its allowed gene pools, in place:
     "A & !B" -> A from the upregulated pool, B from the downregulated pool;
     "A & B" / "A | B" -> both genes from the upregulated pool. A gene that is
-    already in its pool is kept; only an out-of-pool gene is redrawn."""
+    already in its pool is kept; only an out-of-pool gene is redrawn.
+    If there are no downregulated genes, "A & !B" is replaced by "A & B" / "A | B"."""
+    if individual[2] == 2 and not _has_down:
+        individual[2] = random.choice((0, 1))
     if individual[2] == 2:   # "A & !B"
         if not (0 <= individual[0] < _n_up):
             individual[0] = random.randrange(_n_up)
@@ -941,12 +945,12 @@ def _run_single_atlas(
 
     Returns (df_hof, df_all) for this atlas.
     """
-    global _gene_names, _n_genes, _safety_thresh, _n_up
+    global _gene_names, _n_genes, _safety_thresh, _n_up, _has_down
     global _tumor_cols, _healthy_cols
 
     print(f"\nLoading healthy matrix for atlas '{atlas_label}': {healthy_path}")
-    if down_genes is None or down_mat is None:
-        raise ValueError("down_genes / down_mat (downregulated genes for the 'A & !B' gate) are required.")
+    if down_genes is None:
+        raise ValueError("down_genes (downregulated genes for the 'A & !B' gate) are required.")
     healthy_matrix_full, healthy_genes, healthy_source = _load_healthy_matrix(
         healthy_path, target_genes=list(tumor_genes) + [g for g in down_genes if g not in set(tumor_genes)]
     )
@@ -969,17 +973,17 @@ def _run_single_atlas(
     n_up        = len(common_genes)
     down_set    = set(healthy_genes) - set(common_genes)
     down_common = sorted(g for g in set(down_genes) if g in down_set)
-    if len(down_common) == 0:
-        raise ValueError(
-            f"No downregulated genes in common between tumour and healthy ({atlas_label}) matrices "
-            "— the 'A & !B' gate has no B genes."
-        )
-    d_pos       = {g: i for i, g in enumerate(down_genes)}
-    down_sub    = down_mat[:, [d_pos[g] for g in down_common]]
-    down_sub    = down_sub.toarray() if hasattr(down_sub, "toarray") else np.asarray(down_sub)
-    tumor_mat   = np.hstack([tumor_mat, (down_sub > 0).astype(np.int8)])
-    common_genes = common_genes + down_common
-    print(f"Downregulated genes ({atlas_label}): {len(down_common)} (gene B pool of 'A & !B')")
+    _has_down   = len(down_common) > 0
+    if _has_down:
+        d_pos       = {g: i for i, g in enumerate(down_genes)}
+        down_sub    = down_mat[:, [d_pos[g] for g in down_common]]
+        down_sub    = down_sub.toarray() if hasattr(down_sub, "toarray") else np.asarray(down_sub)
+        tumor_mat   = np.hstack([tumor_mat, (down_sub > 0).astype(np.int8)])
+        common_genes = common_genes + down_common
+        print(f"Downregulated genes ({atlas_label}): {len(down_common)} (gene B pool of 'A & !B')")
+    else:
+        print(f"WARNING ({atlas_label}): no downregulated genes in common between tumour and healthy "
+              "matrices. The 'A & !B' gate is skipped; only 'A & B' and 'A | B' are searched.")
 
     hg_idx      = {g: i for i, g in enumerate(healthy_genes)}
     col_idx     = np.array([hg_idx[g] for g in common_genes])
@@ -3731,14 +3735,17 @@ def run(
     adata_tumor = sc.read_h5ad(t_path)
     tumor_genes = list(adata_tumor.var_names)
 
-    if "down_gene_binary" not in adata_tumor.obsm or "down_gene_names" not in adata_tumor.uns:
+    if "down_gene_names" not in adata_tumor.uns:
         raise ValueError(
-            f"{t_path} has no downregulated-gene data (obsm['down_gene_binary'] / "
-            "uns['down_gene_names']), which the 'A & !B' gate needs for gene B. "
+            f"{t_path} has no downregulated-gene data (uns['down_gene_names']), "
+            "which the 'A & !B' gate needs for gene B. "
             "Re-run Module 3 (preprocessing.py) to regenerate final_tumor.h5ad."
         )
     down_genes = [str(g) for g in adata_tumor.uns["down_gene_names"]]
-    down_mat   = adata_tumor.obsm["down_gene_binary"]
+    down_mat   = adata_tumor.obsm["down_gene_binary"] if len(down_genes) > 0 else None
+    if len(down_genes) == 0:
+        print("WARNING: Module 3 found no downregulated genes. The 'A & !B' gate is "
+              "skipped; only 'A & B' and 'A | B' are searched.")
 
     ga_kwargs = dict(
         safety_threshold=safety_threshold, pop_size=pop_size, Gmax=Gmax,
