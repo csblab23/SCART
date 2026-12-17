@@ -12,6 +12,7 @@ Logic gates:
   A & B   — both genes must be expressed  (AND)
   A | B   — either gene expressed         (OR)
   A & !B  — A expressed, B NOT expressed  (NOT-B gate)
+            (A from the upregulated genes, B from the downregulated genes)
 
 Healthy reference atlases
 --------------------------
@@ -164,7 +165,7 @@ launches it as an Rscript subprocess — reusing
 _find_rscript()/_find_r_home()/_build_r_subprocess_env() as-is, unchanged.
 The only changes from the reference script are: the rank column is
 "RRA_Rank" (what _robust_rank_aggregation() actually writes) instead of
-"RRA_rank", and the output file carries a "_claude" suffix.
+"RRA_rank".
 
 _plot_top10_rra_candidates() ("top 10 overall regardless of gate") is
 unchanged and still rendered in matplotlib via _dual_panel_rra_figure() —
@@ -194,6 +195,20 @@ Per-atlas filtered tables are also saved as *_tissue_filtered.csv. The
 per-atlas unfiltered results returned by run() and saved earlier are unchanged.
 Requires the atlas .h5ad to carry a tissue label in obs['tissue'] or
 obs['batch_label'] (TISSUE_COLS). See _tissue_filter_* below.
+
+Fix applied (A & !B — B from downregulated genes)
+-------------------------------------------------
+For "A & B" and "A | B" both genes still come from the upregulated genes
+(the var_names of final_tumor.h5ad), exactly as before. For "A & !B", gene A
+comes from the upregulated genes as before, but gene B is now drawn from the
+DOWNREGULATED genes (surfaceome genes with log2FC < -threshold and
+pvals_adj < threshold, the same thresholds used for the upregulated side in
+Module 3). Module 3 stores their binary tumour expression in
+final_tumor.h5ad (obsm["down_gene_binary"], gene names in
+uns["down_gene_names"]); X and var of that file are unchanged. The GA gene
+index space is [upregulated genes | downregulated genes]; every individual is
+brought back into its allowed pool right before it is scored
+(_enforce_gene_pools). Everything else is unchanged.
 """
 
 import os
@@ -547,6 +562,7 @@ _gene_names     = None
 _n_genes        = None
 _safety_thresh  = 0.9
 _logic_gates    = LOGIC_GATES
+_n_up           = None    # genes [0, _n_up) = upregulated pool; [_n_up, _n_genes) = downregulated pool
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -608,7 +624,26 @@ def _init_deap(n_genes: int):
     return tb
 
 
+def _enforce_gene_pools(individual):
+    """Keep every individual inside its allowed gene pools, in place:
+    "A & !B" -> A from the upregulated pool, B from the downregulated pool;
+    "A & B" / "A | B" -> both genes from the upregulated pool. A gene that is
+    already in its pool is kept; only an out-of-pool gene is redrawn."""
+    if individual[2] == 2:   # "A & !B"
+        if not (0 <= individual[0] < _n_up):
+            individual[0] = random.randrange(_n_up)
+        if not (_n_up <= individual[1] < _n_genes):
+            individual[1] = random.randrange(_n_up, _n_genes)
+    else:
+        if not (0 <= individual[0] < _n_up):
+            individual[0] = random.randrange(_n_up)
+        if not (0 <= individual[1] < _n_up):
+            individual[1] = random.randrange(_n_up)
+    return individual
+
+
 def _evaluate_fitness(individual):
+    _enforce_gene_pools(individual)
     geneA_idx, geneB_idx, gate_type_idx = individual
     gate_type = LOGIC_GATES[gate_type_idx]
 
@@ -652,10 +687,10 @@ def _init_islands(n_genes, n_islands, and_quota, nand_quota, open_quota):
     is seeded with a fixed share of A&B, A&!B, and open-gate individuals,
     with geneA drawn from that island's private gene-index region (so each
     island starts exploring a different slice of gene space)."""
-    region_size  = n_genes // n_islands
+    region_size  = _n_up // n_islands
     gene_regions = [
         range(i * region_size,
-              (i + 1) * region_size if i < n_islands - 1 else n_genes)
+              (i + 1) * region_size if i < n_islands - 1 else _n_up)
         for i in range(n_islands)
     ]
 
@@ -671,6 +706,7 @@ def _init_islands(n_genes, n_islands, and_quota, nand_quota, open_quota):
             while ind[1] == ind[0]:
                 ind[1] = random.randrange(n_genes)
             ind[2] = gate_idx
+            _enforce_gene_pools(ind)
             return ind
 
         for _ in range(and_quota // n_islands):
@@ -683,6 +719,7 @@ def _init_islands(n_genes, n_islands, and_quota, nand_quota, open_quota):
             ind[1] = random.randrange(n_genes)
             while ind[1] == ind[0]:
                 ind[1] = random.randrange(n_genes)
+            _enforce_gene_pools(ind)
             island_pop.append(ind)
 
         random.shuffle(island_pop)
@@ -890,6 +927,8 @@ def _run_single_atlas(
     mutpb: float = 0.30,
     sbx_eta: float = 2.0,
     n_jobs: int = None,
+    down_genes: list = None,
+    down_mat=None,
 ):
     """
     Run the full island-model GA search (all n_runs, one seed per run,
@@ -902,12 +941,14 @@ def _run_single_atlas(
 
     Returns (df_hof, df_all) for this atlas.
     """
-    global _gene_names, _n_genes, _safety_thresh
+    global _gene_names, _n_genes, _safety_thresh, _n_up
     global _tumor_cols, _healthy_cols
 
     print(f"\nLoading healthy matrix for atlas '{atlas_label}': {healthy_path}")
+    if down_genes is None or down_mat is None:
+        raise ValueError("down_genes / down_mat (downregulated genes for the 'A & !B' gate) are required.")
     healthy_matrix_full, healthy_genes, healthy_source = _load_healthy_matrix(
-        healthy_path, target_genes=tumor_genes
+        healthy_path, target_genes=list(tumor_genes) + [g for g in down_genes if g not in set(tumor_genes)]
     )
     print(f"Healthy matrix source ({atlas_label}): {healthy_source}")
 
@@ -923,6 +964,23 @@ def _run_single_atlas(
     X_tumor   = adata_sub.X.toarray() if not isinstance(adata_sub.X, np.ndarray) else adata_sub.X
     tumor_mat = (X_tumor > 0).astype(np.int8)
 
+    # Downregulated pool (gene B of "A & !B"): appended after the upregulated
+    # genes, so gene indices [0, n_up) are upregulated and [n_up, n_genes) downregulated.
+    n_up        = len(common_genes)
+    down_set    = set(healthy_genes) - set(common_genes)
+    down_common = sorted(g for g in set(down_genes) if g in down_set)
+    if len(down_common) == 0:
+        raise ValueError(
+            f"No downregulated genes in common between tumour and healthy ({atlas_label}) matrices "
+            "— the 'A & !B' gate has no B genes."
+        )
+    d_pos       = {g: i for i, g in enumerate(down_genes)}
+    down_sub    = down_mat[:, [d_pos[g] for g in down_common]]
+    down_sub    = down_sub.toarray() if hasattr(down_sub, "toarray") else np.asarray(down_sub)
+    tumor_mat   = np.hstack([tumor_mat, (down_sub > 0).astype(np.int8)])
+    common_genes = common_genes + down_common
+    print(f"Downregulated genes ({atlas_label}): {len(down_common)} (gene B pool of 'A & !B')")
+
     hg_idx      = {g: i for i, g in enumerate(healthy_genes)}
     col_idx     = np.array([hg_idx[g] for g in common_genes])
     healthy_mat = healthy_matrix_full[:, col_idx]
@@ -932,6 +990,7 @@ def _run_single_atlas(
 
     _gene_names    = common_genes
     _n_genes       = len(common_genes)
+    _n_up          = n_up
     _safety_thresh = safety_threshold
 
     _tumor_cols   = [np.ascontiguousarray(tumor_mat[:, i])   for i in range(_n_genes)]
@@ -1488,7 +1547,7 @@ cat("RRA aggregation completed. Rows:", nrow(result), "\\n")
 #   _plot_top10_rra_candidates()    — top 10 candidates overall by
 #       RRA_Rank, regardless of gate type.
 #
-# Both save PDF + PNG (with a `_claude` suffix) and, when run inside a
+# Both save PDF + PNG and, when run inside a
 # Jupyter kernel, also display inline via plt.show() — see
 # _configure_matplotlib_backend().
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1794,8 +1853,8 @@ def _dual_panel_rra_figure(
 
     fig.tight_layout()
 
-    pdf_path = os.path.join(output_dir, f"{out_stub}_claude.pdf")
-    png_path = os.path.join(output_dir, f"{out_stub}_claude.png")
+    pdf_path = os.path.join(output_dir, f"{out_stub}.pdf")
+    png_path = os.path.join(output_dir, f"{out_stub}.png")
     fig.savefig(pdf_path, dpi=300, bbox_inches="tight")
     fig.savefig(png_path, dpi=300, bbox_inches="tight")
     print(f"RRA plot saved to:\n  {pdf_path}\n  {png_path}")
@@ -1853,7 +1912,7 @@ library(ggrepel)
 #      hard-coded "top 5".
 #   2. The rank column is "RRA_Rank" (what
 #      _robust_rank_aggregation() actually writes), not
-#      "RRA_rank"; and the output file gets a "_claude" suffix.
+#      "RRA_rank".
 #
 # Highlighting logic (DIFFERENT from the single-gene script):
 # Instead of "top 20 overall -> rectangle -> everyone inside
@@ -1862,7 +1921,7 @@ library(ggrepel)
 # GATE TYPE (OR / AND / NAND, taken from the `gate` column).
 #
 # Output:
-# <output_dir>/SCATTER_PLOTS_FIGURE3/Dual_gene_efficacy_vs_safety_COMBINED_claude.png
+# <output_dir>/SCATTER_PLOTS_FIGURE3/Dual_gene_efficacy_vs_safety_COMBINED.png
 #
 #   Single combined figure:
 #     LEFT   = all pairs, colored by gate for the highlighted
@@ -1941,7 +2000,7 @@ if (!file.exists(input_file)) {
 
 combined_file <- file.path(
   output_dir,
-  "Dual_gene_efficacy_vs_safety_COMBINED_claude.png"
+  "Dual_gene_efficacy_vs_safety_COMBINED.png"
 )
 
 cat(
@@ -3427,7 +3486,7 @@ def _plot_top_gate_rra_candidates_r(rra_csv_path: str, output_dir: str, top_n_pe
 
     png_path = os.path.join(
         output_dir, "SCATTER_PLOTS_FIGURE3",
-        "Dual_gene_efficacy_vs_safety_COMBINED_claude.png",
+        "Dual_gene_efficacy_vs_safety_COMBINED.png",
     )
     _display_png_if_notebook(png_path)
 
@@ -3672,6 +3731,15 @@ def run(
     adata_tumor = sc.read_h5ad(t_path)
     tumor_genes = list(adata_tumor.var_names)
 
+    if "down_gene_binary" not in adata_tumor.obsm or "down_gene_names" not in adata_tumor.uns:
+        raise ValueError(
+            f"{t_path} has no downregulated-gene data (obsm['down_gene_binary'] / "
+            "uns['down_gene_names']), which the 'A & !B' gate needs for gene B. "
+            "Re-run Module 3 (preprocessing.py) to regenerate final_tumor.h5ad."
+        )
+    down_genes = [str(g) for g in adata_tumor.uns["down_gene_names"]]
+    down_mat   = adata_tumor.obsm["down_gene_binary"]
+
     ga_kwargs = dict(
         safety_threshold=safety_threshold, pop_size=pop_size, Gmax=Gmax,
         Ggap=Ggap, Rrep=Rrep, patience=patience, n_runs=n_runs,
@@ -3680,6 +3748,7 @@ def run(
         and_quota_frac=and_quota_frac, nand_quota_frac=nand_quota_frac,
         gate_min_frac=gate_min_frac, mutpb=mutpb,
         sbx_eta=sbx_eta, n_jobs=n_jobs,
+        down_genes=down_genes, down_mat=down_mat,
     )
 
     if atlas == "hpa":
