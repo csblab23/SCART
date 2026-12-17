@@ -181,7 +181,7 @@ uses for RobustRankAggreg (_find_rscript()/_find_r_home()/
 _build_r_subprocess_env() are reused as-is, unchanged). The only changes
 from the reference script are: the rank column is "RRA_Rank" (what
 _robust_rank_aggregation_single_gene() actually writes) instead of
-"Final_Rank", and the output file carries a "_claude" suffix.
+"Final_Rank".
 
 This removes the entire matplotlib plotting stack (_dual_panel_rra_figure,
 _place_labels_with_leaders, etc.) from this module — matplotlib is no
@@ -1104,11 +1104,10 @@ library(ggrepel)
 #      instead of a hard-coded path.
 #   2. The rank column is "RRA_Rank" (what
 #      _robust_rank_aggregation_single_gene() actually writes),
-#      not "Final_Rank"; and the output file gets a "_claude"
-#      suffix, per this project's naming convention.
+#      not "Final_Rank".
 #
 # Output:
-# <output_dir>/SCATTER_PLOTS_FIGURE3/Single_gene_efficacy_vs_safety_COMBINED_claude.png
+# <output_dir>/SCATTER_PLOTS_FIGURE3/Single_gene_efficacy_vs_safety_COMBINED.png
 #
 #   Single combined figure:
 #     LEFT  = all genes, highlighted rectangle
@@ -1182,7 +1181,7 @@ if (!file.exists(input_file)) {
 
 combined_file <- file.path(
   output_dir,
-  "Single_gene_efficacy_vs_safety_COMBINED_claude.png"
+  "Single_gene_efficacy_vs_safety_COMBINED.png"
 )
 
 cat(
@@ -2605,7 +2604,7 @@ def _plot_single_gene_rra_r(rra_csv_path: str, output_dir: str, top_n: int = 20)
 
     png_path = os.path.join(
         output_dir, "SCATTER_PLOTS_FIGURE3",
-        "Single_gene_efficacy_vs_safety_COMBINED_claude.png",
+        "Single_gene_efficacy_vs_safety_COMBINED.png",
     )
     _display_png_if_notebook(png_path)
 
