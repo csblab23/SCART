@@ -88,18 +88,49 @@ parameters per message, never a wall of text. Parameter names, defaults and plai
 Then ask which analysis they want: single genes, gene pairs, or both (decides whether 4a / 4b are included).
 
 **Module 1 starts with the data:** ask (a) GEO ID(s), (b) own `.h5ad` path(s), or (c) both together; then the cancer type
-(one per run). Then its thresholds: `min_genes`, `max_mt`, and optionally `exclude_gsm_ids`, `batch_key`,
-`manual_annotation_col` (explain that giving it skips Module 2). Raw counts only - confirm.
+(one per run). Then its thresholds: `min_genes`, `max_mt`, and optionally `exclude_gsm_ids`, `batch_key`. Raw counts only - confirm.
+**Then ALWAYS ask, as its own question: "Do you already have your own cell-type labels (an annotation column in your own h5ad), or should SCART name the cells for you with PopV (Module 2)?"**
+Options: (1) *Run PopV (default; needs the Tabula Sapiens tissue file)*, (2) *I have my own cell-type labels*. GEO downloads carry no annotation column, so for a GEO-only run PopV is the only option
+(say so and do not offer (2)); option (2) needs an own h5ad (input b or c).
+- If the user has their own labels, ask for **(a) the column name** in their h5ad that holds the cell types (`manual_annotation_col`; open the h5ad read-only, e.g.
+  `anndata.read_h5ad(path, backed="r")`, and show the user `obs.columns` so they can pick) and **(b) which labels are the tumour's cells** (`target_cell_labels`): show the label counts of that
+  column (`obs[col].value_counts()`) next to the built-in labels of the cancer type, say which of them match, and ask which to analyse (exact spelling, as a list). If the column has one label it is used
+  automatically; with several unmatched labels and no list, SCART stops. SCART checks the labels against the column straight away in Module 1. Then **leave `module2` out of `stages`** (PopV is skipped); the Tabula tissue file is still needed for Module 3.
+- If the user chooses PopV, leave `manual_annotation_col` empty; the labels question comes before Module 3 (below).
 Do not pick a dataset for the user; you may *mention* the tutorial example (ovary, `GSE158937`) as an option.
+**Ask the tumour subtype too** (e.g. "high-grade serous ovarian carcinoma", "GIST", "SCLC"), because SCART now analyses only the cells of the tumour's
+tissue of origin and the subtype decides that. Read the table `SCART/external/cancer_to_TabulaSapiens_v2_tissues.xlsx` (sheet `Cancer_to_TS_tissue`,
+read it with pandas in the SCART env; `pip install openpyxl` there if missing) and show the user the row(s) of their cancer key: the Tabula Sapiens tissue
+file for that subtype (it can differ from the key's default, e.g. GIST -> Stomach, T-cell leukaemia -> Blood), the matching labels, and the notes. If the row says
+`(none in this tissue)` or `MISMATCH`, or the key is `ear_cancer`, tell the user plainly that Tabula Sapiens has no label for that tumour's cell of origin and they
+must give their own labels (see Module 3 below).
+Whatever the path, the user must always be told **which labels will be analysed** and be given the option to change them (see Module 3 below; with own labels this happens in Module 1).
 
 **Per-module questions (step-by-step mode asks each block right before that module):**
 - **Module 2:** Tabula tissue file path; `nsamples` (300); `seed` (0).
-- **Module 3:** `malignant_strategy` (intersection), `log2fc_threshold` (2.0), `pval_adj_threshold` (0.05),
+- **Module 3 - first ask which cells are analysed (needs Module 2's output, so ask it here, after Module 2):** SCART analyses only the cells whose label is
+  ANY label on the built-in list of the cancer type (OR). Show the user (1) the built-in list:
+  `python -c "from SCART.geo_fetcher import CANCER_TARGET_LABELS as T; print(T['<cancer_type>'])"`, and (2) the label counts Module 2 found
+  (`popv_majority_vote_prediction`). Then ask: *keep the built-in labels (default), or give your own?* Recommend their own labels when: the subtype row in the xlsx is
+  `(none in this tissue)` / `MISMATCH` (always for `ear_cancer`, which has no built-in label); the key covers several subtypes and they work with only one
+  (e.g. `blood_cancer` also contains T and stem cells, `uterus_cancer` epithelial + smooth muscle, `lung_cancer` three labels); or the printed list is not the cells they want.
+  **Always state it plainly before asking** ("For ovary_cancer SCART will analyse the cells labelled: X, Y. Module 2 found these in your data: ...") and offer exactly two choices with
+  AskUserQuestion: *Use these labels* / *Change the labels* (then ask for the list). Never continue to Module 3 without that answer, even when the user said "use defaults" earlier.
+  If none of the built-in labels exists in the Module 2 output, say so and ask for the labels (Module 3 would stop otherwise).
+  Their labels **replace** the built-in list completely and are used in every later step (malignancy detection, SCEVAN normal baseline, DEG "rest" group).
+  Rules: copy each label **exactly** as printed (case, spaces, punctuation), give a **list** (a label with a comma, e.g. `cd4-positive, alpha-beta t cell`, is ONE entry);
+  a misspelt label stops the run early with a "did you mean ...?" hint and the label list. Put the answer in `run_config.json` -> `target_cell_labels`
+  (`null` = built-in). Module 3 prints the labels it selected when it starts: show them to the user. Then:
+  `malignant_strategy` (intersection), `log2fc_threshold` (2.0), `pval_adj_threshold` (0.05),
   `cc_score_threshold` (0.5), `min_malignant_per_sample` (100), `scevan_par_cores` (offer the detected core count),
   `scevan_ref_max_cells` (100), `scevan_batch_size` (3000).
 - **Module 4a:** atlas mode (both / hpa / tabula) + atlas paths; `safety_threshold` (0.9); `rra_efficacy_threshold` (0.7);
   `rra_safety_threshold` (0.9) (RRA ones only for `both`).
 - **Module 4b:** same atlas answers (don't re-ask); GA preset or custom `pop_size` / `Gmax` / `patience` / `n_runs` / `n_jobs`.
+  Tell the user what the gates mean now: `A & B` and `A | B` use two **upregulated** genes; `A &! B` takes A from the upregulated genes and B from the
+  **downregulated** surfaceome genes (same log2FC / p-value cutoffs as Module 3), i.e. "tumour cells with A but without B". Module 3 stores those genes in `final_tumor.h5ad`;
+  a `final_tumor.h5ad` made by an older SCART has none, and Module 4b then stops asking to re-run Module 3 once (do that with `--force` on `module3`, tell the user the old Module 4 files are stale).
+  If Module 3 found no downregulated genes, `A &! B` is skipped and only `A & B` / `A | B` are searched (say so).
 
 **After each module (step-by-step mode):** show the module's real output (see "Show output" below), say in two sentences what it
 means, then ask: *"Continue to Module N with its questions, re-run this module with different thresholds, or stop here?"*
@@ -109,8 +140,8 @@ later modules' files from the old settings are now stale (re-run them too).
 **Show output after each module** (read real files, never invent numbers):
 - M1: samples found (normal / tumour / unspecified), cells and genes before/after QC, output file path.
 - M2: table of `popv_majority_vote_prediction` counts.
-- M3: malignant cell counts per sample (before/after `min_malignant_per_sample`), the `final_gene_selection` counts
-  (DEG / Cancer Composition / surfaceome / intersection), top candidate genes, UMAP before/after PNG path.
+- M3: the target-cell labels it analysed (built-in or the user's), malignant cell counts per sample (before/after `min_malignant_per_sample`), the `final_gene_selection` counts
+  (DEG / Cancer Composition / surfaceome / intersection), the number of downregulated surfaceome genes (for the `A &! B` gate), top candidate genes, UMAP before/after PNG path.
 - M4a/M4b: top-10 ranked table + plot paths.
 
 **Reference files - the user downloads these themselves; you only ask for the paths.**
