@@ -2728,8 +2728,15 @@ def run_preprocessing_pipeline(
             "n_down_surfaceome"  : int(len(down_in_mal)),
         }
     else:
+        adata_mal.uns["down_gene_names"]  = []
+        adata_mal.uns["down_gene_params"] = {
+            "log2fc_threshold"   : -float(log2fc_threshold),
+            "pval_adj_threshold" : float(pval_adj_threshold),
+            "n_down_deg"         : int(down_deg.shape[0]),
+            "n_down_surfaceome"  : 0,
+        }
         print("WARNING: no downregulated surfaceome genes passed the filter — "
-              "the 'A & !B' gate in Module 4b will have no B genes.")
+              "Module 4b will skip the 'A & !B' gate and run 'A & B' and 'A | B' only.")
 
     adata_mal.uns["filtered_deg"] = filtered_deg.reset_index(drop=True)
     adata_mal.uns["all_deg"]      = deg.reset_index(drop=True)
