@@ -285,7 +285,7 @@
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
         <strong>Rule 1: Always supply RAW (unnormalised) count data</strong>
-        SCART expects raw integer count matrices, the unprocessed output from Cell Ranger or equivalent. Do <strong>not</strong> supply log-normalised, scaled, or batch-corrected data. Both GEO downloads and any h5ad files you provide must contain raw counts. SCART handles all normalisation internally.
+        SCART expects raw integer count matrices, the unprocessed output from Cell Ranger or equivalent. Do <b style="display:inline;margin:0;">not</b> supply log-normalised, scaled, or batch-corrected data. Both GEO downloads and any h5ad files you provide must contain raw counts. SCART handles all normalisation internally.
       </div>
     </div>
 
@@ -310,8 +310,8 @@
       <div class="warn-banner-body">
         <strong>Rule 4: Keep reference file names exact, and use a separate folder for every run</strong>
         <ol style="margin:6px 0 0 18px; padding:0;">
-          <li style="margin-bottom:6px;">SCART expects the safety atlas files (<code>hpa_alltissues_geosketch_10k.h5ad</code> and <code>tabula_sapiens_alltissues_10k.h5ad</code>) and the Tabula Sapiens tissue reference files to keep <b>exactly the same file names</b> as given on this website. Do not rename them.</li>
-          <li>We suggest running each separate analysis (h5ad file, GEO ID, or a combined GEO + h5ad run) in its <b>own, different folder</b>. SCART creates output folders and temporary files with the same names for your data (for example <code>GSE_data/</code>, <code>popv_results/</code>, <code>preprocessing_results/</code> and <code>input_tumor.h5ad</code>), so two runs in one folder will overwrite or mix each other.</li>
+          <li style="margin-bottom:6px;">SCART expects the safety atlas files (<code>hpa_alltissues_geosketch_10k.h5ad</code> and <code>tabula_sapiens_alltissues_10k.h5ad</code>) and the Tabula Sapiens tissue reference files to keep <b style="display:inline;margin:0;">exactly the same file names</b> as given on this website. Do not rename them.</li>
+          <li>We suggest running each separate analysis (h5ad file, GEO ID, or a combined GEO + h5ad run) in its <b style="display:inline;margin:0;">own, different folder</b>. SCART creates output folders and temporary files with the same names for your data (for example <code>GSE_data/</code>, <code>popv_results/</code>, <code>preprocessing_results/</code> and <code>input_tumor.h5ad</code>), so two runs in one folder will overwrite or mix each other.</li>
         </ol>
       </div>
     </div>
@@ -333,7 +333,7 @@
       <div class="download-box-icon">🛡️</div>
       <div class="download-box-body">
         <strong>Healthy-tissue reference atlases (for Module 4)</strong>
-        <p>Modules 4a and 4b assess safety, i.e., whether a candidate target gene is expressed in healthy tissues, against two independent healthy single-cell atlases: <code>hpa_alltissues_geosketch_10k.h5ad</code> (Human Protein Atlas) and <code>tabula_sapiens_alltissues_10k.h5ad</code> (Tabula Sapiens). These are <strong>not</strong> bundled with SCART or the GitHub repo, download whichever one(s) you plan to use from the SCART Zenodo record.<br>
+        <p>Modules 4a and 4b assess safety, i.e., whether a candidate target gene is expressed in healthy tissues, against two independent healthy single-cell atlases: <code>hpa_alltissues_geosketch_10k.h5ad</code> (Human Protein Atlas) and <code>tabula_sapiens_alltissues_10k.h5ad</code> (Tabula Sapiens). These are <b style="display:inline;margin:0;">not</b> bundled with SCART or the GitHub repo, download whichever one(s) you plan to use from the SCART Zenodo record.<br>
         <a href="#" target="_blank">→ Download from Zenodo: (see SCART documentation for the record link)</a></p>
         <p style="margin-top:8px;">You only need the file(s) for the atlas you're actually using, either one on its own is fine. Module 4 defaults to running against both and combining the results with Robust Rank Aggregation (RRA), but this is optional. See <a href="#module4a">Module 4a</a> below.</p>
       </div>
@@ -826,10 +826,10 @@ print(adata.obs[<span class="str">"popv_majority_vote_prediction"</span>].value_
       <div class="warn-banner-icon">⚠️</div>
       <div class="warn-banner-body">
         <strong>When you should give your own labels</strong>
-        Look up your tumour subtype in the xlsx table above and use <b>your own labels</b> if:
+        Look up your tumour subtype in the xlsx table above and use <b style="display:inline;margin:0;">your own labels</b> if:
         <ul style="margin:6px 0 0 18px; padding:0;">
           <li style="margin-bottom:4px;">its row says <code>(none in this tissue)</code> or <code>MISMATCH</code>: Tabula Sapiens has no label for that tumour's cell of origin (for example vestibular schwannoma, uveal melanoma, Wilms tumour, SCLC, Merkel cell carcinoma, cardiac myxoma, synovial sarcoma). For <code>ear_cancer</code> there is no built-in label at all, so your own labels are required;</li>
-          <li style="margin-bottom:4px;">you work with only <b>one subtype</b> of a key that covers several, the built-in list then contains labels of the other subtypes too (for example <code>blood_cancer</code> also includes T cells and stem/progenitor cells, <code>uterus_cancer</code> includes both epithelial and smooth-muscle labels);</li>
+          <li style="margin-bottom:4px;">you work with only <b style="display:inline;margin:0;">one subtype</b> of a key that covers several, the built-in list then contains labels of the other subtypes too (for example <code>blood_cancer</code> also includes T cells and stem/progenitor cells, <code>uterus_cancer</code> includes both epithelial and smooth-muscle labels);</li>
           <li>the labels picked automatically are not the cells you want to analyse. Check the printed list, and replace it with yours.</li>
         </ul>
       </div>
