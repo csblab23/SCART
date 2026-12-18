@@ -54,7 +54,9 @@ Open the website's animated home page for the user (`start https://csblab23.gith
 (There is no downloadable video file in the repo - `tme.mp4` is referenced by the site but does not exist; the home
 page shows an animated hero instead.)
 
-### 1. Check the machine - `python claude/scart_preflight.py`
+### 1. Check the machine - `python claude/scart_preflight.py --fix-r`
+
+`--fix-r` installs the R package `RobustRankAggreg` into the environment's own R library automatically when it is missing (small, required by Module 4a/4b). **Do this without asking the user** - it is part of installing SCART, like every other dependency. Never leave it for the run to fail on.
 Report plainly: OS, RAM (≥16 GB required, 32 GB+ recommended), free disk (≥20 GB), conda, git, R. Rough run time:
 Modules 1/2/3/4a/4b ≈ 5-30 / 30-120 / 45-210 / 5-15 / 30-240 minutes. Let the user decide to continue.
 
@@ -67,7 +69,7 @@ If `scart_env` already exists, **never delete or recreate it** - inspect it (`pi
 - **Linux / macOS:** `pip install git+https://github.com/csblab23/SCART.git`, then
   `python -m SCART.install --os linux --yes` (or `--os mac`). The Installation page lists extra pins if pip's resolver complains.
 - Verify: `python -c "from SCART.geo_fetcher import SampleAnnotator; import SCART; print('OK')"` and
-  `Rscript -e "library(SCEVAN); library(RobustRankAggreg)"`; then re-run preflight. Show a progress card per step.
+  `Rscript --vanilla -e "library(SCEVAN, lib.loc=.Library); library(RobustRankAggreg, lib.loc=.Library)"` (SCART runs R with `--vanilla`, so only the environment's OWN R library counts - a copy in your user R library or another env does not); then re-run preflight. Show a progress card per step.
 - **Preflight also probes a known Windows crash** (`annoy_pandas_probe`): in some environments PopV's bbknn step dies with an
   access violation (exit 3221225477) because of the pandas build. If the probe says `crash`, follow the "access violation" row in
   `claude/REFERENCE.md (Part B)`. Test the fix in a CLONE of the env first (`conda create -n scart_env_test --clone scart_env`),
@@ -226,6 +228,7 @@ Most are already prevented by `scart_start.py` / `scart_runner.py` (Windows path
 | `'\S' is an unrecognized escape` (M3 SCEVAN, M4a/4b RRA) | Windows backslash paths in generated R scripts | handled by the runner; if seen, the run was not started via the launcher - restart it that way |
 | `SCEVAN Rscript exited 3221226505` / 0xC0000409 | random R crash when Python starts R on Windows | runner retries; then the SCEVAN procedure in step 5 (run driver in a visible terminal, `scart_winr.py --seal`, rerun M3 `--force`) |
 | SCEVAN / RobustRankAggreg "not installed" though installed | SCART runs R with `--vanilla`: only the env's own R library counts | install into `<env>\Lib\R\library`; Windows needs Rtools (see REFERENCE.md Part B) |
+| M4a stops at the Robust Rank Aggregation step: `there is no package called 'RobustRankAggreg'` (same for SCEVAN in M3) | the package is only in the user's R library or another env; SCART's R (`--vanilla`) sees only the env's own library | `scart_preflight.py --fix-r` installs it automatically BEFORE the run (no question to the user). Manual equivalent with the env's Rscript: `Rscript --vanilla -e "install.packages('RobustRankAggreg', lib=.Library, repos='https://cloud.r-project.org')"` (pure R, small), re-run preflight, then re-run the stage with `--force` |
 | M4b `start a new process before ... bootstrapping` or `'NoneType' ... 'register'` | Windows cannot fork GA workers | handled (`__main__` guard + `scart_winmp.py`); restart via the launcher |
 | Warning line "falling back to scMalignantFinder" | SCEVAN failed silently | result is NOT final - tell the user, fix SCEVAN, rerun M3 |
 | `PermissionError` on `status.json` / "already active" | viewer/runner clash | launcher handles; never start a second run in one folder |

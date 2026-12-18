@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use SCART with Claude — SCART</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.nav-logo-text { display: none !important; }
+#navbar {
+  height: 90px !important;
+  min-height: 90px !important;
+}
+#navbar .nav-inner {
+  height: 90px !important;
+  padding: 0 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.nav-logo-img-scart {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.nav-logo-img-igib {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.scart-wordmark {
+  font-family: Georgia, 'Instrument Serif', serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: #0d1526;
+}
+.scart-wordmark .car { color: #b41e28; }
+
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.author-photo {
+  overflow: hidden;
+  height: 260px;
+}
+.author-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.fig { margin: 22px 0 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background:#fff; }
+.fig img { width: 100%; height: auto; display: block; }
+.fig figcaption { padding: 10px 16px; font-size: 13.5px; color: var(--text-muted); border-top: 1px solid var(--border-light); background: var(--bg-subtle); }
+.say { display:flex; gap:14px; align-items:flex-start; margin: 14px 0; padding: 14px 18px; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius: var(--radius); background: var(--accent-light); }
+.say b { color: var(--text); }
+.mod-table { width:100%; border-collapse: collapse; font-size: 14.5px; }
+.mod-table th, .mod-table td { text-align:left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.mod-table th { background: var(--bg-subtle); color: var(--text); font-weight: 600; }
+.mod-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--text); }
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-logo" style="line-height:0;text-decoration:none;flex-shrink:0;">
+      <img src="../../SCART/external/scart_logo.png" alt="SCART" class="nav-logo-img-scart"
+           onerror="this.outerHTML='<span class=\'scart-wordmark\' style=\'font-size:32px;\'>S<span class=\'car\'>CAR</span>T</span>'">
+    </a>
+
+    <ul class="nav-links" style="margin:0 auto;">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="overview.html">Overview</a></li>
+      <li><a href="install.html">Installation</a></li>
+      <li><a href="tutorial.html">Tutorial</a></li>
+      <li><a href="algorithm.html" style="line-height:1.35;text-align:center;white-space:normal;display:inline-block;width:120px;">Genetic<br>Algorithm</a></li>
+      <li><a href="claude.html" class="active" style="white-space:nowrap;">Use with Claude</a></li>
+      <li><a href="authors.html">Authors</a></li>
+    </ul>
+
+    <div style="display:flex;align-items:center;gap:16px;flex-shrink:0;">
+      <a href="https://github.com/csblab23/SCART" class="nav-github" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub
+      </a>
+      <img src="../../SCART/external/igib_logo.jpeg" alt="CSIR-IGIB" class="nav-logo-img-igib"
+           onerror="this.style.display='none'">
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-tag">Guide</div>
+    <h1>Use SCART with Claude</h1>
+    <p>No coding needed. Give Claude the SCART link and one sentence; Claude installs the tool, asks you for what it needs module by module, runs the analysis and shows live progress and the final CAR-T targets.</p>
+  </div>
+</div>
+
+<div class="content-layout">
+  <aside class="sidebar">
+    <ul class="sidebar-nav">
+      <li class="sidebar-group">Get started</li>
+      <li><a href="#overview">How it works</a></li>
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#install">Step 1: What to type</a></li>
+      <li class="sidebar-group">Using the modules</li>
+      <li><a href="#questions">Step 2: Claude's questions</a></li>
+      <li><a href="#modules">Questions per module</a></li>
+      <li><a href="#walkthrough">Module walkthrough</a></li>
+      <li><a href="#labels">Choosing cell labels</a></li>
+      <li class="sidebar-group">Results</li>
+      <li><a href="#live">Step 3: Live progress</a></li>
+      <li><a href="#results">Step 4: Results</a></li>
+      <li><a href="#notes">Good to know</a></li>
+    </ul>
+  </aside>
+
+  <div class="content-body">
+
+    <h2 id="overview">How it works</h2>
+    <p>The SCART repository contains instruction files that Claude reads (<code>CLAUDE.md</code> and the <code>claude/</code> folder). They tell Claude what to ask you, what each setting means, how to run each module safely in its own folder, and how to fix the problems we met on Windows. You only talk to Claude in plain English.</p>
+    <figure class="fig">
+      <img src="../images/claude-flow.svg" alt="Flow: you ask Claude, then modules 1, 2, 3, 4a and 4b, then the top 10 targets">
+      <figcaption>The pipeline Claude runs for you: data, annotation, malignant cells, Single CAR-T target (4a) and Dual CAR-T target (4b).</figcaption>
+    </figure>
+
+    <h2 id="before" style="margin-top:42px;">Before you start</h2>
+    <ul>
+      <li><b>Claude Code or Cowork</b> (the Claude desktop app) with a working folder you can write to. Claude creates one new subfolder for every run, so results from different runs never mix.</li>
+      <li><b>A computer with at least 16 GB RAM</b> (32 GB or more recommended) and 20 GB of free disk space. Claude checks this for you first.</li>
+      <li><b>The reference files</b>, downloaded by you and kept under their original names. Claude only asks for the path of each file and never downloads them:
+        <ul>
+          <li>the Tabula Sapiens tissue file for your cancer type (for example the ovary file),</li>
+          <li>the Human Protein Atlas file (<code>hpa_alltissues_geosketch_10k.h5ad</code> or <code>HPA_tier1_tier2_filtered.h5ad</code>),</li>
+          <li>the Tabula Sapiens atlas file (<code>tabula_sapiens_alltissues_10k.h5ad</code> or <code>Tabula_Sapiens_tier1_tier2_filtered.h5ad</code>).</li>
+        </ul>
+        See <a href="tutorial.html#before-ref">Reference Files: Where to Download</a>.</li>
+      <li><b>Your data:</b> a GEO ID, your own raw-count <code>.h5ad</code>, or both. Raw counts only, and one cancer type per run.</li>
+    </ul>
+
+    <h2 id="folder" style="margin-top:42px;">Prepare: create a working folder</h2>
+    <p>Claude needs one folder it is allowed to write to. SCART writes fixed file names, so Claude creates a <b>new subfolder for every run</b> inside it and never mixes runs.</p>
+    <ol>
+      <li><b>Create an empty folder</b> on your computer, for example <code>C:\SCART_work</code> (Windows) or <code>~/SCART_work</code> (macOS / Linux). Do not use the folder of the SCART program itself.</li>
+      <li><b>Optional:</b> inside it, create a subfolder called <code>scart_refs</code> and copy your downloaded reference files there (Tabula Sapiens tissue file, Human Protein Atlas file, Tabula Sapiens atlas file). Keep their original names. You can also leave them where they are and give Claude the full path when it asks.</li>
+      <li><b>Open Claude Code</b> (the Code tab of the Claude desktop app) or Cowork, start a <b>new session</b> and choose the folder you just created as the working folder.</li>
+      <li>If Claude later needs a second folder (for example the one that holds your reference files), it <b>asks for permission first</b>. Approve only folders you recognise.</li>
+    </ol>
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div>Use a new chat in this folder for every new analysis. Claude then creates a new run folder under <code>scart_runs/</code>, named like <code>ovary_GSE158937_20261208-123928</code>, and your earlier results stay untouched.</div>
+    </div>
+
+    <h2 id="install" style="margin-top:42px;">Step 1: What to type to install SCART</h2>
+    <p>Open a new chat and send this one sentence (change the cancer type to yours):</p>
+    <figure class="fig">
+      <img src="../images/claude-ss-01-clone-permission.png" alt="Claude asks: May I clone https://github.com/csblab23/SCART into the current folder and read its CLAUDE.md?">
+      <figcaption>Your message, and Claude's first question: may it download the SCART repository (a few MB) into your working folder and read its instructions. Nothing else is installed yet.</figcaption>
+    </figure>
+    <div class="code-wrap">
+      <div class="code-header"><span class="code-lang">type this in Claude</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre style="white-space:pre-wrap;">Install this tool https://github.com/csblab23/SCART and predict the top single and dual CAR-T targets for ovarian cancer</pre>
+    </div>
+    <p>Claude then: checks your machine (RAM, disk, conda, git, R), tells you what it will install and asks for your permission, installs SCART in its own environment, and verifies the installation. Installing needs a few GB and takes time, which is why Claude asks first.</p>
+    <figure class="fig">
+      <img src="../images/claude-ss-02-cloning.png" alt="Claude running git clone">
+      <figcaption>After you click "Yes, clone it", Claude downloads the repository.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-03-install-permission.png" alt="Claude reports RAM, disk and cores are fine, Conda, R and SCART are missing, and asks permission to install Miniconda, scart_env, SCART packages, R, SCEVAN and RobustRankAggreg (several GB, 30 to 90 minutes)">
+      <figcaption>Claude checks your machine, tells you in plain words what is missing, and asks before installing anything (several GB, roughly 30 to 90 minutes on a fresh machine).</figcaption>
+    </figure>
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div>Updating later? Send <i>"Reinstall this tool https://github.com/csblab23/SCART, it has been updated"</i>. Claude pulls the newest version and keeps your existing environment.</div>
+    </div>
+
+    <h2 id="questions" style="margin-top:42px;">Step 2: Claude asks, you answer</h2>
+    <p>Claude asks its questions in the chat, in small groups, and always shows the default value. You can keep the default or type your own value. <b>Nothing starts until you confirm the settings.</b> You can choose to work <b>step by step</b> (ask, run, show output, continue) or <b>all at once</b> (answer everything first, then run end to end).</p>
+    <figure class="fig">
+      <img src="../images/claude-ss-04-interview.png" alt="Claude's answered questions: step by step, both analyses, GEO ID, ovarian cancer, GSE158937, high-grade serous ovarian carcinoma, Module 1 QC keep defaults">
+      <figcaption>The first questions (already answered here): how you want to work, which analysis, data source, cancer type, GEO accession, tumour subtype and the Module 1 quality filters, each with its default.</figcaption>
+    </figure>
+
+    <h2 id="modules" style="margin-top:42px;">Questions per module</h2>
+    <table class="mod-table">
+      <tr><th>Module</th><th>What Claude asks you</th><th>What you see afterwards</th></tr>
+      <tr><td>1 · Get &amp; QC data</td><td>GEO ID, own h5ad, or both. Cancer type and tumour subtype. <code>min_genes</code> (200), <code>max_mt</code> (40). Optional: samples to exclude. <b>Do you have your own cell-type labels, or should SCART annotate with PopV?</b></td><td>Samples found (normal / tumour), cells before and after QC.</td></tr>
+      <tr><td>2 · Annotate cell types</td><td>Path to the Tabula Sapiens tissue file, <code>nsamples</code> (300), <code>seed</code> (0). Skipped if you have your own labels.</td><td>Table of cell types found.</td></tr>
+      <tr><td>3 · Find malignant cells</td><td><b>Which cell labels to analyse</b> (see below), then <code>log2fc_threshold</code> (2.0), <code>pval_adj_threshold</code> (0.05), <code>cc_score_threshold</code> (0.5), <code>min_malignant_per_sample</code> (100), CPU cores for SCEVAN.</td><td>Labels analysed, malignant cells per sample, candidate gene counts (differentially expressed, Cancer Composition, surfaceome, final), downregulated genes.</td></tr>
+      <tr><td>4a · Single CAR-T target</td><td>Safety atlases (both, HPA or Tabula) and their paths, <code>safety_threshold</code> (0.9), RRA thresholds (0.7 / 0.9).</td><td>Top 10 single genes with efficacy and safety.</td></tr>
+      <tr><td>4b · Dual CAR-T target</td><td>Genetic-algorithm size: quick, standard (default) or thorough.</td><td>Top 10 gene pairs with the logic gate: <code>A &amp; B</code>, <code>A | B</code>, <code>A &amp;! B</code>.</td></tr>
+    </table>
+
+    <h2 id="walkthrough" style="margin-top:42px;">Module-by-module walkthrough</h2>
+    <p>This is what a real run looks like, with ovarian cancer (GSE158937) as the example. In step-by-step mode Claude asks the questions for one module, runs it, shows the result, and only then moves on.</p>
+
+    <h3 style="margin:26px 0 8px;">Module 1: Get &amp; QC data</h3>
+    <figure class="fig">
+      <img src="../images/claude-ss-06-module1-running.png" alt="SCART live progress terminal while Module 1 runs">
+      <figcaption>Module 1 running. The "SCART live progress" tab opens by itself: bars per module, elapsed time and the live log.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-07-module1-finished.png" alt="SCART live progress terminal after Module 1 finished">
+      <figcaption>Module 1 finished. Claude then reports the QC numbers (samples found, cells before and after QC).</figcaption>
+    </figure>
+
+    <h3 style="margin:26px 0 8px;">Module 2: Annotate cell types</h3>
+    <figure class="fig">
+      <img src="../images/claude-ss-08-module2-settings.png" alt="Claude asks the Module 2 setting nsamples with default 300">
+      <figcaption>Module 2 questions: <code>nsamples</code> (default 300), the random seed and the Tabula Sapiens tissue file.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-09-module2-running.png" alt="Live progress terminal while Module 2 (PopV) runs">
+      <figcaption>Module 2 running (PopV). This is the longest annotation step, often about an hour.</figcaption>
+    </figure>
+
+    <h3 style="margin:26px 0 8px;">Module 3: Find malignant cells</h3>
+    <figure class="fig">
+      <img src="../images/claude-ss-11-module3-settings.png" alt="Claude asks the Module 3 setting malignant-cell calling strategy">
+      <figcaption>Module 3 questions, one setting at a time, each with its default (here: keep the "intersection" strategy).</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-12-module3-running.png" alt="Live progress terminal while Module 3 runs, showing the selected epithelial labels and the scMalignantFinder result">
+      <figcaption>Module 3 running. The log lists the cell labels selected and the number of malignant cells found.</figcaption>
+    </figure>
+
+    <h3 style="margin:26px 0 8px;">Module 4a: Single CAR-T target</h3>
+    <figure class="fig">
+      <img src="../images/claude-ss-13-module4a-atlas-mode.png" alt="Claude asks which healthy-tissue atlases to use for the safety check">
+      <figcaption>Module 4a: which healthy-tissue atlases to use for safety (both is recommended).</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-14-module4a-atlas-files.png" alt="Claude asks to confirm the atlas file paths">
+      <figcaption>Claude asks you to confirm the atlas files and their paths.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-15-module4a-safety.png" alt="Claude asks for the safety threshold with default 0.9">
+      <figcaption>The safety threshold: a target must spare at least this share of healthy cells (default 0.9).</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/claude-ss-16-module4a-running.png" alt="Live progress terminal while Module 4a runs, showing the top 10 single-gene candidates for the HPA atlas">
+      <figcaption>Module 4a running. The log shows the top single-gene candidates (efficacy and safety) for each atlas as it goes.</figcaption>
+    </figure>
+
+    <p>Module 4b (Dual CAR-T target) works the same way: Claude asks for the size of the genetic-algorithm search, runs it with live progress, and then both result tables appear (see Step 4).</p>
+
+    <h2 id="labels" style="margin-top:42px;">Choosing which cells to analyse</h2>
+    <p>SCART analyses only the cells of your tumour's tissue of origin. Claude tells you <b>which labels will be selected</b> for your cancer type and gives you the option to change them:</p>
+    <div class="say"><span>💬</span><div><b>Claude:</b> For ovary_cancer SCART will analyse the cells labelled <i>ovarian surface epithelial cell</i> and <i>glandular epithelial cell</i>. Module 2 found these labels in your data: &hellip; Use these labels, or change them?</div></div>
+    <figure class="fig">
+      <img src="../images/claude-ss-10-cell-labels-counts.png" alt="Claude asks: For ovary_cancer SCART will analyse cells labelled ovarian surface epithelial cell, glandular epithelial cell. Use these labels or change them?">
+      <figcaption>The cell-label question. After Module 2, Claude shows how many cells of each built-in label it found in your data (here 8 and 7,934) and asks whether to use them or give your own.</figcaption>
+    </figure>
+    <ul>
+      <li><b>Use these labels</b>: SCART uses its built-in list for your cancer type (any of the labels counts).</li>
+      <li><b>Change the labels</b>: give your own list, copied exactly as printed (same capitals, spaces and punctuation). Your list replaces the built-in one in every later step.</li>
+      <li><b>Own annotation:</b> if you already have cell types in your own h5ad, Claude asks for the column name and the labels, and skips Module 2.</li>
+      <li>Claude recommends your own labels when Tabula Sapiens has no suitable label for your tumour (for example uveal melanoma or Wilms tumour, and always for ear cancer), or when your cancer key covers several subtypes. The full table is <code>SCART/external/cancer_to_TabulaSapiens_v2_tissues.xlsx</code>.</li>
+    </ul>
+
+    <h2 id="live" style="margin-top:42px;">Step 3: Watch live progress</h2>
+    <p>Every run shows progress in two places, automatically:</p>
+    <ul>
+      <li><b>A terminal tab</b> called "SCART live progress" inside Claude, with one bar per module, machine load and the latest log lines.</li>
+      <li><b>A live web page</b> (<code>live.html</code> inside the run folder) with the SCART logo, an overall bar and one bar per module. It refreshes every 2 seconds.</li>
+    </ul>
+    <p>The runs keep going if you close the chat. Start the same folder again later and finished modules are skipped.</p>
+
+    <h2 id="results" style="margin-top:42px;">Step 4: Results</h2>
+    <p>When the modules finish, both views show the final tables: the <b>Single CAR-T target</b> table and the <b>Dual CAR-T target</b> table. Dual targets show the real gate (for example <code>BCAM | EPCAM</code>). <b>Efficacy</b> is the share of tumour cells hit, <b>Avg safety</b> is the mean of the two healthy-atlas safeties (HPA and Tabula Sapiens), which are shown next to it.</p>
+    <figure class="fig">
+      <img src="../images/claude-live-progress-results.png" alt="Live progress page: all modules finished, followed by the Single CAR-T target and Dual CAR-T target tables">
+      <figcaption>The live page at the end of a run (example: ovarian cancer, GSE158937). The same tables appear in the terminal tab.</figcaption>
+    </figure>
+    <p>Claude also lists every output file with its full path, including the ranked CSV files, the efficacy-versus-safety plots and <code>final_tumor.h5ad</code>.</p>
+
+    <h2 id="notes" style="margin-top:42px;">Good to know</h2>
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div><b>These are computational predictions.</b> Candidates need wet-lab validation. Claude gives no clinical advice.</div>
+    </div>
+    <ul>
+      <li>One folder per run: Claude creates a new run folder every time and never reuses an old one.</li>
+      <li>Claude never invents settings or results. It uses your answers or the documented defaults, says which, and repeats the final settings before starting.</li>
+      <li>If something fails, Claude shows the failing step and the log, checks a built-in list of known problems and fixes, and asks before retrying.</li>
+      <li>This workflow was developed and tested on Windows. macOS and Linux use the same instructions, but have not been tested yet; Claude resolves any difference it meets while running.</li>
+    </ul>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="../../index.html" style="margin-bottom:10px;display:inline-block;text-decoration:none;">
+        <span style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:white;">S<span style="color:#ff7070;">CAR</span>T</span>
+      </a>
+      <p>End-to-end CAR-T target discovery from single-cell RNA-seq data. Developed at CSIR-IGIB, New Delhi, India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Documentation</h5>
+      <a href="overview.html">Overview</a>
+      <a href="install.html">Installation</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="algorithm.html">Genetic Algorithm</a>
+      <a href="claude.html">Use SCART with Claude</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Links</h5>
+      <a href="https://github.com/csblab23/SCART" target="_blank">GitHub</a>
+      <a href="https://www.igib.res.in" target="_blank">CSIR-IGIB</a>
+      <a href="authors.html">Authors</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 S<span style="color:#ff7070;">CAR</span>T · CSIR-IGIB · MIT License</span>
+    <a href="https://github.com/csblab23/SCART" target="_blank">GitHub</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<!-- GitHub Pages path: https://raw.githubusercontent.com/csblab23/SCART/main/docs/pages/authors.html -->
+</body>
+</html>

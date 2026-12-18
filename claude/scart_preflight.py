@@ -7,7 +7,8 @@ scart_preflight.py - read-only readiness check Claude runs before touching anyth
     python claude/scart_preflight.py --config <run_config.json>   # + check every input file exists
 
 Prints a JSON report to stdout (Claude reads it) and a short human summary to stderr.
-Never installs or changes anything.
+Read-only, except with --fix-r: then it installs the R package RobustRankAggreg (small, pure R) into the
+environment's OWN R library when it is missing - no question to the user, it is a required part of SCART.
 """
 import argparse
 import json
@@ -58,6 +59,7 @@ def importable(mod):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir"); ap.add_argument("--config")
+    ap.add_argument("--fix-r", action="store_true", help="auto-install RobustRankAggreg into this env's own R library if missing")
     a = ap.parse_args()
     rep = {"os": platform.system(), "python": platform.python_version(), "cpus": os.cpu_count(), "ram_gb": ram_gb(),
            "free_disk_gb": round(shutil.disk_usage(a.run_dir or REPO if os.path.exists(a.run_dir or REPO) else REPO).free / 2**30, 1),
@@ -97,11 +99,20 @@ def main():
     else:
         for lib in ("SCEVAN", "RobustRankAggreg"):
             rs = shutil.which("Rscript", path=env_with_scart_env_on_path()["PATH"])
-            r = subprocess.run([rs, "--vanilla", "-e", f"library({lib})"], capture_output=True, text=True, env=env_with_scart_env_on_path())
+            r = subprocess.run([rs, "--vanilla", "-e", f"library({lib}, lib.loc=.Library)"], capture_output=True, text=True, env=env_with_scart_env_on_path())
+            if r.returncode and lib == "RobustRankAggreg" and a.fix_r:
+                sys.stderr.write("Installing RobustRankAggreg into this environment's own R library ...\n")
+                subprocess.run([rs, "--vanilla", "-e", "install.packages('RobustRankAggreg', lib=.Library, repos='https://cloud.r-project.org')"],
+                               capture_output=True, text=True, env=env_with_scart_env_on_path())
+                rep["R_RobustRankAggreg_auto_installed"] = True
+                r = subprocess.run([rs, "--vanilla", "-e", f"library({lib}, lib.loc=.Library)"], capture_output=True, text=True, env=env_with_scart_env_on_path())
             rep[f"R_{lib}"] = r.returncode == 0
-            if r.returncode: p.append(f"R package {lib} is not installed in THIS environment's own R library "
-                                          "(SCART runs R with --vanilla, so a copy that only lives in another conda env does not count). "
-                                          "See claude/REFERENCE.md (Part B) ('SCEVAN not installed')")
+            if r.returncode:
+                hint = ("Fix: run preflight with --fix-r (installs it automatically), or with THIS environment's Rscript: Rscript --vanilla -e "
+                        "\"install.packages('RobustRankAggreg', lib=.Library, repos='https://cloud.r-project.org')\""
+                        if lib == "RobustRankAggreg" else "See claude/REFERENCE.md (Part B) 'SCEVAN not installed'")
+                p.append(f"R package {lib} is not installed in THIS environment's own R library "
+                         "(SCART runs R with --vanilla, so a copy that only lives in another conda env or in your user R library does not count). " + hint)
     if a.run_dir:
         rd = os.path.abspath(a.run_dir)
         if os.path.normcase(rd) in (os.path.normcase(REPO), os.path.normcase(os.path.join(REPO, "SCART"))):
