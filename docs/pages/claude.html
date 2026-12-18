@@ -62,7 +62,8 @@
   display: block;
 }
 
-.fig { margin: 22px 0 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background:#fff; }
+.fig { max-width: 50%; margin: 22px 0 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background:#fff; }
+@media (max-width: 900px) { .fig { max-width: 100%; } }
 .fig img { width: 100%; height: auto; display: block; }
 .fig figcaption { padding: 10px 16px; font-size: 13.5px; color: var(--text-muted); border-top: 1px solid var(--border-light); background: var(--bg-subtle); }
 .say { display:flex; gap:14px; align-items:flex-start; margin: 14px 0; padding: 14px 18px; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius: var(--radius); background: var(--accent-light); }
@@ -138,7 +139,7 @@
     <h2 id="overview">How it works</h2>
     <p>The SCART repository contains instruction files that Claude reads (<code>CLAUDE.md</code> and the <code>claude/</code> folder). They tell Claude what to ask you, what each setting means, how to run each module safely in its own folder, and how to fix the problems we met on Windows. You only talk to Claude in plain English.</p>
     <figure class="fig">
-      <img src="../images/claude-flow.svg" alt="Flow: you ask Claude, then modules 1, 2, 3, 4a and 4b, then the top 10 targets">
+      <a href="../images/claude-flow.svg" target="_blank" title="Click to enlarge"><img src="../images/claude-flow.svg" alt="Flow: you ask Claude, then modules 1, 2, 3, 4a and 4b, then the top 10 targets"></a>
       <figcaption>The pipeline Claude runs for you: data, annotation, malignant cells, Single CAR-T target (4a) and Dual CAR-T target (4b).</figcaption>
     </figure>
 
@@ -172,7 +173,7 @@
     <h2 id="install" style="margin-top:42px;">Step 1: What to type to install SCART</h2>
     <p>Open a new chat and send this one sentence (change the cancer type to yours):</p>
     <figure class="fig">
-      <img src="../images/claude-ss-01-clone-permission.png" alt="Claude asks: May I clone https://github.com/csblab23/SCART into the current folder and read its CLAUDE.md?">
+      <a href="../images/claude-ss-01-clone-permission.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-01-clone-permission.png" alt="Claude asks: May I clone https://github.com/csblab23/SCART into the current folder and read its CLAUDE.md?"></a>
       <figcaption>Your message, and Claude's first question: may it download the SCART repository (a few MB) into your working folder and read its instructions. Nothing else is installed yet.</figcaption>
     </figure>
     <div class="code-wrap">
@@ -181,11 +182,11 @@
     </div>
     <p>Claude then: checks your machine (RAM, disk, conda, git, R), tells you what it will install and asks for your permission, installs SCART in its own environment, and verifies the installation. Installing needs a few GB and takes time, which is why Claude asks first.</p>
     <figure class="fig">
-      <img src="../images/claude-ss-02-cloning.png" alt="Claude running git clone">
+      <a href="../images/claude-ss-02-cloning.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-02-cloning.png" alt="Claude running git clone"></a>
       <figcaption>After you click "Yes, clone it", Claude downloads the repository.</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-03-install-permission.png" alt="Claude reports RAM, disk and cores are fine, Conda, R and SCART are missing, and asks permission to install Miniconda, scart_env, SCART packages, R, SCEVAN and RobustRankAggreg (several GB, 30 to 90 minutes)">
+      <a href="../images/claude-ss-03-install-permission.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-03-install-permission.png" alt="Claude reports RAM, disk and cores are fine, Conda, R and SCART are missing, and asks permission to install Miniconda, scart_env, SCART packages, R, SCEVAN and RobustRankAggreg (several GB, 30 to 90 minutes)"></a>
       <figcaption>Claude checks your machine, tells you in plain words what is missing, and asks before installing anything (several GB, roughly 30 to 90 minutes on a fresh machine).</figcaption>
     </figure>
     <div class="callout callout-tip">
@@ -196,7 +197,7 @@
     <h2 id="questions" style="margin-top:42px;">Step 2: Claude asks, you answer</h2>
     <p>Claude asks its questions in the chat, in small groups, and always shows the default value. You can keep the default or type your own value. <b>Nothing starts until you confirm the settings.</b> You can choose to work <b>step by step</b> (ask, run, show output, continue) or <b>all at once</b> (answer everything first, then run end to end).</p>
     <figure class="fig">
-      <img src="../images/claude-ss-04-interview.png" alt="Claude's answered questions: step by step, both analyses, GEO ID, ovarian cancer, GSE158937, high-grade serous ovarian carcinoma, Module 1 QC keep defaults">
+      <a href="../images/claude-ss-04-interview.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-04-interview.png" alt="Claude's answered questions: step by step, both analyses, GEO ID, ovarian cancer, GSE158937, high-grade serous ovarian carcinoma, Module 1 QC keep defaults"></a>
       <figcaption>The first questions (already answered here): how you want to work, which analysis, data source, cancer type, GEO accession, tumour subtype and the Module 1 quality filters, each with its default.</figcaption>
     </figure>
 
@@ -215,59 +216,72 @@
 
     <h3 style="margin:26px 0 8px;">Module 1: Get &amp; QC data</h3>
     <figure class="fig">
-      <img src="../images/claude-ss-06-module1-running.png" alt="SCART live progress terminal while Module 1 runs">
+      <a href="../images/claude-ss-06-module1-running.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-06-module1-running.png" alt="SCART live progress terminal while Module 1 runs"></a>
       <figcaption>Module 1 running. The "SCART live progress" tab opens by itself: bars per module, elapsed time and the live log.</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-07-module1-finished.png" alt="SCART live progress terminal after Module 1 finished">
+      <a href="../images/claude-ss-07-module1-finished.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-07-module1-finished.png" alt="SCART live progress terminal after Module 1 finished"></a>
       <figcaption>Module 1 finished. Claude then reports the QC numbers (samples found, cells before and after QC).</figcaption>
     </figure>
 
     <h3 style="margin:26px 0 8px;">Module 2: Annotate cell types</h3>
     <figure class="fig">
-      <img src="../images/claude-ss-08-module2-settings.png" alt="Claude asks the Module 2 setting nsamples with default 300">
+      <a href="../images/claude-ss-08-module2-settings.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-08-module2-settings.png" alt="Claude asks the Module 2 setting nsamples with default 300"></a>
       <figcaption>Module 2 questions: <code>nsamples</code> (default 300), the random seed and the Tabula Sapiens tissue file.</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-09-module2-running.png" alt="Live progress terminal while Module 2 (PopV) runs">
+      <a href="../images/claude-ss-09-module2-running.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-09-module2-running.png" alt="Live progress terminal while Module 2 (PopV) runs"></a>
       <figcaption>Module 2 running (PopV). This is the longest annotation step, often about an hour.</figcaption>
     </figure>
 
     <h3 style="margin:26px 0 8px;">Module 3: Find malignant cells</h3>
     <figure class="fig">
-      <img src="../images/claude-ss-11-module3-settings.png" alt="Claude asks the Module 3 setting malignant-cell calling strategy">
+      <a href="../images/claude-ss-11-module3-settings.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-11-module3-settings.png" alt="Claude asks the Module 3 setting malignant-cell calling strategy"></a>
       <figcaption>Module 3 questions, one setting at a time, each with its default (here: keep the "intersection" strategy).</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-12-module3-running.png" alt="Live progress terminal while Module 3 runs, showing the selected epithelial labels and the scMalignantFinder result">
+      <a href="../images/claude-ss-12-module3-running.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-12-module3-running.png" alt="Live progress terminal while Module 3 runs, showing the selected epithelial labels and the scMalignantFinder result"></a>
       <figcaption>Module 3 running. The log lists the cell labels selected and the number of malignant cells found.</figcaption>
     </figure>
 
     <h3 style="margin:26px 0 8px;">Module 4a: Single CAR-T target</h3>
     <figure class="fig">
-      <img src="../images/claude-ss-13-module4a-atlas-mode.png" alt="Claude asks which healthy-tissue atlases to use for the safety check">
+      <a href="../images/claude-ss-13-module4a-atlas-mode.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-13-module4a-atlas-mode.png" alt="Claude asks which healthy-tissue atlases to use for the safety check"></a>
       <figcaption>Module 4a: which healthy-tissue atlases to use for safety (both is recommended).</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-14-module4a-atlas-files.png" alt="Claude asks to confirm the atlas file paths">
+      <a href="../images/claude-ss-14-module4a-atlas-files.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-14-module4a-atlas-files.png" alt="Claude asks to confirm the atlas file paths"></a>
       <figcaption>Claude asks you to confirm the atlas files and their paths.</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-15-module4a-safety.png" alt="Claude asks for the safety threshold with default 0.9">
+      <a href="../images/claude-ss-15-module4a-safety.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-15-module4a-safety.png" alt="Claude asks for the safety threshold with default 0.9"></a>
       <figcaption>The safety threshold: a target must spare at least this share of healthy cells (default 0.9).</figcaption>
     </figure>
     <figure class="fig">
-      <img src="../images/claude-ss-16-module4a-running.png" alt="Live progress terminal while Module 4a runs, showing the top 10 single-gene candidates for the HPA atlas">
+      <a href="../images/claude-ss-16-module4a-running.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-16-module4a-running.png" alt="Live progress terminal while Module 4a runs, showing the top 10 single-gene candidates for the HPA atlas"></a>
       <figcaption>Module 4a running. The log shows the top single-gene candidates (efficacy and safety) for each atlas as it goes.</figcaption>
     </figure>
 
-    <p>Module 4b (Dual CAR-T target) works the same way: Claude asks for the size of the genetic-algorithm search, runs it with live progress, and then both result tables appear (see Step 4).</p>
+    <figure class="fig">
+      <a href="../images/claude-ss-17-module4a-results.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-17-module4a-results.png" alt="Live progress page after Module 4a with the Single CAR-T target table"></a>
+      <figcaption>Module 4a finished. The Single CAR-T target table appears right away: efficacy, average safety, and the safety for each atlas.</figcaption>
+    </figure>
+
+    <h3 style="margin:26px 0 8px;">Module 4b: Dual CAR-T target</h3>
+    <figure class="fig">
+      <a href="../images/claude-ss-18-module4b-settings.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-18-module4b-settings.png" alt="Claude explains the three gate types and asks for the genetic-algorithm population size"></a>
+      <figcaption>Module 4b reuses your Module 4a answers and only asks for the gene-pair search settings. Claude first explains the gates: A &amp; B, A | B and A &amp;! B.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="../images/claude-ss-19-module4b-running.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-19-module4b-running.png" alt="Live progress terminal while Module 4b runs the genetic algorithm for each atlas"></a>
+      <figcaption>Module 4b running: a genetic algorithm searches gene pairs separately for each atlas, then the two results are combined.</figcaption>
+    </figure>
 
     <h2 id="labels" style="margin-top:42px;">Choosing which cells to analyse</h2>
     <p>SCART analyses only the cells of your tumour's tissue of origin. Claude tells you <b>which labels will be selected</b> for your cancer type and gives you the option to change them:</p>
     <div class="say"><span>💬</span><div><b>Claude:</b> For ovary_cancer SCART will analyse the cells labelled <i>ovarian surface epithelial cell</i> and <i>glandular epithelial cell</i>. Module 2 found these labels in your data: &hellip; Use these labels, or change them?</div></div>
     <figure class="fig">
-      <img src="../images/claude-ss-10-cell-labels-counts.png" alt="Claude asks: For ovary_cancer SCART will analyse cells labelled ovarian surface epithelial cell, glandular epithelial cell. Use these labels or change them?">
+      <a href="../images/claude-ss-10-cell-labels-counts.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-10-cell-labels-counts.png" alt="Claude asks: For ovary_cancer SCART will analyse cells labelled ovarian surface epithelial cell, glandular epithelial cell. Use these labels or change them?"></a>
       <figcaption>The cell-label question. After Module 2, Claude shows how many cells of each built-in label it found in your data (here 8 and 7,934) and asks whether to use them or give your own.</figcaption>
     </figure>
     <ul>
@@ -288,8 +302,8 @@
     <h2 id="results" style="margin-top:42px;">Step 4: Results</h2>
     <p>When the modules finish, both views show the final tables: the <b>Single CAR-T target</b> table and the <b>Dual CAR-T target</b> table. Dual targets show the real gate (for example <code>BCAM | EPCAM</code>). <b>Efficacy</b> is the share of tumour cells hit, <b>Avg safety</b> is the mean of the two healthy-atlas safeties (HPA and Tabula Sapiens), which are shown next to it.</p>
     <figure class="fig">
-      <img src="../images/claude-live-progress-results.png" alt="Live progress page: all modules finished, followed by the Single CAR-T target and Dual CAR-T target tables">
-      <figcaption>The live page at the end of a run (example: ovarian cancer, GSE158937). The same tables appear in the terminal tab.</figcaption>
+      <a href="../images/claude-ss-20-final-results.png" target="_blank" title="Click to enlarge"><img src="../images/claude-ss-20-final-results.png" alt="Live progress terminal: all modules finished, followed by the Single CAR-T target and Dual CAR-T target tables"></a>
+      <figcaption>The live view at the end of a run (example: ovarian cancer, GSE158937): all five modules finished, the Single CAR-T target table and the Dual CAR-T target table. Dual pairs show the real gate, for example <code>CLDN9 | MSLN</code> or <code>BCAM &amp; EPCAM</code>.</figcaption>
     </figure>
     <p>Claude also lists every output file with its full path, including the ranked CSV files, the efficacy-versus-safety plots and <code>final_tumor.h5ad</code>.</p>
 
