@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 930" role="img" aria-label="Your command, data and choices go into Claude, which runs every SCART module and returns ranked single and dual CAR-T targets">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070c1a"/><stop offset="0.55" stop-color="#0c1530"/><stop offset="1" stop-color="#150f33"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff" stop-opacity="0.9"/><stop offset="0.5" stop-color="#2a3b78" stop-opacity="0.7"/><stop offset="1" stop-color="#d97757" stop-opacity="0.85"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17234d" stop-opacity="0.96"/><stop offset="1" stop-color="#0d1633" stop-opacity="0.96"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd2bf"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="gO" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e8835f" stop-opacity="0.75"/><stop offset="0.45" stop-color="#d97757" stop-opacity="0.32"/><stop offset="1" stop-color="#d97757" stop-opacity="0"/></radialGradient>
+<radialGradient id="gB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.30"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#5b78c8" stroke-opacity="0.10"/></pattern>
+<marker id="arB" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M1,1 L14,8 L1,15 z" fill="#60a5fa"/></marker>
+<marker id="arO" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M1,1 L14,8 L1,15 z" fill="#ff9d78"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity="0.45"/></filter>
+<filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+<image id="logo" width="128" height="128" xlink:href="data:image/png;base64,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"/>
+</defs>
+<rect width="1500" height="930" rx="26" fill="url(#bg)"/><rect width="1500" height="930" rx="26" fill="url(#grid)"/>
+<circle cx="880" cy="470" r="330" fill="url(#gO)"/><circle cx="330" cy="500" r="330" fill="url(#gB)"/><circle cx="1290" cy="480" r="300" fill="url(#gB)"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="750" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="url(#title)">Run SCART with Claude</text>
+<text x="750" y="86" text-anchor="middle" font-size="17" fill="#9db7ff">You give it your command, data and choices. Claude runs every SCART module and hands back ranked targets.</text></g>
+<rect x="26" y="108" width="638" height="342" rx="20" fill="none" stroke="#e8835f" stroke-opacity="0.55" stroke-width="2" filter="url(#glow)"/>
+<rect x="30" y="112" width="630" height="334" rx="16" fill="url(#panel)" stroke="url(#edge)" stroke-width="1.4" filter="url(#sh)"/><rect x="44" y="113" width="602" height="1.5" rx="1" fill="#fff" fill-opacity="0.18"/>
+<g font-family="Segoe UI, Arial, sans-serif"><circle cx="54" cy="134" r="5" fill="#ff6b6b"/><circle cx="72" cy="134" r="5" fill="#fbbf24"/><circle cx="90" cy="134" r="5" fill="#34d399"/>
+<use xlink:href="#logo" transform="translate(112,121) scale(0.2)"/><text x="144" y="139" font-size="14" font-weight="700" fill="#ffffff">Claude</text><circle cx="205" cy="134" r="4.5" fill="#34d399"/><text x="216" y="139" font-size="12" fill="#7fe3c1">ready to help</text>
+<rect x="430" y="121" width="212" height="26" rx="13" fill="#d97757"/><text x="536" y="139" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff" letter-spacing="1.2">A REAL CONVERSATION</text></g>
+<path d="M226 160 h402 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-418 l-12 12 v-12 h0 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12z" fill="none"/>
+<rect x="214" y="160" width="426" height="58" rx="14" fill="#1d4ed8"/><path d="M632 204 l14 10 l-20 0 z" fill="#1d4ed8"/>
+<text x="228" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#fff">Install this tool github.com/csblab23/SCART and</text>
+<text x="228" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#fff">predict the top single and dual CAR-T targets.</text>
+<text x="640" y="232" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7d94cc">You</text>
+<use xlink:href="#logo" transform="translate(44,236) scale(0.2)"/>
+<rect x="78" y="232" width="330" height="38" rx="14" fill="#1a2552" stroke="#e8835f" stroke-opacity="0.85" stroke-width="1.5"/><path d="M84 256 l-14 10 l20 0 z" fill="#1a2552" stroke="#e8835f" stroke-opacity="0.85" stroke-width="1.5" stroke-linejoin="round"/><rect x="79" y="264" width="14" height="6" fill="#1a2552"/>
+<text x="92" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffe3d3">Which cancer type?</text>
+<path d="M448 282 h180 a12 12 0 0 1 12 12 v8 a12 12 0 0 1 -12 12 h-196 l-12 12 v-12 h0 a12 12 0 0 1 -12 -12 v-8 a12 12 0 0 1 12 -12z" fill="none"/>
+<rect x="436" y="282" width="204" height="32" rx="14" fill="#1d4ed8"/><path d="M632 300 l14 10 l-20 0 z" fill="#1d4ed8"/>
+<text x="450" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#fff">A · Your cancer type</text>
+<use xlink:href="#logo" transform="translate(44,320) scale(0.2)"/>
+<rect x="78" y="316" width="382" height="38" rx="14" fill="#1a2552" stroke="#e8835f" stroke-opacity="0.85" stroke-width="1.5"/><path d="M84 340 l-14 10 l20 0 z" fill="#1a2552" stroke="#e8835f" stroke-opacity="0.85" stroke-width="1.5" stroke-linejoin="round"/><rect x="79" y="348" width="14" height="6" fill="#1a2552"/>
+<text x="92" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffe3d3">Use the built-in cell labels, or your own?</text>
+<path d="M488 366 h140 a12 12 0 0 1 12 12 v8 a12 12 0 0 1 -12 12 h-156 l-12 12 v-12 h0 a12 12 0 0 1 -12 -12 v-8 a12 12 0 0 1 12 -12z" fill="none"/>
+<rect x="476" y="366" width="164" height="32" rx="14" fill="#1d4ed8"/><path d="M632 384 l14 10 l-20 0 z" fill="#1d4ed8"/>
+<text x="490" y="387" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#fff">Built-in labels</text>
+<use xlink:href="#logo" transform="translate(44,404) scale(0.2)"/>
+<rect x="78" y="400" width="92" height="34" rx="14" fill="#1a2552" stroke="#e8835f" stroke-opacity="0.85" stroke-width="1.5"/><circle cx="106" cy="417" r="4.5" fill="#ffb598"/><circle cx="124" cy="417" r="4.5" fill="#ff9d78"/><circle cx="142" cy="417" r="4.5" fill="#e8835f"/>
+<text x="186" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#9db7ff">Claude asks about every setting, then runs the analysis.</text>
+<g font-family="Segoe UI, Arial, sans-serif"><rect x="50" y="175" width="124" height="26" rx="13" fill="#13224d" stroke="#60a5fa" stroke-width="1.4"/><text x="112" y="193" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bcd6ff" letter-spacing="1">YOU ASK  ▶</text><rect x="430" y="239" width="190" height="26" rx="13" fill="#2b1a1a" stroke="#ff9d78" stroke-width="1.4"/><text x="525" y="257" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffd2bf" letter-spacing="1">◀  CLAUDE ASKS BACK</text></g>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="32" y="484" font-size="12.5" font-weight="700" fill="#7d94cc" letter-spacing="2">SCART ENGINE · FIVE MODULES</text></g>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="30" y="494" width="630" height="50" rx="13" fill="url(#panel)" stroke="#22d3ee" stroke-opacity="0.8" stroke-width="1.5" filter="url(#sh)"/><rect x="30" y="494" width="6" height="50" rx="3" fill="#22d3ee"/>
+<circle cx="64" cy="519.0" r="16" fill="#22d3ee" fill-opacity="0.16" stroke="#22d3ee" stroke-width="1.5"/><text x="64" y="524.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#22d3ee">1</text>
+<text x="92" y="515" font-size="16" font-weight="700" fill="#ffffff">Get &amp; QC data</text><text x="92" y="533" font-size="12" fill="#8fa6dc">GEO or your .h5ad · quality filters</text>
+<rect x="540" y="501" width="110" height="36" rx="8" fill="#0a1230" stroke="#25376f"/>
+<rect x="548" y="523" width="6" height="9" rx="1.4" fill="#22d3ee" fill-opacity="0.35"/>
+<rect x="557" y="522" width="6" height="10" rx="1.4" fill="#22d3ee" fill-opacity="0.38999999999999996"/>
+<rect x="566" y="516" width="6" height="16" rx="1.4" fill="#22d3ee" fill-opacity="0.43"/>
+<rect x="575" y="513" width="6" height="19" rx="1.4" fill="#22d3ee" fill-opacity="0.47"/>
+<rect x="584" y="506" width="6" height="26" rx="1.4" fill="#22d3ee" fill-opacity="0.51"/>
+<rect x="593" y="505" width="6" height="27" rx="1.4" fill="#22d3ee" fill-opacity="0.55"/>
+<rect x="602" y="508" width="6" height="24" rx="1.4" fill="#22d3ee" fill-opacity="0.59"/>
+<rect x="611" y="511" width="6" height="21" rx="1.4" fill="#22d3ee" fill-opacity="0.7"/>
+<rect x="620" y="518" width="6" height="14" rx="1.4" fill="#22d3ee" fill-opacity="0.7"/>
+<rect x="629" y="521" width="6" height="11" rx="1.4" fill="#22d3ee" fill-opacity="0.7"/>
+<rect x="638" y="524" width="6" height="8" rx="1.4" fill="#22d3ee" fill-opacity="0.7"/>
+<path d="M64 544 v6" stroke="#22d3ee" stroke-width="2"/>
+<rect x="30" y="550" width="630" height="50" rx="13" fill="url(#panel)" stroke="#60a5fa" stroke-opacity="0.8" stroke-width="1.5" filter="url(#sh)"/><rect x="30" y="550" width="6" height="50" rx="3" fill="#60a5fa"/>
+<circle cx="64" cy="575.0" r="16" fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-width="1.5"/><text x="64" y="580.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#60a5fa">2</text>
+<text x="92" y="571" font-size="16" font-weight="700" fill="#ffffff">Annotate cell types</text><text x="92" y="589" font-size="12" fill="#8fa6dc">PopV on Tabula Sapiens · or your labels</text>
+<rect x="540" y="557" width="110" height="36" rx="8" fill="#0a1230" stroke="#25376f"/>
+<circle cx="566" cy="573" r="1.9" fill="#60a5fa"/>
+<circle cx="563" cy="569" r="1.9" fill="#60a5fa"/>
+<circle cx="563" cy="576" r="1.9" fill="#60a5fa"/>
+<circle cx="568" cy="570" r="1.9" fill="#60a5fa"/>
+<circle cx="551" cy="577" r="1.9" fill="#60a5fa"/>
+<circle cx="571" cy="573" r="1.9" fill="#60a5fa"/>
+<circle cx="561" cy="573" r="1.9" fill="#60a5fa"/>
+<circle cx="565" cy="573" r="1.9" fill="#60a5fa"/>
+<circle cx="593" cy="583" r="1.9" fill="#34d399"/>
+<circle cx="586" cy="583" r="1.9" fill="#34d399"/>
+<circle cx="588" cy="588" r="1.9" fill="#34d399"/>
+<circle cx="594" cy="585" r="1.9" fill="#34d399"/>
+<circle cx="594" cy="590" r="1.9" fill="#34d399"/>
+<circle cx="588" cy="586" r="1.9" fill="#34d399"/>
+<circle cx="587" cy="583" r="1.9" fill="#34d399"/>
+<circle cx="589" cy="591" r="1.9" fill="#34d399"/>
+<circle cx="623" cy="568" r="1.9" fill="#fbbf24"/>
+<circle cx="619" cy="568" r="1.9" fill="#fbbf24"/>
+<circle cx="630" cy="566" r="1.9" fill="#fbbf24"/>
+<circle cx="621" cy="580" r="1.9" fill="#fbbf24"/>
+<circle cx="628" cy="572" r="1.9" fill="#fbbf24"/>
+<circle cx="624" cy="568" r="1.9" fill="#fbbf24"/>
+<circle cx="623" cy="570" r="1.9" fill="#fbbf24"/>
+<circle cx="620" cy="565" r="1.9" fill="#fbbf24"/>
+<circle cx="569" cy="584" r="1.9" fill="#f472b6"/>
+<circle cx="575" cy="592" r="1.9" fill="#f472b6"/>
+<circle cx="573" cy="584" r="1.9" fill="#f472b6"/>
+<circle cx="569" cy="589" r="1.9" fill="#f472b6"/>
+<circle cx="583" cy="586" r="1.9" fill="#f472b6"/>
+<circle cx="577" cy="586" r="1.9" fill="#f472b6"/>
+<circle cx="576" cy="582" r="1.9" fill="#f472b6"/>
+<circle cx="587" cy="587" r="1.9" fill="#f472b6"/>
+<circle cx="629" cy="590" r="1.9" fill="#a78bfa"/>
+<circle cx="629" cy="586" r="1.9" fill="#a78bfa"/>
+<circle cx="627" cy="588" r="1.9" fill="#a78bfa"/>
+<circle cx="631" cy="588" r="1.9" fill="#a78bfa"/>
+<circle cx="630" cy="585" r="1.9" fill="#a78bfa"/>
+<circle cx="630" cy="590" r="1.9" fill="#a78bfa"/>
+<circle cx="631" cy="586" r="1.9" fill="#a78bfa"/>
+<circle cx="624" cy="588" r="1.9" fill="#a78bfa"/>
+<path d="M64 600 v6" stroke="#60a5fa" stroke-width="2"/>
+<rect x="30" y="606" width="630" height="50" rx="13" fill="url(#panel)" stroke="#a78bfa" stroke-opacity="0.8" stroke-width="1.5" filter="url(#sh)"/><rect x="30" y="606" width="6" height="50" rx="3" fill="#a78bfa"/>
+<circle cx="64" cy="631.0" r="16" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-width="1.5"/><text x="64" y="636.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#a78bfa">3</text>
+<text x="92" y="627" font-size="16" font-weight="700" fill="#ffffff">Find malignant cells</text><text x="92" y="645" font-size="12" fill="#8fa6dc">scMalignantFinder + SCEVAN · surface genes</text>
+<rect x="540" y="613" width="110" height="36" rx="8" fill="#0a1230" stroke="#25376f"/>
+<circle cx="631" cy="639" r="2" fill="#ef4444"/>
+<circle cx="629" cy="626" r="2" fill="#ef4444"/>
+<circle cx="587" cy="628" r="2" fill="#ef4444"/>
+<circle cx="631" cy="642" r="2" fill="#4b5f9e"/>
+<circle cx="562" cy="623" r="2" fill="#4b5f9e"/>
+<circle cx="570" cy="625" r="2" fill="#4b5f9e"/>
+<circle cx="594" cy="633" r="2" fill="#ef4444"/>
+<circle cx="573" cy="619" r="2" fill="#4b5f9e"/>
+<circle cx="587" cy="628" r="2" fill="#ef4444"/>
+<circle cx="601" cy="642" r="2" fill="#ef4444"/>
+<circle cx="613" cy="631" r="2" fill="#ef4444"/>
+<circle cx="606" cy="635" r="2" fill="#ef4444"/>
+<circle cx="553" cy="641" r="2" fill="#4b5f9e"/>
+<circle cx="621" cy="640" r="2" fill="#ef4444"/>
+<circle cx="623" cy="628" r="2" fill="#ef4444"/>
+<circle cx="586" cy="621" r="2" fill="#4b5f9e"/>
+<circle cx="608" cy="620" r="2" fill="#ef4444"/>
+<circle cx="554" cy="624" r="2" fill="#4b5f9e"/>
+<circle cx="563" cy="627" r="2" fill="#4b5f9e"/>
+<circle cx="553" cy="619" r="2" fill="#4b5f9e"/>
+<circle cx="562" cy="621" r="2" fill="#4b5f9e"/>
+<circle cx="582" cy="620" r="2" fill="#4b5f9e"/>
+<circle cx="630" cy="634" r="2" fill="#ef4444"/>
+<circle cx="562" cy="625" r="2" fill="#4b5f9e"/>
+<circle cx="581" cy="628" r="2" fill="#4b5f9e"/>
+<circle cx="560" cy="639" r="2" fill="#4b5f9e"/>
+<circle cx="641" cy="630" r="2" fill="#ef4444"/>
+<circle cx="593" cy="621" r="2" fill="#4b5f9e"/>
+<circle cx="558" cy="627" r="2" fill="#4b5f9e"/>
+<circle cx="573" cy="639" r="2" fill="#4b5f9e"/>
+<circle cx="563" cy="620" r="2" fill="#4b5f9e"/>
+<circle cx="637" cy="632" r="2" fill="#ef4444"/>
+<circle cx="562" cy="632" r="2" fill="#4b5f9e"/>
+<circle cx="551" cy="632" r="2" fill="#4b5f9e"/>
+<circle cx="640" cy="640" r="2" fill="#4b5f9e"/>
+<circle cx="613" cy="625" r="2" fill="#ef4444"/>
+<circle cx="582" cy="623" r="2" fill="#4b5f9e"/>
+<circle cx="621" cy="632" r="2" fill="#ef4444"/>
+<path d="M64 656 v6" stroke="#a78bfa" stroke-width="2"/>
+<rect x="30" y="662" width="630" height="50" rx="13" fill="url(#panel)" stroke="#f472b6" stroke-opacity="0.8" stroke-width="1.5" filter="url(#sh)"/><rect x="30" y="662" width="6" height="50" rx="3" fill="#f472b6"/>
+<circle cx="64" cy="687.0" r="16" fill="#f472b6" fill-opacity="0.16" stroke="#f472b6" stroke-width="1.5"/><text x="64" y="692.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#f472b6">4a</text>
+<text x="92" y="683" font-size="16" font-weight="700" fill="#ffffff">Single CAR-T target</text><text x="92" y="701" font-size="12" fill="#8fa6dc">efficacy vs safety · two healthy atlases</text>
+<rect x="540" y="669" width="110" height="36" rx="8" fill="#0a1230" stroke="#25376f"/>
+<rect x="616" y="673" width="30" height="28" fill="#34d399" fill-opacity="0.09"/><line x1="616" y1="673" x2="616" y2="701" stroke="#34d399" stroke-dasharray="3 3"/>
+<circle cx="623" cy="694" r="1.8" fill="#566aa8"/>
+<circle cx="569" cy="681" r="1.8" fill="#566aa8"/>
+<circle cx="643" cy="680" r="2.6" fill="#f472b6"/>
+<circle cx="625" cy="681" r="2.6" fill="#f472b6"/>
+<circle cx="619" cy="696" r="1.8" fill="#566aa8"/>
+<circle cx="598" cy="693" r="1.8" fill="#566aa8"/>
+<circle cx="551" cy="699" r="1.8" fill="#566aa8"/>
+<circle cx="575" cy="695" r="1.8" fill="#566aa8"/>
+<circle cx="614" cy="676" r="1.8" fill="#566aa8"/>
+<circle cx="591" cy="677" r="1.8" fill="#566aa8"/>
+<circle cx="643" cy="676" r="2.6" fill="#f472b6"/>
+<circle cx="583" cy="696" r="1.8" fill="#566aa8"/>
+<circle cx="570" cy="697" r="1.8" fill="#566aa8"/>
+<circle cx="568" cy="687" r="1.8" fill="#566aa8"/>
+<circle cx="634" cy="680" r="2.6" fill="#f472b6"/>
+<circle cx="594" cy="686" r="1.8" fill="#566aa8"/>
+<circle cx="625" cy="698" r="1.8" fill="#566aa8"/>
+<circle cx="611" cy="678" r="1.8" fill="#566aa8"/>
+<circle cx="623" cy="683" r="2.6" fill="#f472b6"/>
+<circle cx="594" cy="697" r="1.8" fill="#566aa8"/>
+<circle cx="624" cy="694" r="1.8" fill="#566aa8"/>
+<circle cx="625" cy="676" r="2.6" fill="#f472b6"/>
+<circle cx="586" cy="692" r="1.8" fill="#566aa8"/>
+<circle cx="639" cy="684" r="2.6" fill="#f472b6"/>
+<path d="M64 712 v6" stroke="#f472b6" stroke-width="2"/>
+<rect x="30" y="718" width="630" height="50" rx="13" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.5" filter="url(#sh)"/><rect x="30" y="718" width="6" height="50" rx="3" fill="#fb923c"/>
+<circle cx="64" cy="743.0" r="16" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-width="1.5"/><text x="64" y="748.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fb923c">4b</text>
+<text x="92" y="739" font-size="16" font-weight="700" fill="#ffffff">Dual CAR-T target</text><text x="92" y="757" font-size="12" fill="#8fa6dc">genetic algorithm · A &amp; B,  A | B,  A &amp;! B</text>
+<rect x="540" y="725" width="110" height="36" rx="8" fill="#0a1230" stroke="#25376f"/>
+<path d="M548,755 L556,749 L563,745 L571,741 L578,739 L586,738 L594,736 L601,735 L609,734 L616,734 L624,733 L632,734 L639,734 L647,732" fill="none" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/><path d="M548,755 L556,749 L563,745 L571,741 L578,739 L586,738 L594,736 L601,735 L609,734 L616,734 L624,733 L632,734 L639,734 L647,732" fill="none" stroke="#fb923c" stroke-width="5" stroke-opacity="0.22" filter="url(#glow)"/><circle cx="647" cy="732" r="3.2" fill="#fff"/>
+</g>
+<rect x="30" y="778" width="630" height="130" rx="16" fill="url(#panel)" stroke="url(#edge)" stroke-width="1.4" filter="url(#sh)"/><rect x="44" y="779" width="602" height="1.5" rx="1" fill="#fff" fill-opacity="0.18"/>
+<g font-family="Consolas, Menlo, monospace"><circle cx="52" cy="796" r="4.5" fill="#ff6b6b"/><circle cx="68" cy="796" r="4.5" fill="#fbbf24"/><circle cx="84" cy="796" r="4.5" fill="#34d399"/><text x="104" y="800" font-size="12" fill="#9db7ff">SCART live progress</text><text x="642" y="800" text-anchor="end" font-size="12" fill="#22d3ee">● RUNNING  00:01:28</text>
+<text x="50" y="822" font-size="12" fill="#34d399">✓</text><text x="68" y="822" font-size="12" fill="#dbe6ff">Get &amp; QC data</text><rect x="250" y="813" width="320" height="8" rx="4" fill="#1b2750"/><rect x="250" y="813" width="320" height="8" rx="4" fill="url(#bar)"/><text x="640" y="822" text-anchor="end" font-size="12" fill="#8fa6dc">100%</text>
+<text x="50" y="839" font-size="12" fill="#34d399">✓</text><text x="68" y="839" font-size="12" fill="#dbe6ff">Annotate cell types</text><rect x="250" y="830" width="320" height="8" rx="4" fill="#1b2750"/><rect x="250" y="830" width="320" height="8" rx="4" fill="url(#bar)"/><text x="640" y="839" text-anchor="end" font-size="12" fill="#8fa6dc">100%</text>
+<text x="50" y="856" font-size="12" fill="#34d399">✓</text><text x="68" y="856" font-size="12" fill="#dbe6ff">Find malignant cells</text><rect x="250" y="847" width="320" height="8" rx="4" fill="#1b2750"/><rect x="250" y="847" width="320" height="8" rx="4" fill="url(#bar)"/><text x="640" y="856" text-anchor="end" font-size="12" fill="#8fa6dc">100%</text>
+<text x="50" y="872" font-size="12" fill="#34d399">✓</text><text x="68" y="872" font-size="12" fill="#dbe6ff">Single CAR-T target</text><rect x="250" y="863" width="320" height="8" rx="4" fill="#1b2750"/><rect x="250" y="863" width="320" height="8" rx="4" fill="url(#bar)"/><text x="640" y="872" text-anchor="end" font-size="12" fill="#8fa6dc">100%</text>
+<text x="50" y="889" font-size="12" fill="#fff">›</text><text x="68" y="889" font-size="12" fill="#dbe6ff">Dual CAR-T target</text><rect x="250" y="880" width="320" height="8" rx="4" fill="#1b2750"/><rect x="250" y="880" width="198" height="8" rx="4" fill="#3b82f6"/><text x="640" y="889" text-anchor="end" font-size="12" fill="#8fa6dc">62%</text>
+</g>
+<circle cx="880" cy="430" r="130" fill="#e8835f" fill-opacity="0.5" filter="url(#blur)"/>
+<circle cx="880" cy="430" r="126" fill="none" stroke="#e8835f" stroke-opacity="0.35" stroke-dasharray="4 9" stroke-width="1.6"/>
+<circle cx="880" cy="430" r="106" fill="none" stroke="#e8835f" stroke-opacity="0.25" stroke-dasharray="" stroke-width="1.6"/>
+<circle cx="880" cy="430" r="86" fill="#10193a" stroke="#e8835f" stroke-width="3" filter="url(#sh)"/><circle cx="880" cy="430" r="86" fill="none" stroke="#ff9d78" stroke-opacity="0.5" stroke-width="8" filter="url(#glow)"/>
+<use xlink:href="#logo" transform="translate(828,378) scale(0.81)" filter="url(#glow)" opacity="0.7"/><use xlink:href="#logo" transform="translate(828,378) scale(0.81)"/>
+<g font-family="Segoe UI, Arial, sans-serif"><rect x="814" y="542" width="132" height="30" rx="15" fill="#d97757"/><text x="880" y="562" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" letter-spacing="2.5">CLAUDE</text>
+<rect x="740" y="596" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="806" y="615" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Checks machine</text>
+<rect x="888" y="596" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="954" y="615" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Installs tool</text>
+<rect x="740" y="634" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="806" y="653" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Interviews you</text>
+<rect x="888" y="634" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="954" y="653" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Runs modules</text>
+<rect x="740" y="672" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="806" y="691" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Monitors live</text>
+<rect x="888" y="672" width="132" height="28" rx="14" fill="#1a2552" stroke="#d97757" stroke-opacity="0.8"/><text x="954" y="691" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffd9c9">Fixes known issues</text>
+</g>
+<path d="M660 215 C 750 215, 690 398, 780 398" stroke="#60a5fa" stroke-width="2.4" fill="none" stroke-opacity="0.95" marker-end="url(#arB)"/><path d="M660 215 C 750 215, 690 398, 780 398" stroke="#60a5fa" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<path d="M780 408 C 690 408, 750 296, 660 296" stroke="#ff9d78" stroke-width="2.4" fill="none" stroke-opacity="0.95" marker-end="url(#arO)"/><path d="M780 408 C 690 408, 750 296, 660 296" stroke="#ff9d78" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<path d="M660 519 C 750 519, 690 416, 780 416" stroke="#22d3ee" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 519 C 750 519, 690 416, 780 416" stroke="#22d3ee" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="468" r="3.3" fill="#22d3ee"/>
+<path d="M660 575 C 750 575, 690 426, 780 426" stroke="#60a5fa" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 575 C 750 575, 690 426, 780 426" stroke="#60a5fa" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="500" r="3.3" fill="#60a5fa"/>
+<path d="M660 631 C 750 631, 690 434, 780 434" stroke="#a78bfa" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 631 C 750 631, 690 434, 780 434" stroke="#a78bfa" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="533" r="3.3" fill="#a78bfa"/>
+<path d="M660 687 C 750 687, 690 444, 780 444" stroke="#f472b6" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 687 C 750 687, 690 444, 780 444" stroke="#f472b6" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="565" r="3.3" fill="#f472b6"/>
+<path d="M660 743 C 750 743, 690 452, 780 452" stroke="#fb923c" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 743 C 750 743, 690 452, 780 452" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="598" r="3.3" fill="#fb923c"/>
+<path d="M660 844 C 750 844, 690 462, 780 462" stroke="#34d399" stroke-width="2.4" fill="none" stroke-opacity="0.95" /><path d="M660 844 C 750 844, 690 462, 780 462" stroke="#34d399" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/>
+<circle cx="720" cy="653" r="3.3" fill="#34d399"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="1090" y="114" font-size="12.5" font-weight="700" fill="#7d94cc" letter-spacing="2">RANKED RESULTS</text><text x="1470" y="114" text-anchor="end" font-size="11.5" fill="#6f86bd">illustrative</text>
+<rect x="1090" y="128" width="380" height="46" rx="12" fill="url(#panel)" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="156" font-size="16" font-weight="700" fill="#ffffff">Gene A</text>
+<text x="1202" y="156" font-size="12.5" fill="#f9a8d4">Single CAR-T target</text>
+<path d="M1436 139 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 152 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="164" width="219" height="2.6" rx="1.3" fill="#f472b6" fill-opacity="0.7"/>
+<rect x="1090" y="181" width="380" height="46" rx="12" fill="url(#panel)" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="209" font-size="16" font-weight="700" fill="#ffffff">Gene B</text>
+<text x="1202" y="209" font-size="12.5" fill="#f9a8d4">Single CAR-T target</text>
+<path d="M1436 192 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 205 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="217" width="179" height="2.6" rx="1.3" fill="#f472b6" fill-opacity="0.7"/>
+<rect x="1090" y="234" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="262" font-size="16" font-weight="700" fill="#ffffff">A | B</text>
+<rect x="1202" y="245" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="262" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="245" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="262" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 245 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 258 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="270" width="271" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="287" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="315" font-size="16" font-weight="700" fill="#ffffff">A &amp; B</text>
+<rect x="1202" y="298" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="315" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="298" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="315" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 298 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 311 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="323" width="261" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="340" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="368" font-size="16" font-weight="700" fill="#ffffff">A &amp;! B</text>
+<rect x="1202" y="351" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="368" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="351" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="368" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 351 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 364 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="376" width="255" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="393" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="421" font-size="16" font-weight="700" fill="#ffffff">A | B</text>
+<rect x="1202" y="404" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="421" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="404" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="421" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 403 l13 24 h-26 z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.2" stroke-linejoin="round"/><path d="M1436 411 v8" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/><circle cx="1436" cy="423" r="1.4" fill="#1f2937"/>
+<rect x="1106" y="429" width="252" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="446" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="474" font-size="16" font-weight="700" fill="#ffffff">A &amp; B</text>
+<rect x="1202" y="457" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="474" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="457" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="474" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 457 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 470 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="482" width="246" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="499" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="527" font-size="16" font-weight="700" fill="#ffffff">A &amp;! B</text>
+<rect x="1202" y="510" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="527" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="510" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="527" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 510 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 523 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="535" width="240" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="552" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="580" font-size="16" font-weight="700" fill="#ffffff">A | B</text>
+<rect x="1202" y="563" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="580" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="563" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="580" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 562 l13 24 h-26 z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.2" stroke-linejoin="round"/><path d="M1436 570 v8" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/><circle cx="1436" cy="582" r="1.4" fill="#1f2937"/>
+<rect x="1106" y="588" width="234" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="605" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="633" font-size="16" font-weight="700" fill="#ffffff">A &amp; B</text>
+<rect x="1202" y="616" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="633" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="616" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="633" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 616 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 629 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="641" width="228" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="658" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="686" font-size="16" font-weight="700" fill="#ffffff">A &amp;! B</text>
+<rect x="1202" y="669" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="686" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="669" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="686" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 669 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 682 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="694" width="222" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="711" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="739" font-size="16" font-weight="700" fill="#ffffff">A | B</text>
+<rect x="1202" y="722" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="739" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="722" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="739" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 722 l11 4 v8 c0 7 -6 11 -11 14 c-5 -3 -11 -7 -11 -14 v-8 z" fill="#14b8a6" fill-opacity="0.92" stroke="#99f6e4" stroke-width="1.2"/><path d="M1431 735 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1106" y="747" width="216" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+<rect x="1090" y="764" width="380" height="46" rx="12" fill="url(#panel)" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1106" y="792" font-size="16" font-weight="700" fill="#ffffff">A &amp;! B</text>
+<rect x="1202" y="775" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1235" y="792" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene A</text>
+<rect x="1276" y="775" width="66" height="24" rx="12" fill="#fb923c" fill-opacity="0.16" stroke="#fb923c" stroke-opacity="0.7"/><text x="1309" y="792" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffe3d3">Gene B</text>
+<path d="M1436 774 l13 24 h-26 z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.2" stroke-linejoin="round"/><path d="M1436 782 v8" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/><circle cx="1436" cy="794" r="1.4" fill="#1f2937"/>
+<rect x="1106" y="800" width="210" height="2.6" rx="1.3" fill="#fb923c" fill-opacity="0.7"/>
+</g>
+<path d="M980 376 C 1070 376, 1000 151, 1090 151" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 376 C 1070 376, 1000 151, 1090 151" stroke="#f472b6" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="264" r="3.3" fill="#f472b6"/>
+<path d="M980 385 C 1070 385, 1000 204, 1090 204" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 385 C 1070 385, 1000 204, 1090 204" stroke="#f472b6" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="294" r="3.3" fill="#f472b6"/>
+<path d="M980 394 C 1070 394, 1000 257, 1090 257" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 394 C 1070 394, 1000 257, 1090 257" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="326" r="3.3" fill="#fb923c"/>
+<path d="M980 403 C 1070 403, 1000 310, 1090 310" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 403 C 1070 403, 1000 310, 1090 310" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="356" r="3.3" fill="#fb923c"/>
+<path d="M980 412 C 1070 412, 1000 363, 1090 363" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 412 C 1070 412, 1000 363, 1090 363" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="388" r="3.3" fill="#fb923c"/>
+<path d="M980 421 C 1070 421, 1000 416, 1090 416" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 421 C 1070 421, 1000 416, 1090 416" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="418" r="3.3" fill="#fb923c"/>
+<path d="M980 430 C 1070 430, 1000 469, 1090 469" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 430 C 1070 430, 1000 469, 1090 469" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="450" r="3.3" fill="#fb923c"/>
+<path d="M980 439 C 1070 439, 1000 522, 1090 522" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 439 C 1070 439, 1000 522, 1090 522" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="480" r="3.3" fill="#fb923c"/>
+<path d="M980 448 C 1070 448, 1000 575, 1090 575" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 448 C 1070 448, 1000 575, 1090 575" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="512" r="3.3" fill="#fb923c"/>
+<path d="M980 457 C 1070 457, 1000 628, 1090 628" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 457 C 1070 457, 1000 628, 1090 628" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="542" r="3.3" fill="#fb923c"/>
+<path d="M980 466 C 1070 466, 1000 681, 1090 681" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 466 C 1070 466, 1000 681, 1090 681" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="574" r="3.3" fill="#fb923c"/>
+<path d="M980 475 C 1070 475, 1000 734, 1090 734" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 475 C 1070 475, 1000 734, 1090 734" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="604" r="3.3" fill="#fb923c"/>
+<path d="M980 484 C 1070 484, 1000 787, 1090 787" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-opacity="0.95"/><path d="M980 484 C 1070 484, 1000 787, 1090 787" stroke="#fb923c" stroke-width="8" fill="none" stroke-opacity="0.16" filter="url(#glow)"/><circle cx="1035" cy="636" r="3.3" fill="#fb923c"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="1280.0" y="904" text-anchor="middle" font-size="12.5" fill="#6f86bd"><tspan fill="#5eead4">shield</tspan> = passes the safety threshold  ·  <tspan fill="#fcd34d">warning</tspan> = check safety</text></g>
+</svg>

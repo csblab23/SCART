@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Use SCART with Claude — SCART</title>
+<title>Run SCART with Claude — SCART</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
   display: block;
 }
 
-.fig { max-width: 70%; margin: 22px auto 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background:#fff; }
+.fig { max-width: 70%; margin: 22px auto 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 18px 54px rgba(15,23,42,.36), 0 5px 14px rgba(15,23,42,.20); background:#fff; }
 @media (max-width: 900px) { .fig { max-width: 100%; } }
 .fig img { width: 100%; height: auto; display: block; }
 .fig figcaption { padding: 10px 16px; font-size: 13.5px; color: var(--text-muted); border-top: 1px solid var(--border-light); background: var(--bg-subtle); }
@@ -90,7 +90,7 @@
       <li><a href="install.html">Installation</a></li>
       <li><a href="tutorial.html">Tutorial</a></li>
       <li><a href="algorithm.html" style="line-height:1.35;text-align:center;white-space:normal;display:inline-block;width:120px;">Genetic<br>Algorithm</a></li>
-      <li><a href="claude.html" class="active" style="white-space:nowrap;">Use with Claude</a></li>
+      <li><a href="claude.html" class="active" style="line-height:1.35;text-align:center;white-space:normal;display:inline-block;width:132px;">Run SCART<br>with Claude</a></li>
       <li><a href="authors.html">Authors</a></li>
     </ul>
 
@@ -110,7 +110,7 @@
 <div class="page-header">
   <div class="page-header-inner">
     <div class="page-header-tag">Guide</div>
-    <h1>Use SCART with Claude</h1>
+    <h1 style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;"><img src="../images/claude-logo.png" alt="Claude logo" width="46" height="46" style="width:46px;height:46px;border-radius:11px;box-shadow:0 2px 8px rgba(0,0,0,.25);">Run SCART with Claude</h1>
     <p>No coding needed. Give Claude the SCART link and one sentence; Claude installs the tool, asks you for what it needs module by module, runs the analysis and shows live progress and the final CAR-T targets.</p>
   </div>
 </div>
@@ -138,9 +138,9 @@
 
     <h2 id="overview">How it works</h2>
     <p>The SCART repository contains instruction files that Claude reads (<code>CLAUDE.md</code> and the <code>claude/</code> folder). They tell Claude what to ask you, what each setting means, how to run each module safely in its own folder, and how to fix the problems we met on Windows. You only talk to Claude in plain English.</p>
-    <figure class="fig">
-      <a href="../images/claude-flow.svg" target="_blank" title="Click to enlarge"><img src="../images/claude-flow.svg" alt="Flow: you ask Claude, then modules 1, 2, 3, 4a and 4b, then the top 10 targets"></a>
-      <figcaption>The pipeline Claude runs for you: data, annotation, malignant cells, Single CAR-T target (4a) and Dual CAR-T target (4b).</figcaption>
+    <figure class="fig" style="max-width:100%;">
+      <a href="../images/claude-flow2.svg" target="_blank" title="Click to enlarge"><img src="../images/claude-flow2.svg" alt="Everything you provide flows into Claude, and the ranked single and dual CAR-T targets come out of it"></a>
+      <figcaption>Your command, inputs and choices go into Claude, which reads the instruction files, runs the five SCART modules with live progress, and returns the ranked Single and Dual CAR-T targets. Click the image to enlarge it. <b>This image was created with Claude.</b></figcaption>
     </figure>
 
     <h2 id="before" style="margin-top:42px;">Before you start</h2>
@@ -337,7 +337,7 @@
       <a href="install.html">Installation</a>
       <a href="tutorial.html">Tutorial</a>
       <a href="algorithm.html">Genetic Algorithm</a>
-      <a href="claude.html">Use SCART with Claude</a>
+      <a href="claude.html">Run SCART with Claude</a>
     </div>
 
     <div class="footer-col">
