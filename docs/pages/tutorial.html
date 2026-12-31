@@ -229,7 +229,6 @@
       <li><a href="install.html">Installation</a></li>
       <li><a href="tutorial.html" class="active">Tutorial</a></li>
       <li><a href="algorithm.html" style="line-height:1.35;text-align:center;white-space:normal;display:inline-block;width:120px;">Genetic<br>Algorithm</a></li>
-      <li><a href="claude.html" style="line-height:1.35;text-align:center;white-space:normal;display:inline-block;width:132px;">Run SCART<br>with Claude</a></li>
       <li><a href="authors.html">Authors</a></li>
     </ul>
 
@@ -273,6 +272,7 @@
       <li><a href="#module3">Module 3: Malignant ID</a></li>
       <li><a href="#module4a">Module 4a: Single Gene</a></li>
       <li><a href="#module4b">Module 4b: Two Gene</a></li>
+      <li><a href="#reference-results">Reference results (GSE158937)</a></li>
     </ul>
   </aside>
 
@@ -1813,6 +1813,58 @@ result = two_gene_combination.run(
       <div>All output files are saved automatically in the current working directory. Run SCART from a dedicated project folder so all results stay organised together.</div>
     </div>
 
+
+    <!-- ══════════════════ REFERENCE RESULTS: GSE158937 ═════════════════ -->
+    <h2 id="reference-results" style="margin-top:48px;">Try it yourself: reference results for the GSE158937 example</h2>
+    <p>The examples above use the ovarian cancer dataset <code>GSE158937</code>. The AI assistant offers the same dataset as its test run. Run it with the settings below and compare your tables with the ones shown here.</p>
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div><strong>How to compare.</strong> The top single gene should be <code>MSLN</code> and the top two-gene circuit should be <code>CLDN9 | MSLN</code>. Small differences in the lower ranks are normal, because the cell-type annotation and the genetic algorithm are not guaranteed to give identical numbers on different machines or software versions. The columns are named as in the SCART output files (<b>efficacy</b> = share of tumour cells that express the target or circuit, <b>safety</b> = share of healthy-reference cells that do not).</div>
+    </div>
+
+    <h3 style="margin-top:24px;">Settings used for this reference run</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Setting</th></tr></thead>
+        <tbody>
+          <tr><td>Module 1</td><td><code>GSE158937</code>, <code>cancer_type="ovary_cancer"</code>, <code>min_genes=200</code>, <code>max_mt=40</code></td></tr>
+          <tr><td>Module 2</td><td>PopV with the ovary Tabula Sapiens reference, <code>nsamples=300</code></td></tr>
+          <tr><td>Module 3</td><td><code>malignant_strategy="intersection"</code>, <code>log2fc_threshold=2.0</code>, <code>pval_adj_threshold=0.05</code>, <code>cc_score_threshold=0.5</code>, <code>min_malignant_per_sample=100</code>, <code>scevan_ref_max_cells=100</code>, <code>scevan_par_cores=1</code>, <code>scevan_batch_size=3000</code>, <code>scevan_subclones=False</code> (as in the example script on this page)</td></tr>
+          <tr><td>Module 4a</td><td><code>atlas="both"</code> (HPA and Tabula Sapiens, tier 1 and tier 2 tissues), <code>safety_threshold=0.9</code>, <code>rra_efficacy_threshold=0.7</code>, <code>rra_safety_threshold=0.9</code></td></tr>
+          <tr><td>Module 4b</td><td><code>pop_size=1000</code>, <code>Gmax=100</code>, <code>patience=50</code>, <code>n_runs=10</code> (default random seeds)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px;">What the run gave</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Module</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Module 3</td><td>72 genes remained after intersecting the tumour-up genes, the Cancer Composition filter and the surfaceome list; the final tumour object has 7,160 malignant cells</td></tr>
+          <tr><td>Module 4a</td><td>27 single-gene candidates in the combined ranking</td></tr>
+          <tr><td>Module 4b</td><td>31 two-gene circuits in the combined ranking (27 OR, 3 AND, 1 AND-NOT)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px;">Top 10 single genes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>RRA rank</th><th>Gene</th><th>Efficacy (HPA)</th><th>Safety (HPA)</th><th>Safety (Tabula Sapiens)</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>MSLN</code></td><td>71.7%</td><td>98.3%</td><td>97.1%</td></tr><tr><td>2</td><td><code>FGFRL1</code></td><td>59.4%</td><td>95.9%</td><td>94.2%</td></tr><tr><td>3</td><td><code>CLDN9</code></td><td>56.2%</td><td>99.3%</td><td>99.0%</td></tr><tr><td>4</td><td><code>LYPD1</code></td><td>33.3%</td><td>97.6%</td><td>98.2%</td></tr><tr><td>5</td><td><code>EFNA4</code></td><td>30.9%</td><td>99.9%</td><td>95.3%</td></tr><tr><td>6</td><td><code>PRSS21</code></td><td>30.8%</td><td>99.6%</td><td>98.7%</td></tr><tr><td>7</td><td><code>LYPD6B</code></td><td>31.7%</td><td>94.1%</td><td>92.6%</td></tr><tr><td>8</td><td><code>IGSF9</code></td><td>29.0%</td><td>97.1%</td><td>97.0%</td></tr><tr><td>9</td><td><code>KREMEN2</code></td><td>27.0%</td><td>99.5%</td><td>99.6%</td></tr><tr><td>10</td><td><code>ADRA2C</code></td><td>25.4%</td><td>98.4%</td><td>97.9%</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px;">Top 10 two-gene circuits</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>RRA rank</th><th>Circuit</th><th>Efficacy (HPA)</th><th>Safety (HPA)</th><th>Safety (Tabula Sapiens)</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>CLDN9 | MSLN</code></td><td>85.9%</td><td>97.7%</td><td>96.2%</td></tr><tr><td>2</td><td><code>FGFRL1 | MSLN</code></td><td>88.7%</td><td>94.5%</td><td>91.9%</td></tr><tr><td>3</td><td><code>BCAM &amp; EPCAM</code></td><td>84.0%</td><td>96.9%</td><td>95.0%</td></tr><tr><td>4</td><td><code>BCAM &amp; CLDN4</code></td><td>81.7%</td><td>96.6%</td><td>94.9%</td></tr><tr><td>5</td><td><code>BCAM &amp; CLDN3</code></td><td>79.2%</td><td>98.0%</td><td>96.7%</td></tr><tr><td>6</td><td><code>IGSF9 | MSLN</code></td><td>78.9%</td><td>95.6%</td><td>94.5%</td></tr><tr><td>7</td><td><code>EFNA4 | MSLN</code></td><td>78.6%</td><td>98.2%</td><td>92.9%</td></tr><tr><td>8</td><td><code>LGR6 | MSLN</code></td><td>78.2%</td><td>94.5%</td><td>94.8%</td></tr><tr><td>9</td><td><code>GDPD2 | MSLN</code></td><td>75.6%</td><td>96.8%</td><td>96.3%</td></tr><tr><td>10</td><td><code>LYPD1 | MSLN</code></td><td>75.9%</td><td>96.1%</td><td>95.6%</td></tr></tbody>
+      </table>
+    </div>
+
   </div><!-- /content-body -->
 </div><!-- /content-layout -->
 
@@ -1831,7 +1883,6 @@ result = two_gene_combination.run(
       <a href="install.html">Installation</a>
       <a href="tutorial.html">Tutorial</a>
       <a href="algorithm.html">Genetic Algorithm</a>
-      <a href="claude.html">Run SCART with Claude</a>
     </div>
     <div class="footer-col">
       <h5>Links</h5>
