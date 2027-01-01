@@ -185,6 +185,12 @@ progress screen. Never start `scart_runner.py` directly, and never start a secon
   `python claude/scart_runner.py --run-dir <run> --status` and paste its card **verbatim** in a code block plus one plain
   sentence on what the current step does and a time estimate. Check `status.json` (`finished`, stage `state`) to know when it is over.
 - **Whenever anything runs automatically, the user must always be given the live view** - for EVERY stage, not only the first:
+  **ORDER OF PREFERENCE (strict, every stage, every run - the browser page alone is NEVER enough):
+  (1) Claude's OWN terminal panel; (2) only if (1) is truly impossible, the normal terminal of the PC (a console window opened by `scart_start.py`);
+  (3) only if both fail, give the user `watch_command` to paste. `live.html` in the browser is always an extra, never a replacement.**
+  **BEFORE the first run of every session, load the terminal tools - they are usually DEFERRED, and "not in my tool list" does NOT mean "not available":**
+  call `ToolSearch` with query `select:mcp__terminal__run_in_terminal,mcp__terminal__open_terminal_tab,mcp__terminal__read_terminal,mcp__ccd_view__show_pane`
+  (in the Claude Code desktop app, if that finds nothing, try query `terminal` once). Only when ToolSearch returns no terminal tool at all, go to (2).
   **in the Claude app (you have `run_in_terminal`) the live view MUST open in Claude's OWN terminal panel, never as a separate PC console window**:
   start with `scart_start.py ... --no-watch-window` and, in the SAME message, open the view as a titled tab with `run_in_terminal` (details below).
   **Then make the panel visible - a tab in a closed terminal panel is invisible to the user**: right after `run_in_terminal`, call
